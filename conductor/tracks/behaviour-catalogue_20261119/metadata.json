@@ -1,0 +1,8 @@
+{
+  "track_id": "behaviour-catalogue_20261119",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-11-19T21:00:00Z",
+  "updated_at": "2026-11-19T21:00:00Z",
+  "description": "A layered behaviour catalogue (functional, then wire) per service, checks citing its ids, a per-layer tally verify-port prints (gluon all-Rust prep P5)."
+}

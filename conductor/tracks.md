@@ -6,6 +6,9 @@ This file tracks all major tracks for the project.
 
 ## Tracks
 
+- [ ] **Track: Layered behaviour catalogue (gluon all-Rust prep P5)**
+  *Link: [./tracks/behaviour-catalogue_20261119/](./tracks/behaviour-catalogue_20261119/)*
+
 
 ---
 
