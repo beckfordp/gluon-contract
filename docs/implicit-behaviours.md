@@ -72,6 +72,8 @@ does instead.
 | N6 | `/emails/` answers as `/emails` | capture `http/emails-trailing-slash.txt`; tapir | `test_notification_rest.py::test_a_trailing_slash_is_the_same_resource` | no |
 | N7 | Unknown query parameters are ignored: `?foo=bar` answers as no parameters | capture `http/emails-unknown-param.txt` | `test_notification_rest.py::test_unknown_query_parameters_are_ignored` | no |
 | N8 | A CORS preflight asking for a header outside the allowed list (`Authorization`) is still 200 and empty, with only `Vary`: no `Access-Control-Allow-*` header, so the browser refuses the request | capture `http/cors-preflight-bad-header.txt`; http4s CORS | `test_notification_rest.py::test_a_preflight_for_a_disallowed_header_gets_no_allow_headers` | no |
+| N9 | The audited send claims an event before it sends: a `pending` row is written first and marked `sent` after the send, by separate writes, so `created_at` precedes `sent_at` | Scala EmailClientSuite ("the audited client inserts pending, sends, then marks sent"), SentEmailStorePostgresSuite ("claim inserts a pending row"); capture `db/sent-email.jsonl` | `test_notification_user_events_audited.py::test_a_new_event_is_claimed_before_it_is_sent` | no (system-design lists `pending` among the statuses, not when it is written) |
+| N10 | A `pending` row (a send interrupted after the claim) is reused and sent when the event is delivered again, as a `failed` one is; system-design calls only `failed` retryable | Scala SentEmailStorePostgresSuite ("claim reuses a pending row") | `test_notification_user_events_audited.py::test_a_pending_or_failed_row_is_retried_on_redelivery` | no |
 
 ## Not checked (notification-service), and why
 

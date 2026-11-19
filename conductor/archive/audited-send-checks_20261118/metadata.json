@@ -1,0 +1,8 @@
+{
+  "track_id": "audited-send-checks_20261118",
+  "type": "feature",
+  "status": "archived",
+  "created_at": "2026-11-18T17:55:00Z",
+  "updated_at": "2026-11-18T18:20:00Z",
+  "description": "notification-service's audited send as contract checks: the eight of its nine behaviours user-events can drive, one check each, in their own group."
+}
