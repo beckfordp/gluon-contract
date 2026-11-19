@@ -1,0 +1,4 @@
+public.auth_tokens|15
+public.flyway_schema_history|2
+public.outbox_events|9
+public.user_account|9

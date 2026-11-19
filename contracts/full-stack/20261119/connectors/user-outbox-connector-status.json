@@ -1,0 +1,1 @@
+{"name":"user-outbox-connector","connector":{"state":"RUNNING","worker_id":"192.0.2.1:8083"},"tasks":[{"id":0,"state":"RUNNING","worker_id":"192.0.2.1:8083"}],"type":"source"}

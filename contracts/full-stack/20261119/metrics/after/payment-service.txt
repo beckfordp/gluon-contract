@@ -1,0 +1,750 @@
+# HELP cats_effect_runtime_cpu_starvation_clock_drift_current_milliseconds The current CPU drift in milliseconds.
+# TYPE cats_effect_runtime_cpu_starvation_clock_drift_current_milliseconds gauge
+cats_effect_runtime_cpu_starvation_clock_drift_current_milliseconds{otel_scope_name="cats.effect.runtime"} 0.0
+# HELP cats_effect_runtime_cpu_starvation_clock_drift_max_milliseconds The max CPU drift in milliseconds.
+# TYPE cats_effect_runtime_cpu_starvation_clock_drift_max_milliseconds gauge
+cats_effect_runtime_cpu_starvation_clock_drift_max_milliseconds{otel_scope_name="cats.effect.runtime"} 2.7179121E7
+# HELP cats_effect_runtime_cpu_starvation_count_total The number of CPU starvation events.
+# TYPE cats_effect_runtime_cpu_starvation_count_total counter
+cats_effect_runtime_cpu_starvation_count_total{otel_scope_name="cats.effect.runtime"} 135.0
+# HELP cats_effect_runtime_wstp_compute_fiber_enqueued_count The total number of fibers enqueued on all local queues.
+# TYPE cats_effect_runtime_wstp_compute_fiber_enqueued_count gauge
+cats_effect_runtime_wstp_compute_fiber_enqueued_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 0.0
+# HELP cats_effect_runtime_wstp_compute_fiber_suspended_count The number of fibers which are currently asynchronously suspended.
+# TYPE cats_effect_runtime_wstp_compute_fiber_suspended_count gauge
+cats_effect_runtime_wstp_compute_fiber_suspended_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 157.0
+# HELP cats_effect_runtime_wstp_compute_thread_active_count The number of active worker thread instances currently executing fibers on the compute thread pool.
+# TYPE cats_effect_runtime_wstp_compute_thread_active_count gauge
+cats_effect_runtime_wstp_compute_thread_active_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 2.0
+# HELP cats_effect_runtime_wstp_compute_thread_blocked_count The number of worker thread instances that can run blocking actions on the compute thread pool.
+# TYPE cats_effect_runtime_wstp_compute_thread_blocked_count gauge
+cats_effect_runtime_wstp_compute_thread_blocked_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 2.0
+# HELP cats_effect_runtime_wstp_compute_thread_count The number of worker thread instances backing the work-stealing thread pool (WSTP).
+# TYPE cats_effect_runtime_wstp_compute_thread_count gauge
+cats_effect_runtime_wstp_compute_thread_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 2.0
+# HELP cats_effect_runtime_wstp_compute_thread_searching_count The number of worker thread instances currently searching for fibers to steal from other worker threads.
+# TYPE cats_effect_runtime_wstp_compute_thread_searching_count gauge
+cats_effect_runtime_wstp_compute_thread_searching_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 1.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_count_total The total number of fibers enqueued during the lifetime of the local queue.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_count_total counter
+cats_effect_runtime_wstp_worker_localqueue_fiber_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 7540062.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 7632376.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_enqueued_count The current number of enqueued fibers.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_enqueued_count gauge
+cats_effect_runtime_wstp_worker_localqueue_fiber_enqueued_count{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_enqueued_count{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 0.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_spillover_count_total The total number of fibers spilt over to the external queue.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_spillover_count_total counter
+cats_effect_runtime_wstp_worker_localqueue_fiber_spillover_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_spillover_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 0.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_steal_attempt_count_total The total number of successful steal attempts by other worker threads.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_steal_attempt_count_total counter
+cats_effect_runtime_wstp_worker_localqueue_fiber_steal_attempt_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 776382.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_steal_attempt_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 787558.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_stolen_count_total The total number of stolen fibers by other worker threads.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_stolen_count_total counter
+cats_effect_runtime_wstp_worker_localqueue_fiber_stolen_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 781514.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_stolen_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 792803.0
+# HELP cats_effect_runtime_wstp_worker_poller_operation_count_total The total number of the operations per category and outcome.
+# TYPE cats_effect_runtime_wstp_worker_poller_operation_count_total counter
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="canceled",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="canceled",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="errored",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="errored",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="submitted",pool_id="0",worker_index="0"} 15630.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="submitted",pool_id="0",worker_index="1"} 15658.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="succeeded",pool_id="0",worker_index="0"} 15629.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="succeeded",pool_id="0",worker_index="1"} 15658.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="canceled",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="canceled",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="errored",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="errored",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="submitted",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="submitted",pool_id="0",worker_index="1"} 8.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="succeeded",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="succeeded",pool_id="0",worker_index="1"} 8.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="canceled",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="canceled",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="errored",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="errored",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="submitted",pool_id="0",worker_index="0"} 222924.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="submitted",pool_id="0",worker_index="1"} 252567.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="succeeded",pool_id="0",worker_index="0"} 222921.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="succeeded",pool_id="0",worker_index="1"} 252564.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="canceled",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="canceled",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="errored",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="errored",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="submitted",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="submitted",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="succeeded",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="succeeded",pool_id="0",worker_index="1"} 0.0
+# HELP cats_effect_runtime_wstp_worker_poller_operation_outstanding_count The current number of outstanding operations per category.
+# TYPE cats_effect_runtime_wstp_worker_poller_operation_outstanding_count gauge
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="accept",pool_id="0",worker_index="0"} 15630.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="accept",pool_id="0",worker_index="1"} 15658.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="connect",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="connect",pool_id="0",worker_index="1"} 8.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="read",pool_id="0",worker_index="0"} 222924.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="read",pool_id="0",worker_index="1"} 252567.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="write",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="write",pool_id="0",worker_index="1"} 0.0
+# HELP cats_effect_runtime_wstp_worker_thread_event_count_total The total number of events that happened to this WorkerThread.
+# TYPE cats_effect_runtime_wstp_worker_thread_event_count_total counter
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="blocked",worker_index="0"} 22064.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="blocked",worker_index="1"} 22250.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="parked",worker_index="0"} 9318602.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="parked",worker_index="1"} 9316150.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="polled",worker_index="0"} 1.245831007E9
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="polled",worker_index="1"} 1.248434773E9
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="respawn",worker_index="0"} 32.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="respawn",worker_index="1"} 45.0
+# HELP cats_effect_runtime_wstp_worker_thread_idle_duration_nanoseconds_total The total amount of time in nanoseconds that this WorkerThread has been idle.
+# TYPE cats_effect_runtime_wstp_worker_thread_idle_duration_nanoseconds_total counter
+cats_effect_runtime_wstp_worker_thread_idle_duration_nanoseconds_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 2.61012177871826E14
+cats_effect_runtime_wstp_worker_thread_idle_duration_nanoseconds_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 2.60523549933497E14
+# HELP cats_effect_runtime_wstp_worker_timerheap_next_due_nanoseconds Returns the time in nanoseconds till the next due to fire.
+# TYPE cats_effect_runtime_wstp_worker_timerheap_next_due_nanoseconds gauge
+cats_effect_runtime_wstp_worker_timerheap_next_due_nanoseconds{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 4.38254956E9
+cats_effect_runtime_wstp_worker_timerheap_next_due_nanoseconds{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 1.0931185E7
+# HELP cats_effect_runtime_wstp_worker_timerheap_outstanding_count The current number of the outstanding timers, that remain to be executed.
+# TYPE cats_effect_runtime_wstp_worker_timerheap_outstanding_count gauge
+cats_effect_runtime_wstp_worker_timerheap_outstanding_count{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 2.0
+cats_effect_runtime_wstp_worker_timerheap_outstanding_count{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 5.0
+# HELP cats_effect_runtime_wstp_worker_timerheap_packed_count_total The total number of times the heap packed itself to remove canceled timers.
+# TYPE cats_effect_runtime_wstp_worker_timerheap_packed_count_total counter
+cats_effect_runtime_wstp_worker_timerheap_packed_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 79926.0
+cats_effect_runtime_wstp_worker_timerheap_packed_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 73226.0
+# HELP cats_effect_runtime_wstp_worker_timerheap_timer_count_total The total number of the timers per state.
+# TYPE cats_effect_runtime_wstp_worker_timerheap_timer_count_total counter
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="canceled",worker_index="0"} 62585.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="canceled",worker_index="1"} 63315.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="executed",worker_index="0"} 5520397.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="executed",worker_index="1"} 5536360.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="scheduled",worker_index="0"} 2949423.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="scheduled",worker_index="1"} 2957807.0
+# TYPE db_client_connection_count gauge
+db_client_connection_count{db_client_connection_pool_name="payment",db_client_connection_state="used",otel_scope_name="payment-service"} 0.0
+db_client_connection_count{db_client_connection_pool_name="payment-method",db_client_connection_state="used",otel_scope_name="payment-service"} 0.0
+# TYPE db_client_connection_pending_requests gauge
+db_client_connection_pending_requests{db_client_connection_pool_name="payment",otel_scope_name="payment-service"} 0.0
+db_client_connection_pending_requests{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service"} 0.0
+# TYPE db_client_connection_wait_time_seconds histogram
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="0.005"} 58656
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="0.01"} 58668
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="0.025"} 58682
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="0.05"} 58684
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="0.075"} 58687
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="0.1"} 58687
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="0.15"} 58689
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="0.2"} 58689
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="0.25"} 58689
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="0.3"} 58689
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="0.4"} 58689
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="0.5"} 58690
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="0.6"} 58690
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="0.75"} 58690
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="1.0"} 58690
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="1.25"} 58691
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="1.5"} 58691
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="2.0"} 58691
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="2.5"} 58691
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="3.0"} 58691
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="4.0"} 58691
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="5.0"} 58691
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="7.5"} 58691
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="10.0"} 58691
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment",otel_scope_name="payment-service",le="+Inf"} 58691
+db_client_connection_wait_time_seconds_count{db_client_connection_pool_name="payment",otel_scope_name="payment-service"} 58691
+db_client_connection_wait_time_seconds_sum{db_client_connection_pool_name="payment",otel_scope_name="payment-service"} 5.132409268000009
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="0.005"} 265
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="0.01"} 266
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="0.025"} 266
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="0.05"} 266
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="0.075"} 266
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="0.1"} 266
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="0.15"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="0.2"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="0.25"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="0.3"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="0.4"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="0.5"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="0.6"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="0.75"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="1.0"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="1.25"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="1.5"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="2.0"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="2.5"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="3.0"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="4.0"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="5.0"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="7.5"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="10.0"} 267
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service",le="+Inf"} 267
+db_client_connection_wait_time_seconds_count{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service"} 267
+db_client_connection_wait_time_seconds_sum{db_client_connection_pool_name="payment-method",otel_scope_name="payment-service"} 0.14299478200000018
+# TYPE db_client_operation_duration_seconds histogram
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="0.005"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="0.01"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="0.025"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="0.05"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="0.075"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="0.1"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="0.15"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="0.2"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="0.25"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="0.3"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="0.4"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="0.5"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="0.6"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="0.75"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="1.0"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="1.25"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="1.5"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="2.0"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="2.5"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="3.0"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="4.0"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="5.0"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="7.5"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="10.0"} 0
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service",le="+Inf"} 1
+db_client_operation_duration_seconds_count{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service"} 1
+db_client_operation_duration_seconds_sum{db_operation="update_expired",db_system="postgresql",error_type="skunk.exception.EofException",otel_scope_name="payment-service"} 406.214299661
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="0.005"} 16
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="0.01"} 132
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="0.025"} 218
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="0.05"} 230
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="0.075"} 232
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="0.1"} 235
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="0.15"} 236
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="0.2"} 237
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="0.25"} 238
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="0.3"} 238
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="0.4"} 238
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="0.5"} 239
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="0.6"} 239
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="0.75"} 239
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="1.0"} 239
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="1.25"} 239
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="1.5"} 240
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="2.0"} 240
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="2.5"} 240
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="3.0"} 240
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="4.0"} 240
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="5.0"} 240
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="7.5"} 240
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="10.0"} 240
+db_client_operation_duration_seconds_bucket{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service",le="+Inf"} 240
+db_client_operation_duration_seconds_count{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service"} 240
+db_client_operation_duration_seconds_sum{db_operation="insert",db_system="postgresql",otel_scope_name="payment-service"} 5.175670182999999
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="0.005"} 28180
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="0.01"} 28924
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="0.025"} 29032
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="0.05"} 29052
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="0.075"} 29057
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="0.1"} 29067
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="0.15"} 29078
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="0.2"} 29084
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="0.25"} 29084
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="0.3"} 29084
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="0.4"} 29087
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="0.5"} 29087
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="0.6"} 29087
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="0.75"} 29088
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="1.0"} 29088
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="1.25"} 29088
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="1.5"} 29088
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="2.0"} 29088
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="2.5"} 29088
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="3.0"} 29088
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="4.0"} 29088
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="5.0"} 29088
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="7.5"} 29088
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="10.0"} 29088
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service",le="+Inf"} 29088
+db_client_operation_duration_seconds_count{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service"} 29088
+db_client_operation_duration_seconds_sum{db_operation="ping",db_system="postgresql",otel_scope_name="payment-service"} 60.29911507399999
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="0.005"} 263
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="0.01"} 344
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="0.025"} 357
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="0.05"} 360
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="0.075"} 360
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="0.1"} 363
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="0.15"} 364
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="0.2"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="0.25"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="0.3"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="0.4"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="0.5"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="0.6"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="0.75"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="1.0"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="1.25"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="1.5"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="2.0"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="2.5"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="3.0"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="4.0"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="5.0"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="7.5"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="10.0"} 365
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="payment-service",le="+Inf"} 365
+db_client_operation_duration_seconds_count{db_operation="select",db_system="postgresql",otel_scope_name="payment-service"} 365
+db_client_operation_duration_seconds_sum{db_operation="select",db_system="postgresql",otel_scope_name="payment-service"} 2.105329459000001
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="0.005"} 58
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="0.01"} 96
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="0.025"} 114
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="0.05"} 118
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="0.075"} 121
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="0.1"} 121
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="0.15"} 122
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="0.2"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="0.25"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="0.3"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="0.4"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="0.5"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="0.6"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="0.75"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="1.0"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="1.25"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="1.5"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="2.0"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="2.5"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="3.0"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="4.0"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="5.0"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="7.5"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="10.0"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service",le="+Inf"} 124
+db_client_operation_duration_seconds_count{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service"} 124
+db_client_operation_duration_seconds_sum{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="payment-service"} 1.529565690000001
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="0.005"} 8
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="0.01"} 50
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="0.025"} 92
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="0.05"} 96
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="0.075"} 96
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="0.1"} 97
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="0.15"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="0.2"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="0.25"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="0.3"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="0.4"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="0.5"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="0.6"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="0.75"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="1.0"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="1.25"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="1.5"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="2.0"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="2.5"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="3.0"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="4.0"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="5.0"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="7.5"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="10.0"} 98
+db_client_operation_duration_seconds_bucket{db_operation="update",db_system="postgresql",otel_scope_name="payment-service",le="+Inf"} 98
+db_client_operation_duration_seconds_count{db_operation="update",db_system="postgresql",otel_scope_name="payment-service"} 98
+db_client_operation_duration_seconds_sum{db_operation="update",db_system="postgresql",otel_scope_name="payment-service"} 1.2867011319999997
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="0.005"} 20390
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="0.01"} 28235
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="0.025"} 28897
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="0.05"} 28952
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="0.075"} 28975
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="0.1"} 28991
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="0.15"} 29009
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="0.2"} 29015
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="0.25"} 29020
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="0.3"} 29025
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="0.4"} 29031
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="0.5"} 29035
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="0.6"} 29037
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="0.75"} 29039
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="1.0"} 29041
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="1.25"} 29042
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="1.5"} 29042
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="2.0"} 29042
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="2.5"} 29042
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="3.0"} 29042
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="4.0"} 29043
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="5.0"} 29043
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="7.5"} 29043
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="10.0"} 29043
+db_client_operation_duration_seconds_bucket{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service",le="+Inf"} 29043
+db_client_operation_duration_seconds_count{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service"} 29043
+db_client_operation_duration_seconds_sum{db_operation="update_expired",db_system="postgresql",otel_scope_name="payment-service"} 146.79865487300017
+# TYPE http_server_request_duration_seconds histogram
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="0.01"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="0.025"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="0.05"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="0.075"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="0.1"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="0.15"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="0.2"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="0.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="0.3"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="0.4"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="0.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="0.6"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="0.75"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="1.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="1.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="1.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="2.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="2.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="3.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="4.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="5.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="7.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="10.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service",le="+Inf"} 1
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service"} 1
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="payment-service"} 0.065986501
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="0.01"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="0.025"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="0.05"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="0.075"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="0.1"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="0.15"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="0.2"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="0.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="0.3"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="0.4"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="0.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="0.6"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="0.75"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="1.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="1.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="1.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="2.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="2.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="3.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="4.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="5.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="7.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="10.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service",le="+Inf"} 1
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service"} 1
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="payment-service"} 0.007115591
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="0.005"} 14436
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="0.01"} 14530
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="0.025"} 14544
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="0.05"} 14550
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="0.075"} 14557
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="0.1"} 14560
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="0.15"} 14560
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="0.2"} 14562
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="0.25"} 14564
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="0.3"} 14564
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="0.4"} 14564
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="0.5"} 14565
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="0.6"} 14565
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="0.75"} 14566
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="1.0"} 14566
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="1.25"} 14566
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="1.5"} 14566
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="2.0"} 14566
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="2.5"} 14566
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="3.0"} 14566
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="4.0"} 14566
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="5.0"} 14566
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="7.5"} 14566
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="10.0"} 14566
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service",le="+Inf"} 14566
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service"} 14566
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="payment-service"} 9.61646777000001
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="0.005"} 27510
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="0.01"} 28798
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="0.025"} 29010
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="0.05"} 29036
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="0.075"} 29042
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="0.1"} 29061
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="0.15"} 29072
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="0.2"} 29080
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="0.25"} 29082
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="0.3"} 29083
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="0.4"} 29085
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="0.5"} 29086
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="0.6"} 29086
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="0.75"} 29086
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="1.0"} 29088
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="1.25"} 29088
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="1.5"} 29088
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="2.0"} 29088
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="2.5"} 29088
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="3.0"} 29088
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="4.0"} 29088
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="5.0"} 29088
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="7.5"} 29088
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="10.0"} 29088
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service",le="+Inf"} 29088
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service"} 29088
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="payment-service"} 76.71977443899976
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="0.005"} 38
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="0.01"} 87
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="0.025"} 108
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="0.05"} 118
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="0.075"} 121
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="0.1"} 121
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="0.15"} 121
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="0.2"} 121
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="0.25"} 123
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="0.3"} 123
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="0.4"} 123
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="0.5"} 123
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="0.6"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="0.75"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="1.0"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="1.25"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="1.5"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="2.0"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="2.5"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="3.0"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="4.0"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="5.0"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="7.5"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="10.0"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service",le="+Inf"} 124
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service"} 124
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="payment-service"} 2.2805146440000015
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="0.01"} 0
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="0.025"} 4
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="0.05"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="0.075"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="0.1"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="0.15"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="0.2"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="0.25"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="0.3"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="0.4"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="0.5"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="0.6"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="0.75"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="1.0"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="1.25"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="1.5"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="2.0"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="2.5"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="3.0"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="4.0"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="5.0"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="7.5"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="10.0"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service",le="+Inf"} 6
+http_server_request_duration_seconds_count{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service"} 6
+http_server_request_duration_seconds_sum{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorizations/{id}/expire",otel_scope_name="payment-service"} 0.159449608
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.01"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.025"} 82
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.05"} 104
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.075"} 107
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.1"} 108
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.15"} 110
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.2"} 110
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.25"} 111
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.3"} 111
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.4"} 112
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.5"} 113
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.6"} 113
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.75"} 113
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="1.0"} 113
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="1.25"} 113
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="1.5"} 114
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="2.0"} 114
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="2.5"} 114
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="3.0"} 114
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="4.0"} 114
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="5.0"} 114
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="7.5"} 114
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="10.0"} 114
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service",le="+Inf"} 114
+http_server_request_duration_seconds_count{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service"} 114
+http_server_request_duration_seconds_sum{http_request_method="POST",http_response_status_code="200",http_route="/payments/authorize",otel_scope_name="payment-service"} 4.956706258000003
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="0.01"} 36
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="0.025"} 106
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="0.05"} 115
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="0.075"} 118
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="0.1"} 120
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="0.15"} 120
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="0.2"} 121
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="0.25"} 121
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="0.3"} 121
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="0.4"} 121
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="0.5"} 121
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="0.6"} 122
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="0.75"} 122
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="1.0"} 122
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="1.25"} 122
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="1.5"} 122
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="2.0"} 123
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="2.5"} 123
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="3.0"} 123
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="4.0"} 123
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="5.0"} 123
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="7.5"} 123
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="10.0"} 123
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service",le="+Inf"} 123
+http_server_request_duration_seconds_count{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service"} 123
+http_server_request_duration_seconds_sum{http_request_method="POST",http_response_status_code="201",http_route="/payments/methods",otel_scope_name="payment-service"} 4.514664572
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.01"} 0
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.025"} 2
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.05"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.075"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.1"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.15"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.2"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.25"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.3"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.4"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.5"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.6"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="0.75"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="1.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="1.25"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="1.5"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="2.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="2.5"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="3.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="4.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="5.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="7.5"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="10.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service",le="+Inf"} 3
+http_server_request_duration_seconds_count{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service"} 3
+http_server_request_duration_seconds_sum{http_request_method="POST",http_response_status_code="402",http_route="/payments/authorize",otel_scope_name="payment-service"} 0.061386792
+# HELP jvm_class_count Number of classes currently loaded.
+# TYPE jvm_class_count gauge
+jvm_class_count{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 18992.0
+# HELP jvm_class_loaded_total Number of classes loaded since JVM start.
+# TYPE jvm_class_loaded_total counter
+jvm_class_loaded_total{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 19170.0
+# HELP jvm_class_unloaded_total Number of classes unloaded since JVM start.
+# TYPE jvm_class_unloaded_total counter
+jvm_class_unloaded_total{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 178.0
+# HELP jvm_cpu_count Number of processors available to the Java virtual machine.
+# TYPE jvm_cpu_count gauge
+jvm_cpu_count{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.0
+# HELP jvm_cpu_recent_utilization Recent CPU utilization for the process as reported by the JVM.
+# TYPE jvm_cpu_recent_utilization gauge
+jvm_cpu_recent_utilization{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 0.1111111111111111
+# HELP jvm_cpu_time_seconds_total CPU time used by the process as reported by the JVM.
+# TYPE jvm_cpu_time_seconds_total counter
+jvm_cpu_time_seconds_total{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 5659.54
+# HELP jvm_gc_duration_seconds Duration of JVM garbage collection actions.
+# TYPE jvm_gc_duration_seconds histogram
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="0.01"} 0
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="0.1"} 0
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="1.0"} 3
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="10.0"} 4
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="+Inf"} 4
+jvm_gc_duration_seconds_count{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 4
+jvm_gc_duration_seconds_sum{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 3.096
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="0.01"} 7883
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="0.1"} 8301
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="1.0"} 8316
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="10.0"} 8317
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="+Inf"} 8317
+jvm_gc_duration_seconds_count{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 8317
+jvm_gc_duration_seconds_sum{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 37.45000000000108
+# HELP jvm_memory_committed_bytes Measure of memory committed.
+# TYPE jvm_memory_committed_bytes gauge
+jvm_memory_committed_bytes{jvm_memory_pool_name="CodeHeap 'non-nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2555904.0
+jvm_memory_committed_bytes{jvm_memory_pool_name="CodeHeap 'non-profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2.5624576E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="CodeHeap 'profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 4.3778048E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="Compressed Class Space",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.4352384E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="Eden Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2.0381696E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="Metaspace",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.20979456E8
+jvm_memory_committed_bytes{jvm_memory_pool_name="Survivor Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2490368.0
+jvm_memory_committed_bytes{jvm_memory_pool_name="Tenured Gen",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 5.0642944E7
+# HELP jvm_memory_limit_bytes Measure of max obtainable memory.
+# TYPE jvm_memory_limit_bytes gauge
+jvm_memory_limit_bytes{jvm_memory_pool_name="CodeHeap 'non-nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 5828608.0
+jvm_memory_limit_bytes{jvm_memory_pool_name="CodeHeap 'non-profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.22916864E8
+jvm_memory_limit_bytes{jvm_memory_pool_name="CodeHeap 'profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.22912768E8
+jvm_memory_limit_bytes{jvm_memory_pool_name="Compressed Class Space",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.073741824E9
+jvm_memory_limit_bytes{jvm_memory_pool_name="Eden Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 5.767168E7
+jvm_memory_limit_bytes{jvm_memory_pool_name="Survivor Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 7143424.0
+jvm_memory_limit_bytes{jvm_memory_pool_name="Tenured Gen",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.44048128E8
+# HELP jvm_memory_used_after_last_gc_bytes Measure of memory used, as measured after the most recent garbage collection event on this pool.
+# TYPE jvm_memory_used_after_last_gc_bytes gauge
+jvm_memory_used_after_last_gc_bytes{jvm_memory_pool_name="Eden Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 0.0
+jvm_memory_used_after_last_gc_bytes{jvm_memory_pool_name="Survivor Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 84616.0
+jvm_memory_used_after_last_gc_bytes{jvm_memory_pool_name="Tenured Gen",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 3.0383464E7
+# HELP jvm_memory_used_bytes Measure of memory used.
+# TYPE jvm_memory_used_bytes gauge
+jvm_memory_used_bytes{jvm_memory_pool_name="CodeHeap 'non-nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1780224.0
+jvm_memory_used_bytes{jvm_memory_pool_name="CodeHeap 'non-profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2.449664E7
+jvm_memory_used_bytes{jvm_memory_pool_name="CodeHeap 'profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 3.5325184E7
+jvm_memory_used_bytes{jvm_memory_pool_name="Compressed Class Space",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.4047528E7
+jvm_memory_used_bytes{jvm_memory_pool_name="Eden Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 7932384.0
+jvm_memory_used_bytes{jvm_memory_pool_name="Metaspace",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.20271312E8
+jvm_memory_used_bytes{jvm_memory_pool_name="Survivor Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 84616.0
+jvm_memory_used_bytes{jvm_memory_pool_name="Tenured Gen",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 3.1045816E7
+# HELP jvm_thread_count Number of executing platform threads.
+# TYPE jvm_thread_count gauge
+jvm_thread_count{jvm_thread_daemon="false",jvm_thread_state="waiting",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.0
+jvm_thread_count{jvm_thread_daemon="true",jvm_thread_state="runnable",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 12.0
+jvm_thread_count{jvm_thread_daemon="true",jvm_thread_state="timed_waiting",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 12.0
+jvm_thread_count{jvm_thread_daemon="true",jvm_thread_state="waiting",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.0
+# TYPE payments_authorizations_expired_total counter
+payments_authorizations_expired_total{otel_scope_name="payment-service"} 6.0
+# TYPE payments_authorize_outcome_total counter
+payments_authorize_outcome_total{otel_scope_name="payment-service",outcome="authorized"} 114.0
+payments_authorize_outcome_total{otel_scope_name="payment-service",outcome="declined"} 3.0
+# TYPE payments_capture_outcome_total counter
+payments_capture_outcome_total{otel_scope_name="payment-service",outcome="captured"} 18.0
+payments_capture_outcome_total{otel_scope_name="payment-service",outcome="failed"} 9.0
+# TYPE payments_uncaptured_count gauge
+payments_uncaptured_count{otel_scope_name="payment-service"} 5.0
+# TYPE payments_uncaptured_oldest_age_seconds gauge
+payments_uncaptured_oldest_age_seconds{otel_scope_name="payment-service"} 110.875
+# TYPE payments_voided_total counter
+payments_voided_total{otel_scope_name="payment-service"} 65.0
+# HELP purekafka_consumer_event_age_seconds Age of a Kafka record when consumed (now - timestamp).
+# TYPE purekafka_consumer_event_age_seconds histogram
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service",le="0.01"} 1
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service",le="0.025"} 2
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service",le="0.05"} 3
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service",le="0.1"} 12
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service",le="0.25"} 32
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service",le="0.5"} 66
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service",le="1.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service",le="2.5"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service",le="5.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service",le="10.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service",le="30.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service",le="60.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service",le="120.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service",le="300.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service",le="600.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service",le="+Inf"} 68
+purekafka_consumer_event_age_seconds_count{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service"} 68
+purekafka_consumer_event_age_seconds_sum{messaging_consumer_group_name="payment-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="payment-service"} 18.007999999999996
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service",le="0.01"} 0
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service",le="0.025"} 0
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service",le="0.05"} 3
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service",le="0.1"} 7
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service",le="0.25"} 21
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service",le="0.5"} 53
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service",le="1.0"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service",le="2.5"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service",le="5.0"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service",le="10.0"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service",le="30.0"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service",le="60.0"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service",le="120.0"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service",le="300.0"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service",le="600.0"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service",le="+Inf"} 57
+purekafka_consumer_event_age_seconds_count{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service"} 57
+purekafka_consumer_event_age_seconds_sum{messaging_consumer_group_name="payment-service-order-events",messaging_destination_name="order-events",otel_scope_name="payment-service"} 17.24299999999999
+# TYPE purekafka_retry_attempts_total counter
+purekafka_retry_attempts_total{otel_scope_name="payment-service",outcome="succeeded"} 98.0
+# TYPE target_info gauge
+target_info{service_name="unknown_service:java",telemetry_sdk_language="java",telemetry_sdk_name="opentelemetry",telemetry_sdk_version="1.66.0"} 1

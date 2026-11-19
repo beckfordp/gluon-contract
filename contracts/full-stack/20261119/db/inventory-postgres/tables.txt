@@ -1,0 +1,4 @@
+public.flyway_schema_history|8
+public.inventory_reconciliation|0
+public.inventory|100
+public.order_reservations|39

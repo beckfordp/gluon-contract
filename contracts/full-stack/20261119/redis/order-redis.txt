@@ -1,0 +1,95 @@
+key: order-history:v2:092d93c9-a46a-44af-a03e-ad4904be6b02
+type: string
+ttl: 23
+[{"id":"db6e5b44-2322-469f-9df6-2296b9e40569","customerId":"092d93c9-a46a-44af-a03e-ad4904be6b02","totalCents":440000,"status":"cancelled","items":[{"id":"2f975326-9d4a-42bc-8de1-ed8c3d793854","sku":"watch-raymondweil-freelancer","productName":"Raymond Weil Freelancer","unitPriceCents":440000,"quantity":1}],"createdAt":"2026-11-19T22:24:00.503214Z","updatedAt":"2026-11-19T22:24:03.497057Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":"acceptance-1795127040221-843h7h@gluon.test"}]
+
+key: order-history:v2:163640bd-6ed3-4dd4-9012-46d9d9968574
+type: string
+ttl: 10
+[{"id":"1b1cbd79-990d-4383-9cf2-40e65f7c113c","customerId":"163640bd-6ed3-4dd4-9012-46d9d9968574","totalCents":440000,"status":"authorized","items":[{"id":"e61fff0d-0142-47f3-85ac-b8e90c0d6e4f","sku":"watch-raymondweil-freelancer","productName":"Raymond Weil Freelancer","unitPriceCents":440000,"quantity":1}],"createdAt":"2026-11-19T22:23:50.919731Z","updatedAt":"2026-11-19T22:23:50.919731Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":"acceptance-1795127030739-daislc@gluon.test"}]
+
+key: order-history:v2:1870d887-e916-493b-84ad-ab2a7702c5e0
+type: string
+ttl: 7
+[{"id":"61006122-c3ea-419a-a366-3326c59ec815","customerId":"1870d887-e916-493b-84ad-ab2a7702c5e0","totalCents":440000,"status":"authorized","items":[{"id":"1c8eb10b-8f7d-45e9-9752-104aeeea299e","sku":"watch-raymondweil-freelancer","productName":"Raymond Weil Freelancer","unitPriceCents":440000,"quantity":1}],"createdAt":"2026-11-19T22:23:46.865003Z","updatedAt":"2026-11-19T22:23:46.865003Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":"acceptance-1795127026624-cyblo@gluon.test"}]
+
+key: order-history:v2:2bbdeccf-0b99-464e-bed3-4618ffc8289a
+type: string
+ttl: 13
+[{"id":"2952e53e-ebbd-48dc-ba55-2617b199ea6d","customerId":"2bbdeccf-0b99-464e-bed3-4618ffc8289a","totalCents":450000,"status":"payment_failed","items":[{"id":"9763781d-e270-4aa2-a4f8-f41ffae26734","sku":"watch-mido-commander","productName":"Mido Commander","unitPriceCents":450000,"quantity":1}],"createdAt":"2026-11-19T22:23:50.924798Z","updatedAt":"2026-11-19T22:23:53.688987Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":"acceptance-1795127030740-buwfux@gluon.test"}]
+
+key: order-history:v2:4247f0a0-3e3c-4853-9a9a-e06122a1aa10
+type: string
+ttl: 4
+[{"id":"df6fe9f8-83ec-4e86-925e-303d7c77a22c","customerId":"4247f0a0-3e3c-4853-9a9a-e06122a1aa10","totalCents":440000,"status":"dispatch_failed","items":[{"id":"58e9b075-02ee-4fc6-8a2e-e810384d5907","sku":"watch-raymondweil-freelancer","productName":"Raymond Weil Freelancer","unitPriceCents":440000,"quantity":1}],"createdAt":"2026-11-19T22:23:43.815298Z","updatedAt":"2026-11-19T22:23:45.527747Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":"acceptance-1795127023690-kaqnvv@gluon.test"}]
+
+key: order-history:v2:4c6aa01e-6da5-40de-91dc-f31333f6e9db
+type: string
+ttl: 1
+[{"id":"90dfc8f1-fa66-4e1c-b42a-384f6c759aef","customerId":"4c6aa01e-6da5-40de-91dc-f31333f6e9db","totalCents":440000,"status":"dispatch_failed","items":[{"id":"259bd072-e37a-4342-b7b3-6d467c5a3e16","sku":"watch-raymondweil-freelancer","productName":"Raymond Weil Freelancer","unitPriceCents":440000,"quantity":1}],"createdAt":"2026-11-19T22:23:40.700092Z","updatedAt":"2026-11-19T22:23:42.016603Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":"acceptance-1795127020246-h7f80z@gluon.test"}]
+
+key: order-history:v2:50faf1e0-bab9-48cc-9a45-24c144f2a753
+type: string
+ttl: 8
+[{"id":"f375744c-00ff-4b2a-b7d0-8daefecc3ba0","customerId":"50faf1e0-bab9-48cc-9a45-24c144f2a753","totalCents":450000,"status":"confirmed","items":[{"id":"2fc03e9c-22c4-40e1-bd7a-75862fc8127b","sku":"watch-mido-commander","productName":"Mido Commander","unitPriceCents":450000,"quantity":1}],"createdAt":"2026-11-19T22:23:45.615304Z","updatedAt":"2026-11-19T22:23:48.665824Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":"acceptance-1795127025465-n61ud5@gluon.test"}]
+
+key: order-history:v2:563435bc-e484-4964-8102-465b3a8480da
+type: string
+ttl: 41
+[{"id":"03bb0a91-56e2-4df2-962a-c93a8d31747a","customerId":"563435bc-e484-4964-8102-465b3a8480da","totalCents":450000,"status":"cancelled","items":[{"id":"9032a13d-0f56-425c-873a-3355fdf7e6ec","sku":"watch-mido-commander","productName":"Mido Commander","unitPriceCents":450000,"quantity":1}],"createdAt":"2026-11-19T22:24:18.992524Z","updatedAt":"2026-11-19T22:24:20.825432Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":"acceptance-1795127058869-nf96z0@gluon.test"}]
+
+key: order-history:v2:76cf094e-7ecc-4f6b-929b-2bc6cdd6de35
+type: string
+ttl: 46
+[{"id":"442a94d1-b1f3-4e50-b006-3ddf45378d51","customerId":"76cf094e-7ecc-4f6b-929b-2bc6cdd6de35","totalCents":450000,"status":"authorized","items":[{"id":"7396cc2e-e9c0-418b-8c98-aa8da862ff1d","sku":"watch-mido-commander","productName":"Mido Commander","unitPriceCents":450000,"quantity":1}],"createdAt":"2026-11-19T22:24:27.426486Z","updatedAt":"2026-11-19T22:24:27.426486Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":null}]
+
+key: order-history:v2:9b047b5f-7204-43f1-b572-e3241dc442ba
+type: string
+ttl: 29
+[{"id":"b6354cf2-4922-4432-b5b2-5c9e0e6908b8","customerId":"9b047b5f-7204-43f1-b572-e3241dc442ba","totalCents":440000,"status":"confirmed","items":[{"id":"02342b3f-e565-4637-8db9-4f321b0955f3","sku":"watch-raymondweil-freelancer","productName":"Raymond Weil Freelancer","unitPriceCents":440000,"quantity":1}],"createdAt":"2026-11-19T22:24:07.270820Z","updatedAt":"2026-11-19T22:24:10.030662Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":"acceptance-1795127046180-tahf94@gluon.test"}]
+
+key: order-history:v2:9e96b5f2-8263-4129-8bb9-d77919e2773a
+type: string
+ttl: 33
+[{"id":"8ad44200-8033-4c75-9c3d-931859a13f47","customerId":"9e96b5f2-8263-4129-8bb9-d77919e2773a","totalCents":450000,"status":"dispatch_failed","items":[{"id":"8f767f21-d355-4e6f-8aac-6c885110da71","sku":"watch-mido-commander","productName":"Mido Commander","unitPriceCents":450000,"quantity":1}],"createdAt":"2026-11-19T22:24:12.480606Z","updatedAt":"2026-11-19T22:24:13.900431Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":"acceptance-1795127052307-1rennn@gluon.test"}]
+
+key: order-history:v2:a41fb9f9-6bcd-4039-9556-bbce3e1cb704
+type: string
+ttl: 29
+[{"id":"57492b46-0b2c-43b3-958c-6f5320621f39","customerId":"a41fb9f9-6bcd-4039-9556-bbce3e1cb704","totalCents":450000,"status":"payment_failed","items":[{"id":"65590c5b-5f45-4464-87b1-239cd0ecf71f","sku":"watch-mido-commander","productName":"Mido Commander","unitPriceCents":450000,"quantity":1}],"createdAt":"2026-11-19T22:24:07.645213Z","updatedAt":"2026-11-19T22:24:09.978396Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":"acceptance-1795127047181-x83cd4@gluon.test"}]
+
+key: order-history:v2:a8a3bc5c-0509-4565-a759-e6a128276662
+type: string
+ttl: 1
+[{"id":"ec9c2461-49ee-4710-9cad-94d37c8fb752","customerId":"a8a3bc5c-0509-4565-a759-e6a128276662","totalCents":450000,"status":"authorized","items":[{"id":"d70cf44e-b32d-40fb-85c9-35a9e776fa9e","sku":"watch-mido-commander","productName":"Mido Commander","unitPriceCents":450000,"quantity":1}],"createdAt":"2026-11-19T22:23:41.659464Z","updatedAt":"2026-11-19T22:23:41.659464Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":"acceptance-1795127021509-ly1slz@gluon.test"}]
+
+key: order-history:v2:abd92f64-12bc-4bf9-a566-5368156859c7
+type: string
+ttl: 17
+[{"id":"6e46d990-0190-4499-9a09-e81f00b8d748","customerId":"abd92f64-12bc-4bf9-a566-5368156859c7","totalCents":440000,"status":"cancelled","items":[{"id":"4e5e6f4d-55ad-492f-b261-3fad3e3ef20e","sku":"watch-raymondweil-freelancer","productName":"Raymond Weil Freelancer","unitPriceCents":440000,"quantity":1}],"createdAt":"2026-11-19T22:23:53.721626Z","updatedAt":"2026-11-19T22:23:55.470541Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":"acceptance-1795127033574-dckvmt@gluon.test"}]
+
+key: order-history:v2:afffb03f-14e5-4a74-bfd7-9c75bd07bfc9
+type: string
+ttl: 31
+[]
+
+key: order-history:v2:b5f0bdb7-08f2-4ead-86ba-a58be12fa505
+type: string
+ttl: 46
+[]
+
+key: order-history:v2:c146f52b-0674-4bf2-918f-b8f12018477d
+type: string
+ttl: 22
+[{"id":"781b93eb-3f6d-408f-b53a-09a872ffd334","customerId":"c146f52b-0674-4bf2-918f-b8f12018477d","totalCents":450000,"status":"confirmed","items":[{"id":"1bcd43b6-ac9a-4bad-a595-2b75ea7e0abf","sku":"watch-mido-commander","productName":"Mido Commander","unitPriceCents":450000,"quantity":1}],"createdAt":"2026-11-19T22:24:00.110582Z","updatedAt":"2026-11-19T22:24:03.443705Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":"acceptance-1795127037717-2wodky@gluon.test"}]
+
+key: order-history:v2:d0e7ae64-aa0f-4aff-9fc2-1002f738bff7
+type: string
+ttl: 44
+[{"id":"9eaec5c8-f904-40f1-9314-5494c9d8f2e9","customerId":"d0e7ae64-aa0f-4aff-9fc2-1002f738bff7","totalCents":450000,"status":"cancelled","items":[{"id":"feab7481-f512-43a9-8db0-f75bd0c84979","sku":"watch-mido-commander","productName":"Mido Commander","unitPriceCents":450000,"quantity":1}],"createdAt":"2026-11-19T22:24:22.867325Z","updatedAt":"2026-11-19T22:24:25.025582Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":"acceptance-1795127062740-hmkqn4@gluon.test"}]
+
+key: order-history:v2:eac16fe1-747e-4574-b56c-b6423036829d
+type: string
+ttl: 35
+[{"id":"63a983e7-7c36-47b6-836e-ceaa0ddc0ceb","customerId":"eac16fe1-747e-4574-b56c-b6423036829d","totalCents":450000,"status":"authorized","items":[{"id":"0d0be7a6-a5a0-4173-8464-acb4b8f9554f","sku":"watch-mido-commander","productName":"Mido Commander","unitPriceCents":450000,"quantity":1}],"createdAt":"2026-11-19T22:24:15.148732Z","updatedAt":"2026-11-19T22:24:15.148732Z","shippingAddress":{"line1":"1 Acceptance Way","line2":null,"city":"London","postalCode":"EC1A 1BB","country":"GB"},"guestEmail":"acceptance-1795127055029-ifl7im@gluon.test"}]
+

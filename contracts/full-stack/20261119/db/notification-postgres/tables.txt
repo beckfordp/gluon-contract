@@ -1,0 +1,2 @@
+public.flyway_schema_history|2
+public.sent_email|61

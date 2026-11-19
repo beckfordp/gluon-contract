@@ -1,0 +1,5 @@
+public.flyway_schema_history|12
+public.outbox_events|49
+public.payment_methods|41
+public.payment_reconciliation|0
+public.payment|39

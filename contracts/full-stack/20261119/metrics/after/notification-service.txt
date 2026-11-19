@@ -1,0 +1,489 @@
+# HELP cats_effect_runtime_cpu_starvation_clock_drift_current_milliseconds The current CPU drift in milliseconds.
+# TYPE cats_effect_runtime_cpu_starvation_clock_drift_current_milliseconds gauge
+cats_effect_runtime_cpu_starvation_clock_drift_current_milliseconds{otel_scope_name="cats.effect.runtime"} 0.0
+# HELP cats_effect_runtime_cpu_starvation_clock_drift_max_milliseconds The max CPU drift in milliseconds.
+# TYPE cats_effect_runtime_cpu_starvation_clock_drift_max_milliseconds gauge
+cats_effect_runtime_cpu_starvation_clock_drift_max_milliseconds{otel_scope_name="cats.effect.runtime"} 2.7178387E7
+# HELP cats_effect_runtime_cpu_starvation_count_total The number of CPU starvation events.
+# TYPE cats_effect_runtime_cpu_starvation_count_total counter
+cats_effect_runtime_cpu_starvation_count_total{otel_scope_name="cats.effect.runtime"} 168.0
+# HELP cats_effect_runtime_wstp_compute_fiber_enqueued_count The total number of fibers enqueued on all local queues.
+# TYPE cats_effect_runtime_wstp_compute_fiber_enqueued_count gauge
+cats_effect_runtime_wstp_compute_fiber_enqueued_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 0.0
+# HELP cats_effect_runtime_wstp_compute_fiber_suspended_count The number of fibers which are currently asynchronously suspended.
+# TYPE cats_effect_runtime_wstp_compute_fiber_suspended_count gauge
+cats_effect_runtime_wstp_compute_fiber_suspended_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 264.0
+# HELP cats_effect_runtime_wstp_compute_thread_active_count The number of active worker thread instances currently executing fibers on the compute thread pool.
+# TYPE cats_effect_runtime_wstp_compute_thread_active_count gauge
+cats_effect_runtime_wstp_compute_thread_active_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 1.0
+# HELP cats_effect_runtime_wstp_compute_thread_blocked_count The number of worker thread instances that can run blocking actions on the compute thread pool.
+# TYPE cats_effect_runtime_wstp_compute_thread_blocked_count gauge
+cats_effect_runtime_wstp_compute_thread_blocked_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 1.0
+# HELP cats_effect_runtime_wstp_compute_thread_count The number of worker thread instances backing the work-stealing thread pool (WSTP).
+# TYPE cats_effect_runtime_wstp_compute_thread_count gauge
+cats_effect_runtime_wstp_compute_thread_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 2.0
+# HELP cats_effect_runtime_wstp_compute_thread_searching_count The number of worker thread instances currently searching for fibers to steal from other worker threads.
+# TYPE cats_effect_runtime_wstp_compute_thread_searching_count gauge
+cats_effect_runtime_wstp_compute_thread_searching_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 0.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_count_total The total number of fibers enqueued during the lifetime of the local queue.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_count_total counter
+cats_effect_runtime_wstp_worker_localqueue_fiber_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 1.2455257E7
+cats_effect_runtime_wstp_worker_localqueue_fiber_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 1.2313131E7
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_enqueued_count The current number of enqueued fibers.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_enqueued_count gauge
+cats_effect_runtime_wstp_worker_localqueue_fiber_enqueued_count{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_enqueued_count{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 0.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_spillover_count_total The total number of fibers spilt over to the external queue.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_spillover_count_total counter
+cats_effect_runtime_wstp_worker_localqueue_fiber_spillover_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_spillover_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 0.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_steal_attempt_count_total The total number of successful steal attempts by other worker threads.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_steal_attempt_count_total counter
+cats_effect_runtime_wstp_worker_localqueue_fiber_steal_attempt_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 1210582.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_steal_attempt_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 1193513.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_stolen_count_total The total number of stolen fibers by other worker threads.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_stolen_count_total counter
+cats_effect_runtime_wstp_worker_localqueue_fiber_stolen_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 1215882.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_stolen_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 1199010.0
+# HELP cats_effect_runtime_wstp_worker_poller_operation_count_total The total number of the operations per category and outcome.
+# TYPE cats_effect_runtime_wstp_worker_poller_operation_count_total counter
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="canceled",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="canceled",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="errored",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="errored",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="submitted",pool_id="0",worker_index="0"} 21883.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="submitted",pool_id="0",worker_index="1"} 21843.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="succeeded",pool_id="0",worker_index="0"} 21882.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="succeeded",pool_id="0",worker_index="1"} 21843.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="canceled",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="canceled",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="errored",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="errored",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="submitted",pool_id="0",worker_index="0"} 5.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="submitted",pool_id="0",worker_index="1"} 5.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="succeeded",pool_id="0",worker_index="0"} 5.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="succeeded",pool_id="0",worker_index="1"} 5.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="canceled",pool_id="0",worker_index="0"} 2.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="canceled",pool_id="0",worker_index="1"} 2.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="errored",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="errored",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="submitted",pool_id="0",worker_index="0"} 64769.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="submitted",pool_id="0",worker_index="1"} 34611.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="succeeded",pool_id="0",worker_index="0"} 64763.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="succeeded",pool_id="0",worker_index="1"} 34608.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="canceled",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="canceled",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="errored",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="errored",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="submitted",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="submitted",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="succeeded",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="succeeded",pool_id="0",worker_index="1"} 0.0
+# HELP cats_effect_runtime_wstp_worker_poller_operation_outstanding_count The current number of outstanding operations per category.
+# TYPE cats_effect_runtime_wstp_worker_poller_operation_outstanding_count gauge
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="accept",pool_id="0",worker_index="0"} 21883.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="accept",pool_id="0",worker_index="1"} 21843.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="connect",pool_id="0",worker_index="0"} 5.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="connect",pool_id="0",worker_index="1"} 5.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="read",pool_id="0",worker_index="0"} 64769.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="read",pool_id="0",worker_index="1"} 34611.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="write",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="write",pool_id="0",worker_index="1"} 0.0
+# HELP cats_effect_runtime_wstp_worker_thread_event_count_total The total number of events that happened to this WorkerThread.
+# TYPE cats_effect_runtime_wstp_worker_thread_event_count_total counter
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="blocked",worker_index="0"} 21942.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="blocked",worker_index="1"} 22066.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="parked",worker_index="0"} 1.6441713E7
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="parked",worker_index="1"} 1.6458809E7
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="polled",worker_index="0"} 2.318561158E9
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="polled",worker_index="1"} 2.311499713E9
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="respawn",worker_index="0"} 16.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="respawn",worker_index="1"} 26.0
+# HELP cats_effect_runtime_wstp_worker_thread_idle_duration_nanoseconds_total The total amount of time in nanoseconds that this WorkerThread has been idle.
+# TYPE cats_effect_runtime_wstp_worker_thread_idle_duration_nanoseconds_total counter
+cats_effect_runtime_wstp_worker_thread_idle_duration_nanoseconds_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 2.59687316215714E14
+cats_effect_runtime_wstp_worker_thread_idle_duration_nanoseconds_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 2.59650234347113E14
+# HELP cats_effect_runtime_wstp_worker_timerheap_next_due_nanoseconds Returns the time in nanoseconds till the next due to fire.
+# TYPE cats_effect_runtime_wstp_worker_timerheap_next_due_nanoseconds gauge
+cats_effect_runtime_wstp_worker_timerheap_next_due_nanoseconds{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 4.5552474E7
+cats_effect_runtime_wstp_worker_timerheap_next_due_nanoseconds{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 1.0641405E7
+# HELP cats_effect_runtime_wstp_worker_timerheap_outstanding_count The current number of the outstanding timers, that remain to be executed.
+# TYPE cats_effect_runtime_wstp_worker_timerheap_outstanding_count gauge
+cats_effect_runtime_wstp_worker_timerheap_outstanding_count{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 1.0
+cats_effect_runtime_wstp_worker_timerheap_outstanding_count{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 7.0
+# HELP cats_effect_runtime_wstp_worker_timerheap_packed_count_total The total number of times the heap packed itself to remove canceled timers.
+# TYPE cats_effect_runtime_wstp_worker_timerheap_packed_count_total counter
+cats_effect_runtime_wstp_worker_timerheap_packed_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 11424.0
+cats_effect_runtime_wstp_worker_timerheap_packed_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 9766.0
+# HELP cats_effect_runtime_wstp_worker_timerheap_timer_count_total The total number of the timers per state.
+# TYPE cats_effect_runtime_wstp_worker_timerheap_timer_count_total counter
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="canceled",worker_index="0"} 63205.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="canceled",worker_index="1"} 62526.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="executed",worker_index="0"} 1.0821887E7
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="executed",worker_index="1"} 1.0808074E7
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="scheduled",worker_index="0"} 5770382.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="scheduled",worker_index="1"} 5763095.0
+# TYPE db_client_connection_count gauge
+db_client_connection_count{db_client_connection_pool_name="notification",db_client_connection_state="used",otel_scope_name="notification-service"} 0.0
+# TYPE db_client_connection_pending_requests gauge
+db_client_connection_pending_requests{db_client_connection_pool_name="notification",otel_scope_name="notification-service"} 0.0
+# TYPE db_client_connection_wait_time_seconds histogram
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="0.005"} 29755
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="0.01"} 29759
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="0.025"} 29768
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="0.05"} 29768
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="0.075"} 29768
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="0.1"} 29770
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="0.15"} 29770
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="0.2"} 29770
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="0.25"} 29770
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="0.3"} 29770
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="0.4"} 29770
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="0.5"} 29770
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="0.6"} 29770
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="0.75"} 29770
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="1.0"} 29770
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="1.25"} 29770
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="1.5"} 29770
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="2.0"} 29770
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="2.5"} 29770
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="3.0"} 29771
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="4.0"} 29771
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="5.0"} 29771
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="7.5"} 29771
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="10.0"} 29771
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="notification",otel_scope_name="notification-service",le="+Inf"} 29771
+db_client_connection_wait_time_seconds_count{db_client_connection_pool_name="notification",otel_scope_name="notification-service"} 29771
+db_client_connection_wait_time_seconds_sum{db_client_connection_pool_name="notification",otel_scope_name="notification-service"} 5.134295904999966
+# TYPE http_server_request_duration_seconds histogram
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="0.01"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="0.025"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="0.05"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="0.075"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="0.1"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="0.15"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="0.2"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="0.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="0.3"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="0.4"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="0.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="0.6"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="0.75"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="1.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="1.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="1.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="2.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="2.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="3.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="4.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="5.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="7.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="10.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service",le="+Inf"} 1
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service"} 1
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="notification-service"} 0.035176787
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="0.01"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="0.025"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="0.05"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="0.075"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="0.1"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="0.15"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="0.2"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="0.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="0.3"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="0.4"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="0.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="0.6"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="0.75"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="1.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="1.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="1.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="2.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="2.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="3.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="4.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="5.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="7.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="10.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service",le="+Inf"} 1
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service"} 1
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="notification-service"} 0.005257286
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="0.005"} 42
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="0.01"} 105
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="0.025"} 137
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="0.05"} 145
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="0.075"} 146
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="0.1"} 146
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="0.15"} 149
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="0.2"} 151
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="0.25"} 153
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="0.3"} 153
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="0.4"} 153
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="0.5"} 153
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="0.6"} 153
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="0.75"} 153
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="1.0"} 153
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="1.25"} 153
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="1.5"} 153
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="2.0"} 153
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="2.5"} 153
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="3.0"} 153
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="4.0"} 153
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="5.0"} 153
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="7.5"} 153
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="10.0"} 153
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service",le="+Inf"} 153
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service"} 153
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/emails",otel_scope_name="notification-service"} 2.464452139000001
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="0.005"} 14488
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="0.01"} 14521
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="0.025"} 14547
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="0.05"} 14554
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="0.075"} 14557
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="0.1"} 14561
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="0.15"} 14562
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="0.2"} 14567
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="0.25"} 14568
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="0.3"} 14572
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="0.4"} 14575
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="0.5"} 14576
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="0.6"} 14577
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="0.75"} 14578
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="1.0"} 14579
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="1.25"} 14579
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="1.5"} 14580
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="2.0"} 14580
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="2.5"} 14580
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="3.0"} 14581
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="4.0"} 14582
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="5.0"} 14583
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="7.5"} 14584
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="10.0"} 14586
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service",le="+Inf"} 14586
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service"} 14586
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="notification-service"} 49.46434925299958
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="0.005"} 26020
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="0.01"} 28742
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="0.025"} 28986
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="0.05"} 29017
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="0.075"} 29030
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="0.1"} 29053
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="0.15"} 29069
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="0.2"} 29073
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="0.25"} 29078
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="0.3"} 29080
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="0.4"} 29081
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="0.5"} 29081
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="0.6"} 29083
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="0.75"} 29084
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="1.0"} 29087
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="1.25"} 29087
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="1.5"} 29087
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="2.0"} 29088
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="2.5"} 29088
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="3.0"} 29088
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="4.0"} 29088
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="5.0"} 29089
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="7.5"} 29089
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="10.0"} 29089
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service",le="+Inf"} 29089
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service"} 29089
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="notification-service"} 106.96434090600036
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="0.01"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="0.025"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="0.05"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="0.075"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="0.1"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="0.15"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="0.2"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="0.25"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="0.3"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="0.4"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="0.5"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="0.6"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="0.75"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="1.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="1.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="1.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="2.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="2.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="3.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="4.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="5.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="7.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="10.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service",le="+Inf"} 1
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service"} 1
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="503",http_route="/health/ready",otel_scope_name="notification-service"} 0.62095753
+# HELP jvm_class_count Number of classes currently loaded.
+# TYPE jvm_class_count gauge
+jvm_class_count{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 18820.0
+# HELP jvm_class_loaded_total Number of classes loaded since JVM start.
+# TYPE jvm_class_loaded_total counter
+jvm_class_loaded_total{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 19013.0
+# HELP jvm_class_unloaded_total Number of classes unloaded since JVM start.
+# TYPE jvm_class_unloaded_total counter
+jvm_class_unloaded_total{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 193.0
+# HELP jvm_cpu_count Number of processors available to the Java virtual machine.
+# TYPE jvm_cpu_count gauge
+jvm_cpu_count{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.0
+# HELP jvm_cpu_recent_utilization Recent CPU utilization for the process as reported by the JVM.
+# TYPE jvm_cpu_recent_utilization gauge
+jvm_cpu_recent_utilization{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 0.0
+# HELP jvm_cpu_time_seconds_total CPU time used by the process as reported by the JVM.
+# TYPE jvm_cpu_time_seconds_total counter
+jvm_cpu_time_seconds_total{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 8452.59
+# HELP jvm_gc_duration_seconds Duration of JVM garbage collection actions.
+# TYPE jvm_gc_duration_seconds histogram
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="0.01"} 0
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="0.1"} 0
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="1.0"} 2
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="10.0"} 4
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="+Inf"} 4
+jvm_gc_duration_seconds_count{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 4
+jvm_gc_duration_seconds_sum{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 3.997
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="0.01"} 13131
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="0.1"} 13434
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="1.0"} 13453
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="10.0"} 13453
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="+Inf"} 13453
+jvm_gc_duration_seconds_count{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 13453
+jvm_gc_duration_seconds_sum{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 43.62600000000112
+# HELP jvm_memory_committed_bytes Measure of memory committed.
+# TYPE jvm_memory_committed_bytes gauge
+jvm_memory_committed_bytes{jvm_memory_pool_name="CodeHeap 'non-nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2555904.0
+jvm_memory_committed_bytes{jvm_memory_pool_name="CodeHeap 'non-profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2.326528E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="CodeHeap 'profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 4.1549824E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="Compressed Class Space",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.4221312E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="Eden Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2.0905984E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="Metaspace",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.1927552E8
+jvm_memory_committed_bytes{jvm_memory_pool_name="Survivor Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2555904.0
+jvm_memory_committed_bytes{jvm_memory_pool_name="Tenured Gen",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 5.197824E7
+# HELP jvm_memory_limit_bytes Measure of max obtainable memory.
+# TYPE jvm_memory_limit_bytes gauge
+jvm_memory_limit_bytes{jvm_memory_pool_name="CodeHeap 'non-nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 5828608.0
+jvm_memory_limit_bytes{jvm_memory_pool_name="CodeHeap 'non-profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.22916864E8
+jvm_memory_limit_bytes{jvm_memory_pool_name="CodeHeap 'profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.22912768E8
+jvm_memory_limit_bytes{jvm_memory_pool_name="Compressed Class Space",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.073741824E9
+jvm_memory_limit_bytes{jvm_memory_pool_name="Eden Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 5.767168E7
+jvm_memory_limit_bytes{jvm_memory_pool_name="Survivor Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 7143424.0
+jvm_memory_limit_bytes{jvm_memory_pool_name="Tenured Gen",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.44048128E8
+# HELP jvm_memory_used_after_last_gc_bytes Measure of memory used, as measured after the most recent garbage collection event on this pool.
+# TYPE jvm_memory_used_after_last_gc_bytes gauge
+jvm_memory_used_after_last_gc_bytes{jvm_memory_pool_name="Eden Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 0.0
+jvm_memory_used_after_last_gc_bytes{jvm_memory_pool_name="Survivor Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 478240.0
+jvm_memory_used_after_last_gc_bytes{jvm_memory_pool_name="Tenured Gen",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 3.1185088E7
+# HELP jvm_memory_used_bytes Measure of memory used.
+# TYPE jvm_memory_used_bytes gauge
+jvm_memory_used_bytes{jvm_memory_pool_name="CodeHeap 'non-nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1803392.0
+jvm_memory_used_bytes{jvm_memory_pool_name="CodeHeap 'non-profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2.3215616E7
+jvm_memory_used_bytes{jvm_memory_pool_name="CodeHeap 'profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 3.488192E7
+jvm_memory_used_bytes{jvm_memory_pool_name="Compressed Class Space",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.387208E7
+jvm_memory_used_bytes{jvm_memory_pool_name="Eden Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.9135464E7
+jvm_memory_used_bytes{jvm_memory_pool_name="Metaspace",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.18521544E8
+jvm_memory_used_bytes{jvm_memory_pool_name="Survivor Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 478240.0
+jvm_memory_used_bytes{jvm_memory_pool_name="Tenured Gen",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 3.2773304E7
+# HELP jvm_thread_count Number of executing platform threads.
+# TYPE jvm_thread_count gauge
+jvm_thread_count{jvm_thread_daemon="false",jvm_thread_state="waiting",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.0
+jvm_thread_count{jvm_thread_daemon="true",jvm_thread_state="runnable",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 16.0
+jvm_thread_count{jvm_thread_daemon="true",jvm_thread_state="timed_waiting",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 12.0
+jvm_thread_count{jvm_thread_daemon="true",jvm_thread_state="waiting",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2.0
+# TYPE notifications_emails_total counter
+notifications_emails_total{event_type="DispatchConfirmed",otel_scope_name="notification-service",outcome="sent"} 27.0
+notifications_emails_total{event_type="DispatchFailed",otel_scope_name="notification-service",outcome="sent"} 38.0
+notifications_emails_total{event_type="DispatchFailed",otel_scope_name="notification-service",outcome="unresolved"} 3.0
+notifications_emails_total{event_type="OrderCancelled",otel_scope_name="notification-service",outcome="sent"} 30.0
+notifications_emails_total{event_type="OrderConfirmed",otel_scope_name="notification-service",outcome="sent"} 13.0
+notifications_emails_total{event_type="OrderConfirmed",otel_scope_name="notification-service",outcome="unresolved"} 5.0
+notifications_emails_total{event_type="OrderPaymentFailed",otel_scope_name="notification-service",outcome="sent"} 9.0
+notifications_emails_total{event_type="PaymentCaptured",otel_scope_name="notification-service",outcome="sent"} 18.0
+notifications_emails_total{event_type="PaymentFailed",otel_scope_name="notification-service",outcome="sent"} 9.0
+notifications_emails_total{event_type="UserRegistered",otel_scope_name="notification-service",outcome="sent"} 27.0
+# HELP purekafka_consumer_event_age_seconds Age of a Kafka record when consumed (now - timestamp).
+# TYPE purekafka_consumer_event_age_seconds histogram
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service",le="0.01"} 1
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service",le="0.025"} 3
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service",le="0.05"} 4
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service",le="0.1"} 11
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service",le="0.25"} 32
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service",le="0.5"} 66
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service",le="1.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service",le="2.5"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service",le="5.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service",le="10.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service",le="30.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service",le="60.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service",le="120.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service",le="300.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service",le="600.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service",le="+Inf"} 68
+purekafka_consumer_event_age_seconds_count{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service"} 68
+purekafka_consumer_event_age_seconds_sum{messaging_consumer_group_name="notification-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="notification-service"} 17.835
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service",le="0.01"} 0
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service",le="0.025"} 0
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service",le="0.05"} 5
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service",le="0.1"} 8
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service",le="0.25"} 21
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service",le="0.5"} 52
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service",le="1.0"} 56
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service",le="2.5"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service",le="5.0"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service",le="10.0"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service",le="30.0"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service",le="60.0"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service",le="120.0"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service",le="300.0"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service",le="600.0"} 57
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service",le="+Inf"} 57
+purekafka_consumer_event_age_seconds_count{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service"} 57
+purekafka_consumer_event_age_seconds_sum{messaging_consumer_group_name="notification-service-order-events",messaging_destination_name="order-events",otel_scope_name="notification-service"} 17.912000000000006
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service",le="0.01"} 2
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service",le="0.025"} 5
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service",le="0.05"} 16
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service",le="0.1"} 29
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service",le="0.25"} 76
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service",le="0.5"} 139
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service",le="1.0"} 146
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service",le="2.5"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service",le="5.0"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service",le="10.0"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service",le="30.0"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service",le="60.0"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service",le="120.0"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service",le="300.0"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service",le="600.0"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service",le="+Inf"} 147
+purekafka_consumer_event_age_seconds_count{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service"} 147
+purekafka_consumer_event_age_seconds_sum{messaging_consumer_group_name="notification-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="notification-service"} 37.87099999999999
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service",le="0.01"} 0
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service",le="0.025"} 0
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service",le="0.05"} 1
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service",le="0.1"} 3
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service",le="0.25"} 7
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service",le="0.5"} 22
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service",le="1.0"} 24
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service",le="2.5"} 27
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service",le="5.0"} 27
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service",le="10.0"} 27
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service",le="30.0"} 27
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service",le="60.0"} 27
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service",le="120.0"} 27
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service",le="300.0"} 27
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service",le="600.0"} 27
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service",le="+Inf"} 27
+purekafka_consumer_event_age_seconds_count{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service"} 27
+purekafka_consumer_event_age_seconds_sum{messaging_consumer_group_name="notification-service-user-events",messaging_destination_name="user-events",otel_scope_name="notification-service"} 12.01
+# TYPE purekafka_retry_attempts_total counter
+purekafka_retry_attempts_total{otel_scope_name="notification-service",outcome="succeeded"} 179.0
+# TYPE purerest_circuit_breaker_state gauge
+purerest_circuit_breaker_state{otel_scope_name="notification-service",state="CLOSED"} 1.0
+purerest_circuit_breaker_state{otel_scope_name="notification-service",state="HALF_OPEN"} 0.0
+purerest_circuit_breaker_state{otel_scope_name="notification-service",state="OPEN"} 0.0
+# TYPE purerest_retry_attempts_total counter
+purerest_retry_attempts_total{otel_scope_name="notification-service",outcome="succeeded"} 295.0
+# TYPE target_info gauge
+target_info{service_name="unknown_service:java",telemetry_sdk_language="java",telemetry_sdk_name="opentelemetry",telemetry_sdk_version="1.66.0"} 1

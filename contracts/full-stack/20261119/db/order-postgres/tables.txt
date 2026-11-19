@@ -1,0 +1,6 @@
+public.flyway_schema_history|16
+public.order_cancellation_audit|1
+public.order_items|9
+public.order_reconciliation|1
+public.order|9
+public.outbox_events|19

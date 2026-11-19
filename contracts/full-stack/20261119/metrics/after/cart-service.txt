@@ -1,0 +1,612 @@
+# TYPE cart_operations_total counter
+cart_operations_total{operation="add_item",otel_scope_name="cart-service",outcome="ok"} 156.0
+cart_operations_total{operation="create",otel_scope_name="cart-service",outcome="ok"} 141.0
+cart_operations_total{operation="remove_item",otel_scope_name="cart-service",outcome="ok"} 9.0
+# HELP cats_effect_runtime_cpu_starvation_clock_drift_current_milliseconds The current CPU drift in milliseconds.
+# TYPE cats_effect_runtime_cpu_starvation_clock_drift_current_milliseconds gauge
+cats_effect_runtime_cpu_starvation_clock_drift_current_milliseconds{otel_scope_name="cats.effect.runtime"} 2.0
+# HELP cats_effect_runtime_cpu_starvation_clock_drift_max_milliseconds The max CPU drift in milliseconds.
+# TYPE cats_effect_runtime_cpu_starvation_clock_drift_max_milliseconds gauge
+cats_effect_runtime_cpu_starvation_clock_drift_max_milliseconds{otel_scope_name="cats.effect.runtime"} 2.7178903E7
+# HELP cats_effect_runtime_cpu_starvation_count_total The number of CPU starvation events.
+# TYPE cats_effect_runtime_cpu_starvation_count_total counter
+cats_effect_runtime_cpu_starvation_count_total{otel_scope_name="cats.effect.runtime"} 136.0
+# HELP cats_effect_runtime_wstp_compute_fiber_enqueued_count The total number of fibers enqueued on all local queues.
+# TYPE cats_effect_runtime_wstp_compute_fiber_enqueued_count gauge
+cats_effect_runtime_wstp_compute_fiber_enqueued_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 0.0
+# HELP cats_effect_runtime_wstp_compute_fiber_suspended_count The number of fibers which are currently asynchronously suspended.
+# TYPE cats_effect_runtime_wstp_compute_fiber_suspended_count gauge
+cats_effect_runtime_wstp_compute_fiber_suspended_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 26.0
+# HELP cats_effect_runtime_wstp_compute_thread_active_count The number of active worker thread instances currently executing fibers on the compute thread pool.
+# TYPE cats_effect_runtime_wstp_compute_thread_active_count gauge
+cats_effect_runtime_wstp_compute_thread_active_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 1.0
+# HELP cats_effect_runtime_wstp_compute_thread_blocked_count The number of worker thread instances that can run blocking actions on the compute thread pool.
+# TYPE cats_effect_runtime_wstp_compute_thread_blocked_count gauge
+cats_effect_runtime_wstp_compute_thread_blocked_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 1.0
+# HELP cats_effect_runtime_wstp_compute_thread_count The number of worker thread instances backing the work-stealing thread pool (WSTP).
+# TYPE cats_effect_runtime_wstp_compute_thread_count gauge
+cats_effect_runtime_wstp_compute_thread_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 2.0
+# HELP cats_effect_runtime_wstp_compute_thread_searching_count The number of worker thread instances currently searching for fibers to steal from other worker threads.
+# TYPE cats_effect_runtime_wstp_compute_thread_searching_count gauge
+cats_effect_runtime_wstp_compute_thread_searching_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 0.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_count_total The total number of fibers enqueued during the lifetime of the local queue.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_count_total counter
+cats_effect_runtime_wstp_worker_localqueue_fiber_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 1834809.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 1839988.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_enqueued_count The current number of enqueued fibers.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_enqueued_count gauge
+cats_effect_runtime_wstp_worker_localqueue_fiber_enqueued_count{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_enqueued_count{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 0.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_spillover_count_total The total number of fibers spilt over to the external queue.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_spillover_count_total counter
+cats_effect_runtime_wstp_worker_localqueue_fiber_spillover_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_spillover_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 0.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_steal_attempt_count_total The total number of successful steal attempts by other worker threads.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_steal_attempt_count_total counter
+cats_effect_runtime_wstp_worker_localqueue_fiber_steal_attempt_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 57665.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_steal_attempt_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 58069.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_stolen_count_total The total number of stolen fibers by other worker threads.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_stolen_count_total counter
+cats_effect_runtime_wstp_worker_localqueue_fiber_stolen_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 62272.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_stolen_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 62727.0
+# HELP cats_effect_runtime_wstp_worker_poller_operation_count_total The total number of the operations per category and outcome.
+# TYPE cats_effect_runtime_wstp_worker_poller_operation_count_total counter
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="canceled",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="canceled",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="errored",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="errored",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="submitted",pool_id="0",worker_index="0"} 21078.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="submitted",pool_id="0",worker_index="1"} 21251.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="succeeded",pool_id="0",worker_index="0"} 21077.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="succeeded",pool_id="0",worker_index="1"} 21251.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="canceled",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="canceled",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="errored",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="errored",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="submitted",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="submitted",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="succeeded",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="succeeded",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="canceled",pool_id="0",worker_index="0"} 2.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="canceled",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="errored",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="errored",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="submitted",pool_id="0",worker_index="0"} 3696.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="submitted",pool_id="0",worker_index="1"} 3781.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="succeeded",pool_id="0",worker_index="0"} 3693.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="succeeded",pool_id="0",worker_index="1"} 3778.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="canceled",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="canceled",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="errored",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="errored",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="submitted",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="submitted",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="succeeded",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="succeeded",pool_id="0",worker_index="1"} 0.0
+# HELP cats_effect_runtime_wstp_worker_poller_operation_outstanding_count The current number of outstanding operations per category.
+# TYPE cats_effect_runtime_wstp_worker_poller_operation_outstanding_count gauge
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="accept",pool_id="0",worker_index="0"} 21078.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="accept",pool_id="0",worker_index="1"} 21251.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="connect",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="connect",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="read",pool_id="0",worker_index="0"} 3696.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="read",pool_id="0",worker_index="1"} 3781.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="write",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="write",pool_id="0",worker_index="1"} 0.0
+# HELP cats_effect_runtime_wstp_worker_thread_event_count_total The total number of events that happened to this WorkerThread.
+# TYPE cats_effect_runtime_wstp_worker_thread_event_count_total counter
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="blocked",worker_index="0"} 117.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="blocked",worker_index="1"} 161.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="parked",worker_index="0"} 411339.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="parked",worker_index="1"} 410447.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="polled",worker_index="0"} 2.3370506E7
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="polled",worker_index="1"} 2.1807747E7
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="respawn",worker_index="0"} 23.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="respawn",worker_index="1"} 23.0
+# HELP cats_effect_runtime_wstp_worker_thread_idle_duration_nanoseconds_total The total amount of time in nanoseconds that this WorkerThread has been idle.
+# TYPE cats_effect_runtime_wstp_worker_thread_idle_duration_nanoseconds_total counter
+cats_effect_runtime_wstp_worker_thread_idle_duration_nanoseconds_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 2.6426623895417E14
+cats_effect_runtime_wstp_worker_thread_idle_duration_nanoseconds_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 2.64032830486789E14
+# HELP cats_effect_runtime_wstp_worker_timerheap_next_due_nanoseconds Returns the time in nanoseconds till the next due to fire.
+# TYPE cats_effect_runtime_wstp_worker_timerheap_next_due_nanoseconds gauge
+cats_effect_runtime_wstp_worker_timerheap_next_due_nanoseconds{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_timerheap_next_due_nanoseconds{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 6.02084852E8
+# HELP cats_effect_runtime_wstp_worker_timerheap_outstanding_count The current number of the outstanding timers, that remain to be executed.
+# TYPE cats_effect_runtime_wstp_worker_timerheap_outstanding_count gauge
+cats_effect_runtime_wstp_worker_timerheap_outstanding_count{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_timerheap_outstanding_count{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 3.0
+# HELP cats_effect_runtime_wstp_worker_timerheap_packed_count_total The total number of times the heap packed itself to remove canceled timers.
+# TYPE cats_effect_runtime_wstp_worker_timerheap_packed_count_total counter
+cats_effect_runtime_wstp_worker_timerheap_packed_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 30390.0
+cats_effect_runtime_wstp_worker_timerheap_packed_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 30533.0
+# HELP cats_effect_runtime_wstp_worker_timerheap_timer_count_total The total number of the timers per state.
+# TYPE cats_effect_runtime_wstp_worker_timerheap_timer_count_total counter
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="canceled",worker_index="0"} 66462.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="canceled",worker_index="1"} 66621.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="executed",worker_index="0"} 154052.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="executed",worker_index="1"} 136275.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="scheduled",worker_index="0"} 143512.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="scheduled",worker_index="1"} 134791.0
+# TYPE db_client_operation_duration_seconds histogram
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="0.005"} 144
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="0.01"} 150
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="0.025"} 154
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="0.05"} 155
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="0.075"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="0.1"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="0.15"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="0.2"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="0.25"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="0.3"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="0.4"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="0.5"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="0.6"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="0.75"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="1.0"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="1.25"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="1.5"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="2.0"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="2.5"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="3.0"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="4.0"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="5.0"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="7.5"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="10.0"} 156
+db_client_operation_duration_seconds_bucket{db_operation="add_item",db_system="redis",otel_scope_name="cart-service",le="+Inf"} 156
+db_client_operation_duration_seconds_count{db_operation="add_item",db_system="redis",otel_scope_name="cart-service"} 156
+db_client_operation_duration_seconds_sum{db_operation="add_item",db_system="redis",otel_scope_name="cart-service"} 0.36318329699999974
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="0.005"} 121
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="0.01"} 133
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="0.025"} 136
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="0.05"} 138
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="0.075"} 140
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="0.1"} 140
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="0.15"} 140
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="0.2"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="0.25"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="0.3"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="0.4"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="0.5"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="0.6"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="0.75"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="1.0"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="1.25"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="1.5"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="2.0"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="2.5"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="3.0"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="4.0"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="5.0"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="7.5"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="10.0"} 141
+db_client_operation_duration_seconds_bucket{db_operation="create",db_system="redis",otel_scope_name="cart-service",le="+Inf"} 141
+db_client_operation_duration_seconds_count{db_operation="create",db_system="redis",otel_scope_name="cart-service"} 141
+db_client_operation_duration_seconds_sum{db_operation="create",db_system="redis",otel_scope_name="cart-service"} 0.6611401849999999
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="0.005"} 28759
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="0.01"} 28963
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="0.025"} 29031
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="0.05"} 29051
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="0.075"} 29068
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="0.1"} 29071
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="0.15"} 29077
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="0.2"} 29080
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="0.25"} 29081
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="0.3"} 29081
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="0.4"} 29082
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="0.5"} 29084
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="0.6"} 29084
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="0.75"} 29084
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="1.0"} 29085
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="1.25"} 29085
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="1.5"} 29086
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="2.0"} 29087
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="2.5"} 29087
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="3.0"} 29087
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="4.0"} 29087
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="5.0"} 29087
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="7.5"} 29087
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="10.0"} 29087
+db_client_operation_duration_seconds_bucket{db_operation="exists",db_system="redis",otel_scope_name="cart-service",le="+Inf"} 29087
+db_client_operation_duration_seconds_count{db_operation="exists",db_system="redis",otel_scope_name="cart-service"} 29087
+db_client_operation_duration_seconds_sum{db_operation="exists",db_system="redis",otel_scope_name="cart-service"} 30.646618692999976
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="0.005"} 277
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="0.01"} 286
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="0.025"} 287
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="0.05"} 291
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="0.075"} 292
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="0.1"} 292
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="0.15"} 293
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="0.2"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="0.25"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="0.3"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="0.4"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="0.5"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="0.6"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="0.75"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="1.0"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="1.25"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="1.5"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="2.0"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="2.5"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="3.0"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="4.0"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="5.0"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="7.5"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="10.0"} 294
+db_client_operation_duration_seconds_bucket{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service",le="+Inf"} 294
+db_client_operation_duration_seconds_count{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service"} 294
+db_client_operation_duration_seconds_sum{db_operation="hgetall",db_system="redis",otel_scope_name="cart-service"} 0.863892019
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="0.005"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="0.01"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="0.025"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="0.05"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="0.075"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="0.1"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="0.15"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="0.2"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="0.25"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="0.3"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="0.4"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="0.5"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="0.6"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="0.75"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="1.0"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="1.25"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="1.5"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="2.0"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="2.5"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="3.0"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="4.0"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="5.0"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="7.5"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="10.0"} 9
+db_client_operation_duration_seconds_bucket{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service",le="+Inf"} 9
+db_client_operation_duration_seconds_count{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service"} 9
+db_client_operation_duration_seconds_sum{db_operation="remove_item",db_system="redis",otel_scope_name="cart-service"} 0.012886218
+# TYPE http_server_request_duration_seconds histogram
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="0.005"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="0.01"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="0.025"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="0.05"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="0.075"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="0.1"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="0.15"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="0.2"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="0.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="0.3"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="0.4"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="0.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="0.6"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="0.75"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="1.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="1.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="1.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="2.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="2.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="3.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="4.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="5.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="7.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="10.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service",le="+Inf"} 1
+http_server_request_duration_seconds_count{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service"} 1
+http_server_request_duration_seconds_sum{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-commander",otel_scope_name="cart-service"} 0.0023476
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="0.005"} 2
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="0.01"} 4
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="0.025"} 4
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="0.05"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="0.075"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="0.1"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="0.15"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="0.2"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="0.25"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="0.3"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="0.4"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="0.5"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="0.6"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="0.75"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="1.0"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="1.25"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="1.5"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="2.0"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="2.5"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="3.0"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="4.0"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="5.0"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="7.5"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="10.0"} 5
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service",le="+Inf"} 5
+http_server_request_duration_seconds_count{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service"} 5
+http_server_request_duration_seconds_sum{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-mido-ocean-star",otel_scope_name="cart-service"} 0.070240809
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="0.005"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="0.01"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="0.025"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="0.05"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="0.075"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="0.1"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="0.15"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="0.2"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="0.25"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="0.3"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="0.4"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="0.5"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="0.6"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="0.75"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="1.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="1.25"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="1.5"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="2.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="2.5"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="3.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="4.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="5.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="7.5"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="10.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service",le="+Inf"} 3
+http_server_request_duration_seconds_count{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service"} 3
+http_server_request_duration_seconds_sum{http_request_method="DELETE",http_response_status_code="200",http_route="/carts/{id}/items/watch-raymondweil-tango",otel_scope_name="cart-service"} 0.010330799
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="0.005"} 237
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="0.01"} 269
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="0.025"} 280
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="0.05"} 287
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="0.075"} 291
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="0.1"} 292
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="0.15"} 293
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="0.2"} 293
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="0.25"} 294
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="0.3"} 294
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="0.4"} 294
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="0.5"} 294
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="0.6"} 294
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="0.75"} 294
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="1.0"} 294
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="1.25"} 294
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="1.5"} 294
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="2.0"} 294
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="2.5"} 294
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="3.0"} 294
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="4.0"} 294
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="5.0"} 294
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="7.5"} 294
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="10.0"} 294
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service",le="+Inf"} 294
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service"} 294
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/carts/{id}",otel_scope_name="cart-service"} 1.7399328859999994
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="0.01"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="0.025"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="0.05"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="0.075"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="0.1"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="0.15"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="0.2"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="0.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="0.3"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="0.4"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="0.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="0.6"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="0.75"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="1.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="1.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="1.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="2.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="2.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="3.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="4.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="5.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="7.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="10.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service",le="+Inf"} 1
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service"} 1
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="cart-service"} 0.011343499
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="0.005"} 14494
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="0.01"} 14534
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="0.025"} 14549
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="0.05"} 14558
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="0.075"} 14561
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="0.1"} 14563
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="0.15"} 14563
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="0.2"} 14565
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="0.25"} 14565
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="0.3"} 14566
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="0.4"} 14566
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="0.5"} 14566
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="0.6"} 14567
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="0.75"} 14569
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="1.0"} 14569
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="1.25"} 14569
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="1.5"} 14569
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="2.0"} 14569
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="2.5"} 14569
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="3.0"} 14569
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="4.0"} 14569
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="5.0"} 14569
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="7.5"} 14569
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="10.0"} 14569
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service",le="+Inf"} 14569
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service"} 14569
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="cart-service"} 6.214183557
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="0.005"} 28477
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="0.01"} 28869
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="0.025"} 29011
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="0.05"} 29035
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="0.075"} 29052
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="0.1"} 29060
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="0.15"} 29072
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="0.2"} 29078
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="0.25"} 29079
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="0.3"} 29080
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="0.4"} 29080
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="0.5"} 29082
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="0.6"} 29084
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="0.75"} 29084
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="1.0"} 29085
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="1.25"} 29085
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="1.5"} 29086
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="2.0"} 29087
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="2.5"} 29087
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="3.0"} 29087
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="4.0"} 29087
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="5.0"} 29087
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="7.5"} 29087
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="10.0"} 29087
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service",le="+Inf"} 29087
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service"} 29087
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="cart-service"} 45.888540207999576
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="0.01"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="0.025"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="0.05"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="0.075"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="0.1"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="0.15"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="0.2"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="0.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="0.3"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="0.4"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="0.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="0.6"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="0.75"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="1.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="1.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="1.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="2.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="2.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="3.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="4.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="5.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="7.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="10.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service",le="+Inf"} 1
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service"} 1
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="404",http_route="/docs/asyncapi.json",otel_scope_name="cart-service"} 0.097922361
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="0.005"} 96
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="0.01"} 124
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="0.025"} 146
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="0.05"} 150
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="0.075"} 153
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="0.1"} 154
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="0.15"} 155
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="0.2"} 155
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="0.25"} 155
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="0.3"} 155
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="0.4"} 155
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="0.5"} 155
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="0.6"} 155
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="0.75"} 155
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="1.0"} 156
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="1.25"} 156
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="1.5"} 156
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="2.0"} 156
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="2.5"} 156
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="3.0"} 156
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="4.0"} 156
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="5.0"} 156
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="7.5"} 156
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="10.0"} 156
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service",le="+Inf"} 156
+http_server_request_duration_seconds_count{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service"} 156
+http_server_request_duration_seconds_sum{http_request_method="POST",http_response_status_code="200",http_route="/carts/{id}/items",otel_scope_name="cart-service"} 2.290693993000001
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="0.005"} 98
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="0.01"} 121
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="0.025"} 131
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="0.05"} 135
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="0.075"} 136
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="0.1"} 138
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="0.15"} 139
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="0.2"} 139
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="0.25"} 140
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="0.3"} 140
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="0.4"} 140
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="0.5"} 141
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="0.6"} 141
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="0.75"} 141
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="1.0"} 141
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="1.25"} 141
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="1.5"} 141
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="2.0"} 141
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="2.5"} 141
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="3.0"} 141
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="4.0"} 141
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="5.0"} 141
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="7.5"} 141
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="10.0"} 141
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service",le="+Inf"} 141
+http_server_request_duration_seconds_count{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service"} 141
+http_server_request_duration_seconds_sum{http_request_method="POST",http_response_status_code="201",http_route="/carts",otel_scope_name="cart-service"} 1.6949169179999994
+# HELP jvm_class_count Number of classes currently loaded.
+# TYPE jvm_class_count gauge
+jvm_class_count{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 14658.0
+# HELP jvm_class_loaded_total Number of classes loaded since JVM start.
+# TYPE jvm_class_loaded_total counter
+jvm_class_loaded_total{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 14744.0
+# HELP jvm_class_unloaded_total Number of classes unloaded since JVM start.
+# TYPE jvm_class_unloaded_total counter
+jvm_class_unloaded_total{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 86.0
+# HELP jvm_cpu_count Number of processors available to the Java virtual machine.
+# TYPE jvm_cpu_count gauge
+jvm_cpu_count{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.0
+# HELP jvm_cpu_recent_utilization Recent CPU utilization for the process as reported by the JVM.
+# TYPE jvm_cpu_recent_utilization gauge
+jvm_cpu_recent_utilization{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 0.044444444444444446
+# HELP jvm_cpu_time_seconds_total CPU time used by the process as reported by the JVM.
+# TYPE jvm_cpu_time_seconds_total counter
+jvm_cpu_time_seconds_total{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 661.85
+# HELP jvm_gc_duration_seconds Duration of JVM garbage collection actions.
+# TYPE jvm_gc_duration_seconds histogram
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="0.01"} 0
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="0.1"} 0
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="1.0"} 3
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="10.0"} 3
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="+Inf"} 3
+jvm_gc_duration_seconds_count{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 3
+jvm_gc_duration_seconds_sum{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.373
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="0.01"} 2531
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="0.1"} 2753
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="1.0"} 2759
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="10.0"} 2759
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="+Inf"} 2759
+jvm_gc_duration_seconds_count{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2759
+jvm_gc_duration_seconds_sum{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 15.991999999999729
+# HELP jvm_memory_committed_bytes Measure of memory committed.
+# TYPE jvm_memory_committed_bytes gauge
+jvm_memory_committed_bytes{jvm_memory_pool_name="CodeHeap 'non-nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2555904.0
+jvm_memory_committed_bytes{jvm_memory_pool_name="CodeHeap 'non-profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.9070976E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="CodeHeap 'profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 3.5848192E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="Compressed Class Space",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.1010048E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="Eden Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.4876672E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="Metaspace",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 9.3978624E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="Survivor Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1835008.0
+jvm_memory_committed_bytes{jvm_memory_pool_name="Tenured Gen",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 3.7060608E7
+# HELP jvm_memory_limit_bytes Measure of max obtainable memory.
+# TYPE jvm_memory_limit_bytes gauge
+jvm_memory_limit_bytes{jvm_memory_pool_name="CodeHeap 'non-nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 5828608.0
+jvm_memory_limit_bytes{jvm_memory_pool_name="CodeHeap 'non-profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.22916864E8
+jvm_memory_limit_bytes{jvm_memory_pool_name="CodeHeap 'profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.22912768E8
+jvm_memory_limit_bytes{jvm_memory_pool_name="Compressed Class Space",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.073741824E9
+jvm_memory_limit_bytes{jvm_memory_pool_name="Eden Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 5.767168E7
+jvm_memory_limit_bytes{jvm_memory_pool_name="Survivor Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 7143424.0
+jvm_memory_limit_bytes{jvm_memory_pool_name="Tenured Gen",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.44048128E8
+# HELP jvm_memory_used_after_last_gc_bytes Measure of memory used, as measured after the most recent garbage collection event on this pool.
+# TYPE jvm_memory_used_after_last_gc_bytes gauge
+jvm_memory_used_after_last_gc_bytes{jvm_memory_pool_name="Eden Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 0.0
+jvm_memory_used_after_last_gc_bytes{jvm_memory_pool_name="Survivor Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 56448.0
+jvm_memory_used_after_last_gc_bytes{jvm_memory_pool_name="Tenured Gen",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2.2236008E7
+# HELP jvm_memory_used_bytes Measure of memory used.
+# TYPE jvm_memory_used_bytes gauge
+jvm_memory_used_bytes{jvm_memory_pool_name="CodeHeap 'non-nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1671808.0
+jvm_memory_used_bytes{jvm_memory_pool_name="CodeHeap 'non-profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.902016E7
+jvm_memory_used_bytes{jvm_memory_pool_name="CodeHeap 'profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 3.5832576E7
+jvm_memory_used_bytes{jvm_memory_pool_name="Compressed Class Space",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.0726376E7
+jvm_memory_used_bytes{jvm_memory_pool_name="Eden Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 6799424.0
+jvm_memory_used_bytes{jvm_memory_pool_name="Metaspace",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 9.3405152E7
+jvm_memory_used_bytes{jvm_memory_pool_name="Survivor Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 56448.0
+jvm_memory_used_bytes{jvm_memory_pool_name="Tenured Gen",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2.6467736E7
+# HELP jvm_thread_count Number of executing platform threads.
+# TYPE jvm_thread_count gauge
+jvm_thread_count{jvm_thread_daemon="false",jvm_thread_state="waiting",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.0
+jvm_thread_count{jvm_thread_daemon="true",jvm_thread_state="runnable",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 9.0
+jvm_thread_count{jvm_thread_daemon="true",jvm_thread_state="timed_waiting",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 9.0
+jvm_thread_count{jvm_thread_daemon="true",jvm_thread_state="waiting",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.0
+# TYPE target_info gauge
+target_info{service_name="unknown_service:java",telemetry_sdk_language="java",telemetry_sdk_name="opentelemetry",telemetry_sdk_version="1.66.0"} 1

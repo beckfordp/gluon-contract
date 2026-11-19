@@ -1,0 +1,427 @@
+openapi: 3.1.0
+info:
+  title: Catalog Service
+  version: '1.0'
+paths:
+  /catalogs:
+    get:
+      tags:
+      - catalogs
+      summary: List catalog entries
+      description: One page, newest first (ties by id); `X-Total-Count` is the true
+        total. Redis-cached per (limit, offset) with a 60s default TTL and no write
+        invalidation; falls back to Postgres if Redis fails. Bad limit/offset → 400.
+      operationId: getCatalogs
+      parameters:
+      - name: limit
+        in: query
+        description: Maximum entries to return (1–100, default 20).
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 20
+      - name: offset
+        in: query
+        description: Entries to skip (default 0).
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 0
+      responses:
+        '200':
+          description: ''
+          headers:
+            X-Total-Count:
+              description: Total catalog entries, independent of limit/offset.
+              required: true
+              schema:
+                type: string
+              example: 42
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CatalogResponse'
+              example:
+              - id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                name: Rolex Submariner
+                description: Iconic diver's watch, 41mm stainless steel case
+                priceCents: 950000
+                sku: watch-rolex-submariner
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+        '400':
+          description: '`limit` outside 1–100 or `offset` < 0.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Invalid pagination parameters
+    post:
+      tags:
+      - catalogs
+      summary: Create a catalog entry
+      description: Adds a product. Blank `name`/`sku` or `priceCents` < 0 → 400. Not
+        idempotent (new id each call; SKU uniqueness not enforced). Cached list pages
+        are not invalidated.
+      operationId: postCatalogs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCatalogRequest'
+            example:
+              name: Rolex Submariner
+              description: Iconic diver's watch, 41mm stainless steel case
+              priceCents: 950000
+              sku: watch-rolex-submariner
+        required: true
+      responses:
+        '201':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                name: Rolex Submariner
+                description: Iconic diver's watch, 41mm stainless steel case
+                priceCents: 950000
+                sku: watch-rolex-submariner
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+        '400':
+          description: 'The body breaks a catalog rule: blank `name`/`sku` or `priceCents`
+            < 0.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: priceCents must be at least 0, got -1
+  /catalogs/{id}:
+    get:
+      tags:
+      - catalogs
+      summary: Get a catalog entry
+      description: Read from Postgres (not cached). 404 unknown id; 400 malformed
+        id (tapir decode failure).
+      operationId: getCatalogsId
+      parameters:
+      - name: id
+        in: path
+        description: Catalog id (UUID). A malformed id returns 400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                name: Rolex Submariner
+                description: Iconic diver's watch, 41mm stainless steel case
+                priceCents: 950000
+                sku: watch-rolex-submariner
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+        '404':
+          description: No catalog with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Catalog not found
+    put:
+      tags:
+      - catalogs
+      summary: Update a catalog entry (replace)
+      description: Same as PATCH.
+      operationId: putCatalogsId
+      parameters:
+      - name: id
+        in: path
+        description: Catalog id (UUID). A malformed id returns 400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCatalogRequest'
+            example:
+              name: Rolex Submariner
+              description: Iconic diver's watch, 41mm stainless steel case
+              priceCents: 950000
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                name: Rolex Submariner
+                description: Iconic diver's watch, 41mm stainless steel case
+                priceCents: 950000
+                sku: watch-rolex-submariner
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+        '400':
+          description: 'The body breaks a catalog rule: blank `name`/`sku` or `priceCents`
+            < 0.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: priceCents must be at least 0, got -1
+        '404':
+          description: No catalog with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Catalog not found
+    delete:
+      tags:
+      - catalogs
+      summary: Delete a catalog entry
+      description: Hard delete; repeating returns 404.
+      operationId: deleteCatalogsId
+      parameters:
+      - name: id
+        in: path
+        description: Catalog id (UUID). A malformed id returns 400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      responses:
+        '204':
+          description: ''
+        '404':
+          description: No catalog with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Catalog not found
+    patch:
+      tags:
+      - catalogs
+      summary: Update a catalog entry
+      description: 'Sets name/description/priceCents (all required; `sku` immutable).
+        Safe to repeat (only `updatedAt` advances). Body validated before lookup:
+        400, then 404.'
+      operationId: patchCatalogsId
+      parameters:
+      - name: id
+        in: path
+        description: Catalog id (UUID). A malformed id returns 400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCatalogRequest'
+            example:
+              name: Rolex Submariner
+              description: Iconic diver's watch, 41mm stainless steel case
+              priceCents: 950000
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                name: Rolex Submariner
+                description: Iconic diver's watch, 41mm stainless steel case
+                priceCents: 950000
+                sku: watch-rolex-submariner
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+        '400':
+          description: 'The body breaks a catalog rule: blank `name`/`sku` or `priceCents`
+            < 0.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: priceCents must be at least 0, got -1
+        '404':
+          description: No catalog with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Catalog not found
+  /health:
+    get:
+      tags:
+      - health
+      summary: Liveness check
+      description: 200 while the process is up. Checks no dependencies.
+      operationId: getHealth
+      responses:
+        '200':
+          description: ''
+  /health/ready:
+    get:
+      tags:
+      - health
+      summary: Readiness check
+      description: 200 when Postgres answers a ping, else 503 (Redis is not checked).
+      operationId: getHealthReady
+      responses:
+        '200':
+          description: ''
+        '503':
+          description: Postgres didn't answer a ping.
+components:
+  schemas:
+    CatalogResponse:
+      title: CatalogResponse
+      description: A catalog entry as stored.
+      type: object
+      required:
+      - id
+      - name
+      - description
+      - priceCents
+      - sku
+      - createdAt
+      - updatedAt
+      properties:
+        id:
+          description: Catalog id (UUID).
+          examples:
+          - 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+          type: string
+        name:
+          description: Product name.
+          examples:
+          - Rolex Submariner
+          type: string
+        description:
+          description: What the product is.
+          examples:
+          - Iconic diver's watch, 41mm stainless steel case
+          type: string
+        priceCents:
+          description: Price in cents.
+          examples:
+          - 950000
+          type: integer
+          format: int32
+        sku:
+          description: Stock-keeping unit.
+          examples:
+          - watch-rolex-submariner
+          type: string
+        createdAt:
+          description: When the entry was created (UTC).
+          examples:
+          - '2026-11-01T09:30:00Z'
+          type: string
+          format: date-time
+        updatedAt:
+          description: When the entry last changed (UTC).
+          examples:
+          - '2026-11-01T09:45:00Z'
+          type: string
+          format: date-time
+    CreateCatalogRequest:
+      title: CreateCatalogRequest
+      description: A new catalog entry.
+      type: object
+      required:
+      - name
+      - description
+      - priceCents
+      - sku
+      properties:
+        name:
+          description: Product name.
+          examples:
+          - Rolex Submariner
+          type: string
+        description:
+          description: What the product is.
+          examples:
+          - Iconic diver's watch, 41mm stainless steel case
+          type: string
+        priceCents:
+          description: Price in cents, at least 0.
+          examples:
+          - 950000
+          type: integer
+          format: int32
+        sku:
+          description: Stock-keeping unit.
+          examples:
+          - watch-rolex-submariner
+          type: string
+    ErrorResponse:
+      title: ErrorResponse
+      description: Error body.
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          description: Human-readable reason.
+          examples:
+          - Catalog not found
+          type: string
+    UpdateCatalogRequest:
+      title: UpdateCatalogRequest
+      description: Fields to update; `sku` is immutable.
+      type: object
+      required:
+      - name
+      - description
+      - priceCents
+      properties:
+        name:
+          description: Product name.
+          examples:
+          - Rolex Submariner
+          type: string
+        description:
+          description: What the product is.
+          examples:
+          - Iconic diver's watch, 41mm stainless steel case
+          type: string
+        priceCents:
+          description: Price in cents, at least 0.
+          examples:
+          - 950000
+          type: integer
+          format: int32

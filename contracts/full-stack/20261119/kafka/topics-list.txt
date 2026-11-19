@@ -1,0 +1,8 @@
+__consumer_offsets
+connect-configs
+connect-offsets
+connect-status
+fulfilment-events
+order-events
+payment-events
+user-events

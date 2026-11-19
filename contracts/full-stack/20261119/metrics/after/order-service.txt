@@ -1,0 +1,979 @@
+# HELP cats_effect_runtime_cpu_starvation_clock_drift_current_milliseconds The current CPU drift in milliseconds.
+# TYPE cats_effect_runtime_cpu_starvation_clock_drift_current_milliseconds gauge
+cats_effect_runtime_cpu_starvation_clock_drift_current_milliseconds{otel_scope_name="cats.effect.runtime"} 1.0
+# HELP cats_effect_runtime_cpu_starvation_clock_drift_max_milliseconds The max CPU drift in milliseconds.
+# TYPE cats_effect_runtime_cpu_starvation_clock_drift_max_milliseconds gauge
+cats_effect_runtime_cpu_starvation_clock_drift_max_milliseconds{otel_scope_name="cats.effect.runtime"} 2.717902E7
+# HELP cats_effect_runtime_cpu_starvation_count_total The number of CPU starvation events.
+# TYPE cats_effect_runtime_cpu_starvation_count_total counter
+cats_effect_runtime_cpu_starvation_count_total{otel_scope_name="cats.effect.runtime"} 86.0
+# HELP cats_effect_runtime_wstp_compute_fiber_enqueued_count The total number of fibers enqueued on all local queues.
+# TYPE cats_effect_runtime_wstp_compute_fiber_enqueued_count gauge
+cats_effect_runtime_wstp_compute_fiber_enqueued_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 0.0
+# HELP cats_effect_runtime_wstp_compute_fiber_suspended_count The number of fibers which are currently asynchronously suspended.
+# TYPE cats_effect_runtime_wstp_compute_fiber_suspended_count gauge
+cats_effect_runtime_wstp_compute_fiber_suspended_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 167.0
+# HELP cats_effect_runtime_wstp_compute_thread_active_count The number of active worker thread instances currently executing fibers on the compute thread pool.
+# TYPE cats_effect_runtime_wstp_compute_thread_active_count gauge
+cats_effect_runtime_wstp_compute_thread_active_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 1.0
+# HELP cats_effect_runtime_wstp_compute_thread_blocked_count The number of worker thread instances that can run blocking actions on the compute thread pool.
+# TYPE cats_effect_runtime_wstp_compute_thread_blocked_count gauge
+cats_effect_runtime_wstp_compute_thread_blocked_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 2.0
+# HELP cats_effect_runtime_wstp_compute_thread_count The number of worker thread instances backing the work-stealing thread pool (WSTP).
+# TYPE cats_effect_runtime_wstp_compute_thread_count gauge
+cats_effect_runtime_wstp_compute_thread_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 2.0
+# HELP cats_effect_runtime_wstp_compute_thread_searching_count The number of worker thread instances currently searching for fibers to steal from other worker threads.
+# TYPE cats_effect_runtime_wstp_compute_thread_searching_count gauge
+cats_effect_runtime_wstp_compute_thread_searching_count{otel_scope_name="cats.effect.runtime",pool_id="0"} 0.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_count_total The total number of fibers enqueued during the lifetime of the local queue.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_count_total counter
+cats_effect_runtime_wstp_worker_localqueue_fiber_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 7156912.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 7179181.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_enqueued_count The current number of enqueued fibers.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_enqueued_count gauge
+cats_effect_runtime_wstp_worker_localqueue_fiber_enqueued_count{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_enqueued_count{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 0.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_spillover_count_total The total number of fibers spilt over to the external queue.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_spillover_count_total counter
+cats_effect_runtime_wstp_worker_localqueue_fiber_spillover_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_spillover_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 0.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_steal_attempt_count_total The total number of successful steal attempts by other worker threads.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_steal_attempt_count_total counter
+cats_effect_runtime_wstp_worker_localqueue_fiber_steal_attempt_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 732984.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_steal_attempt_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 733947.0
+# HELP cats_effect_runtime_wstp_worker_localqueue_fiber_stolen_count_total The total number of stolen fibers by other worker threads.
+# TYPE cats_effect_runtime_wstp_worker_localqueue_fiber_stolen_count_total counter
+cats_effect_runtime_wstp_worker_localqueue_fiber_stolen_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 737359.0
+cats_effect_runtime_wstp_worker_localqueue_fiber_stolen_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 738546.0
+# HELP cats_effect_runtime_wstp_worker_poller_operation_count_total The total number of the operations per category and outcome.
+# TYPE cats_effect_runtime_wstp_worker_poller_operation_count_total counter
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="canceled",pool_id="0",worker_index="0"} 1.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="canceled",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="errored",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="errored",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="submitted",pool_id="0",worker_index="0"} 21850.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="submitted",pool_id="0",worker_index="1"} 22169.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="succeeded",pool_id="0",worker_index="0"} 21850.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="accept",poller_operation_status="succeeded",pool_id="0",worker_index="1"} 22168.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="canceled",pool_id="0",worker_index="0"} 1.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="canceled",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="errored",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="errored",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="submitted",pool_id="0",worker_index="0"} 3.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="submitted",pool_id="0",worker_index="1"} 9.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="succeeded",pool_id="0",worker_index="0"} 3.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="connect",poller_operation_status="succeeded",pool_id="0",worker_index="1"} 9.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="canceled",pool_id="0",worker_index="0"} 1.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="canceled",pool_id="0",worker_index="1"} 4.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="errored",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="errored",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="submitted",pool_id="0",worker_index="0"} 54470.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="submitted",pool_id="0",worker_index="1"} 57123.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="succeeded",pool_id="0",worker_index="0"} 54466.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="read",poller_operation_status="succeeded",pool_id="0",worker_index="1"} 57115.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="canceled",pool_id="0",worker_index="0"} 1.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="canceled",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="errored",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="errored",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="submitted",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="submitted",pool_id="0",worker_index="1"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="succeeded",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_count_total{otel_scope_name="cats.effect.runtime",poller_operation="write",poller_operation_status="succeeded",pool_id="0",worker_index="1"} 0.0
+# HELP cats_effect_runtime_wstp_worker_poller_operation_outstanding_count The current number of outstanding operations per category.
+# TYPE cats_effect_runtime_wstp_worker_poller_operation_outstanding_count gauge
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="accept",pool_id="0",worker_index="0"} 21850.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="accept",pool_id="0",worker_index="1"} 22169.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="connect",pool_id="0",worker_index="0"} 3.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="connect",pool_id="0",worker_index="1"} 9.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="read",pool_id="0",worker_index="0"} 54470.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="read",pool_id="0",worker_index="1"} 57123.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="write",pool_id="0",worker_index="0"} 0.0
+cats_effect_runtime_wstp_worker_poller_operation_outstanding_count{otel_scope_name="cats.effect.runtime",poller_operation="write",pool_id="0",worker_index="1"} 0.0
+# HELP cats_effect_runtime_wstp_worker_thread_event_count_total The total number of events that happened to this WorkerThread.
+# TYPE cats_effect_runtime_wstp_worker_thread_event_count_total counter
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="blocked",worker_index="0"} 22555.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="blocked",worker_index="1"} 22912.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="parked",worker_index="0"} 8953960.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="parked",worker_index="1"} 8953456.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="polled",worker_index="0"} 1.229620446E9
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="polled",worker_index="1"} 1.221752719E9
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="respawn",worker_index="0"} 15.0
+cats_effect_runtime_wstp_worker_thread_event_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",thread_event="respawn",worker_index="1"} 19.0
+# HELP cats_effect_runtime_wstp_worker_thread_idle_duration_nanoseconds_total The total amount of time in nanoseconds that this WorkerThread has been idle.
+# TYPE cats_effect_runtime_wstp_worker_thread_idle_duration_nanoseconds_total counter
+cats_effect_runtime_wstp_worker_thread_idle_duration_nanoseconds_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 2.60382603742952E14
+cats_effect_runtime_wstp_worker_thread_idle_duration_nanoseconds_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 2.60870546981326E14
+# HELP cats_effect_runtime_wstp_worker_timerheap_next_due_nanoseconds Returns the time in nanoseconds till the next due to fire.
+# TYPE cats_effect_runtime_wstp_worker_timerheap_next_due_nanoseconds gauge
+cats_effect_runtime_wstp_worker_timerheap_next_due_nanoseconds{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 2.4478254E7
+cats_effect_runtime_wstp_worker_timerheap_next_due_nanoseconds{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 2.42597339E8
+# HELP cats_effect_runtime_wstp_worker_timerheap_outstanding_count The current number of the outstanding timers, that remain to be executed.
+# TYPE cats_effect_runtime_wstp_worker_timerheap_outstanding_count gauge
+cats_effect_runtime_wstp_worker_timerheap_outstanding_count{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 5.0
+cats_effect_runtime_wstp_worker_timerheap_outstanding_count{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 3.0
+# HELP cats_effect_runtime_wstp_worker_timerheap_packed_count_total The total number of times the heap packed itself to remove canceled timers.
+# TYPE cats_effect_runtime_wstp_worker_timerheap_packed_count_total counter
+cats_effect_runtime_wstp_worker_timerheap_packed_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="0"} 55653.0
+cats_effect_runtime_wstp_worker_timerheap_packed_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",worker_index="1"} 70426.0
+# HELP cats_effect_runtime_wstp_worker_timerheap_timer_count_total The total number of the timers per state.
+# TYPE cats_effect_runtime_wstp_worker_timerheap_timer_count_total counter
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="canceled",worker_index="0"} 65015.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="canceled",worker_index="1"} 65357.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="executed",worker_index="0"} 5534864.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="executed",worker_index="1"} 5511316.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="scheduled",worker_index="0"} 2960041.0
+cats_effect_runtime_wstp_worker_timerheap_timer_count_total{otel_scope_name="cats.effect.runtime",pool_id="0",timer_state="scheduled",worker_index="1"} 2948128.0
+# TYPE checkout_outcome_total counter
+checkout_outcome_total{otel_scope_name="order-service",outcome="authorized"} 114.0
+checkout_outcome_total{otel_scope_name="order-service",outcome="declined"} 3.0
+checkout_outcome_total{otel_scope_name="order-service",outcome="out_of_stock"} 6.0
+# TYPE db_client_connection_count gauge
+db_client_connection_count{db_client_connection_pool_name="order",db_client_connection_state="used",otel_scope_name="order-service"} 0.0
+# TYPE db_client_connection_pending_requests gauge
+db_client_connection_pending_requests{db_client_connection_pool_name="order",otel_scope_name="order-service"} 0.0
+# TYPE db_client_connection_wait_time_seconds histogram
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="0.005"} 31115
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="0.01"} 31123
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="0.025"} 31127
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="0.05"} 31129
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="0.075"} 31130
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="0.1"} 31130
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="0.15"} 31130
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="0.2"} 31130
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="0.25"} 31130
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="0.3"} 31130
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="0.4"} 31130
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="0.5"} 31131
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="0.6"} 31131
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="0.75"} 31131
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="1.0"} 31132
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="1.25"} 31132
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="1.5"} 31132
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="2.0"} 31132
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="2.5"} 31132
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="3.0"} 31132
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="4.0"} 31132
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="5.0"} 31132
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="7.5"} 31132
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="10.0"} 31132
+db_client_connection_wait_time_seconds_bucket{db_client_connection_pool_name="order",otel_scope_name="order-service",le="+Inf"} 31132
+db_client_connection_wait_time_seconds_count{db_client_connection_pool_name="order",otel_scope_name="order-service"} 31132
+db_client_connection_wait_time_seconds_sum{db_client_connection_pool_name="order",otel_scope_name="order-service"} 3.652428468000011
+# TYPE db_client_operation_duration_seconds histogram
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="0.005"} 20
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="0.01"} 65
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="0.025"} 83
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="0.05"} 85
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="0.075"} 85
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="0.1"} 85
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="0.15"} 85
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="0.2"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="0.25"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="0.3"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="0.4"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="0.5"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="0.6"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="0.75"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="1.0"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="1.25"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="1.5"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="2.0"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="2.5"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="3.0"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="4.0"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="5.0"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="7.5"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="10.0"} 86
+db_client_operation_duration_seconds_bucket{db_operation="delete",db_system="postgresql",otel_scope_name="order-service",le="+Inf"} 86
+db_client_operation_duration_seconds_count{db_operation="delete",db_system="postgresql",otel_scope_name="order-service"} 86
+db_client_operation_duration_seconds_sum{db_operation="delete",db_system="postgresql",otel_scope_name="order-service"} 0.8878771680000002
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="0.005"} 5
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="0.01"} 48
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="0.025"} 104
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="0.05"} 110
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="0.075"} 111
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="0.1"} 113
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="0.15"} 113
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="0.2"} 113
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="0.25"} 113
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="0.3"} 114
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="0.4"} 114
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="0.5"} 114
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="0.6"} 114
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="0.75"} 114
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="1.0"} 114
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="1.25"} 114
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="1.5"} 114
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="2.0"} 114
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="2.5"} 114
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="3.0"} 114
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="4.0"} 114
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="5.0"} 114
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="7.5"} 114
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="10.0"} 114
+db_client_operation_duration_seconds_bucket{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service",le="+Inf"} 114
+db_client_operation_duration_seconds_count{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service"} 114
+db_client_operation_duration_seconds_sum{db_operation="insert_authorized",db_system="postgresql",otel_scope_name="order-service"} 1.8618421370000002
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="0.005"} 26017
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="0.01"} 28616
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="0.025"} 28979
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="0.05"} 29028
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="0.075"} 29046
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="0.1"} 29062
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="0.15"} 29072
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="0.2"} 29073
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="0.25"} 29073
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="0.3"} 29074
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="0.4"} 29074
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="0.5"} 29074
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="0.6"} 29075
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="0.75"} 29076
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="1.0"} 29076
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="1.25"} 29077
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="1.5"} 29077
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="2.0"} 29077
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="2.5"} 29077
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="3.0"} 29077
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="4.0"} 29077
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="5.0"} 29077
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="7.5"} 29077
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="10.0"} 29077
+db_client_operation_duration_seconds_bucket{db_operation="ping",db_system="postgresql",otel_scope_name="order-service",le="+Inf"} 29077
+db_client_operation_duration_seconds_count{db_operation="ping",db_system="postgresql",otel_scope_name="order-service"} 29077
+db_client_operation_duration_seconds_sum{db_operation="ping",db_system="postgresql",otel_scope_name="order-service"} 93.09053166999968
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="0.005"} 300
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="0.01"} 661
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="0.025"} 779
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="0.05"} 793
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="0.075"} 799
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="0.1"} 802
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="0.15"} 806
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="0.2"} 806
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="0.25"} 806
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="0.3"} 806
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="0.4"} 807
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="0.5"} 807
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="0.6"} 807
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="0.75"} 807
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="1.0"} 807
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="1.25"} 807
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="1.5"} 807
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="2.0"} 807
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="2.5"} 807
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="3.0"} 807
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="4.0"} 807
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="5.0"} 807
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="7.5"} 807
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="10.0"} 807
+db_client_operation_duration_seconds_bucket{db_operation="select",db_system="postgresql",otel_scope_name="order-service",le="+Inf"} 807
+db_client_operation_duration_seconds_count{db_operation="select",db_system="postgresql",otel_scope_name="order-service"} 807
+db_client_operation_duration_seconds_sum{db_operation="select",db_system="postgresql",otel_scope_name="order-service"} 7.024883592999999
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="0.005"} 133
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="0.01"} 215
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="0.025"} 248
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="0.05"} 253
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="0.075"} 259
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="0.1"} 265
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="0.15"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="0.2"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="0.25"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="0.3"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="0.4"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="0.5"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="0.6"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="0.75"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="1.0"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="1.25"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="1.5"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="2.0"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="2.5"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="3.0"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="4.0"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="5.0"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="7.5"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="10.0"} 266
+db_client_operation_duration_seconds_bucket{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service",le="+Inf"} 266
+db_client_operation_duration_seconds_count{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service"} 266
+db_client_operation_duration_seconds_sum{db_operation="select_all",db_system="postgresql",otel_scope_name="order-service"} 2.518221014000001
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="0.005"} 123
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="0.01"} 163
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="0.025"} 172
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="0.05"} 173
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="0.075"} 176
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="0.1"} 176
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="0.15"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="0.2"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="0.25"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="0.3"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="0.4"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="0.5"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="0.6"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="0.75"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="1.0"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="1.25"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="1.5"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="2.0"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="2.5"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="3.0"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="4.0"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="5.0"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="7.5"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="10.0"} 177
+db_client_operation_duration_seconds_bucket{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service",le="+Inf"} 177
+db_client_operation_duration_seconds_count{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service"} 177
+db_client_operation_duration_seconds_sum{db_operation="select_by_customer",db_system="postgresql",otel_scope_name="order-service"} 1.0508974489999998
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="0.005"} 274
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="0.01"} 317
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="0.025"} 344
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="0.05"} 348
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="0.075"} 352
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="0.1"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="0.15"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="0.2"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="0.25"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="0.3"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="0.4"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="0.5"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="0.6"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="0.75"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="1.0"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="1.25"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="1.5"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="2.0"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="2.5"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="3.0"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="4.0"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="5.0"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="7.5"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="10.0"} 353
+db_client_operation_duration_seconds_bucket{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service",le="+Inf"} 353
+db_client_operation_duration_seconds_count{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service"} 353
+db_client_operation_duration_seconds_sum{db_operation="select_items_batch",db_system="postgresql",otel_scope_name="order-service"} 1.7978751949999998
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="0.005"} 49
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="0.01"} 95
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="0.025"} 111
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="0.05"} 116
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="0.075"} 119
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="0.1"} 123
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="0.15"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="0.2"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="0.25"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="0.3"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="0.4"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="0.5"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="0.6"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="0.75"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="1.0"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="1.25"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="1.5"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="2.0"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="2.5"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="3.0"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="4.0"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="5.0"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="7.5"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="10.0"} 124
+db_client_operation_duration_seconds_bucket{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service",le="+Inf"} 124
+db_client_operation_duration_seconds_count{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service"} 124
+db_client_operation_duration_seconds_sum{db_operation="select_reconciliations",db_system="postgresql",otel_scope_name="order-service"} 1.4674798210000002
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="0.005"} 1
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="0.01"} 43
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="0.025"} 115
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="0.05"} 123
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="0.075"} 126
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="0.1"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="0.15"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="0.2"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="0.25"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="0.3"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="0.4"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="0.5"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="0.6"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="0.75"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="1.0"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="1.25"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="1.5"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="2.0"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="2.5"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="3.0"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="4.0"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="5.0"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="7.5"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="10.0"} 128
+db_client_operation_duration_seconds_bucket{db_operation="transition",db_system="postgresql",otel_scope_name="order-service",le="+Inf"} 128
+db_client_operation_duration_seconds_count{db_operation="transition",db_system="postgresql",otel_scope_name="order-service"} 128
+db_client_operation_duration_seconds_sum{db_operation="transition",db_system="postgresql",otel_scope_name="order-service"} 1.9809555149999998
+# TYPE http_server_request_duration_seconds histogram
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="0.005"} 13
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="0.01"} 63
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="0.025"} 81
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="0.05"} 85
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="0.075"} 85
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="0.1"} 85
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="0.15"} 85
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="0.2"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="0.25"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="0.3"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="0.4"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="0.5"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="0.6"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="0.75"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="1.0"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="1.25"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="1.5"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="2.0"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="2.5"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="3.0"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="4.0"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="5.0"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="7.5"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="10.0"} 86
+http_server_request_duration_seconds_bucket{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service",le="+Inf"} 86
+http_server_request_duration_seconds_count{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service"} 86
+http_server_request_duration_seconds_sum{http_request_method="DELETE",http_response_status_code="204",http_route="/orders/{id}",otel_scope_name="order-service"} 0.9729947989999996
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="0.005"} 37
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="0.01"} 138
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="0.025"} 234
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="0.05"} 245
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="0.075"} 252
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="0.1"} 260
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="0.15"} 265
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="0.2"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="0.25"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="0.3"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="0.4"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="0.5"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="0.6"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="0.75"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="1.0"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="1.25"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="1.5"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="2.0"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="2.5"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="3.0"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="4.0"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="5.0"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="7.5"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="10.0"} 266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service",le="+Inf"} 266
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service"} 266
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/admin/orders",otel_scope_name="order-service"} 4.556685591000002
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="0.01"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="0.025"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="0.05"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="0.075"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="0.1"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="0.15"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="0.2"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="0.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="0.3"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="0.4"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="0.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="0.6"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="0.75"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="1.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="1.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="1.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="2.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="2.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="3.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="4.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="5.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="7.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="10.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service",le="+Inf"} 1
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service"} 1
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/docs/asyncapi.json",otel_scope_name="order-service"} 0.009676266
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="0.01"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="0.025"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="0.05"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="0.075"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="0.1"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="0.15"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="0.2"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="0.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="0.3"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="0.4"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="0.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="0.6"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="0.75"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="1.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="1.25"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="1.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="2.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="2.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="3.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="4.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="5.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="7.5"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="10.0"} 1
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service",le="+Inf"} 1
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service"} 1
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/docs/docs.yaml",otel_scope_name="order-service"} 0.005539556
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="0.005"} 14500
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="0.01"} 14533
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="0.025"} 14543
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="0.05"} 14550
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="0.075"} 14552
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="0.1"} 14553
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="0.15"} 14554
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="0.2"} 14554
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="0.25"} 14556
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="0.3"} 14556
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="0.4"} 14556
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="0.5"} 14557
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="0.6"} 14557
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="0.75"} 14557
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="1.0"} 14557
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="1.25"} 14557
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="1.5"} 14557
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="2.0"} 14557
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="2.5"} 14557
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="3.0"} 14557
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="4.0"} 14557
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="5.0"} 14557
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="7.5"} 14557
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="10.0"} 14557
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service",le="+Inf"} 14557
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service"} 14557
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/health",otel_scope_name="order-service"} 8.582412493000007
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="0.005"} 23326
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="0.01"} 28242
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="0.025"} 28936
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="0.05"} 28999
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="0.075"} 29028
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="0.1"} 29047
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="0.15"} 29061
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="0.2"} 29067
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="0.25"} 29070
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="0.3"} 29071
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="0.4"} 29072
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="0.5"} 29073
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="0.6"} 29075
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="0.75"} 29076
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="1.0"} 29076
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="1.25"} 29077
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="1.5"} 29077
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="2.0"} 29077
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="2.5"} 29077
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="3.0"} 29077
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="4.0"} 29077
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="5.0"} 29077
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="7.5"} 29077
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="10.0"} 29077
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service",le="+Inf"} 29077
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service"} 29077
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/health/ready",otel_scope_name="order-service"} 120.02363401800044
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="0.005"} 148
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="0.01"} 250
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="0.025"} 306
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="0.05"} 314
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="0.075"} 321
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="0.1"} 323
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="0.15"} 325
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="0.2"} 327
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="0.25"} 328
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="0.3"} 329
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="0.4"} 330
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="0.5"} 330
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="0.6"} 330
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="0.75"} 330
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="1.0"} 330
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="1.25"} 330
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="1.5"} 330
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="2.0"} 330
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="2.5"} 330
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="3.0"} 330
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="4.0"} 330
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="5.0"} 330
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="7.5"} 330
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="10.0"} 330
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service",le="+Inf"} 330
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service"} 330
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/orders",otel_scope_name="order-service"} 4.1504660520000005
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.005"} 149
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.01"} 513
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.025"} 662
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.05"} 678
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.075"} 684
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.1"} 686
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.15"} 690
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.2"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.25"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.3"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.4"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.5"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.6"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.75"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="1.0"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="1.25"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="1.5"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="2.0"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="2.5"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="3.0"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="4.0"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="5.0"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="7.5"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="10.0"} 691
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="+Inf"} 691
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service"} 691
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service"} 6.963909405000004
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="0.005"} 38
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="0.01"} 90
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="0.025"} 110
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="0.05"} 115
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="0.075"} 118
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="0.1"} 120
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="0.15"} 123
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="0.2"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="0.25"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="0.3"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="0.4"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="0.5"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="0.6"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="0.75"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="1.0"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="1.25"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="1.5"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="2.0"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="2.5"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="3.0"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="4.0"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="5.0"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="7.5"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="10.0"} 124
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service",le="+Inf"} 124
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service"} 124
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="200",http_route="/reconciliations",otel_scope_name="order-service"} 1.8807021919999993
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="0.005"} 59
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="0.01"} 85
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="0.025"} 89
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="0.05"} 91
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="0.075"} 91
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="0.1"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="0.15"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="0.2"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="0.25"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="0.3"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="0.4"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="0.5"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="0.6"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="0.75"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="1.0"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="1.25"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="1.5"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="2.0"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="2.5"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="3.0"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="4.0"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="5.0"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="7.5"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="10.0"} 92
+http_server_request_duration_seconds_bucket{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service",le="+Inf"} 92
+http_server_request_duration_seconds_count{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service"} 92
+http_server_request_duration_seconds_sum{http_request_method="GET",http_response_status_code="404",http_route="/orders/{id}",otel_scope_name="order-service"} 0.5731687420000001
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.01"} 0
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.025"} 15
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.05"} 21
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.075"} 22
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.1"} 23
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.15"} 23
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.2"} 23
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.25"} 23
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.3"} 23
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.4"} 24
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.5"} 24
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.6"} 24
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="0.75"} 24
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="1.0"} 24
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="1.25"} 24
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="1.5"} 24
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="2.0"} 24
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="2.5"} 24
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="3.0"} 24
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="4.0"} 24
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="5.0"} 24
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="7.5"} 24
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="10.0"} 24
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service",le="+Inf"} 24
+http_server_request_duration_seconds_count{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service"} 24
+http_server_request_duration_seconds_sum{http_request_method="PATCH",http_response_status_code="200",http_route="/orders/{id}",otel_scope_name="order-service"} 1.0037811740000002
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="0.01"} 0
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="0.025"} 2
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="0.05"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="0.075"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="0.1"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="0.15"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="0.2"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="0.25"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="0.3"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="0.4"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="0.5"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="0.6"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="0.75"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="1.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="1.25"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="1.5"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="2.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="2.5"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="3.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="4.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="5.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="7.5"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="10.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service",le="+Inf"} 3
+http_server_request_duration_seconds_count{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service"} 3
+http_server_request_duration_seconds_sum{http_request_method="PATCH",http_response_status_code="409",http_route="/orders/{id}",otel_scope_name="order-service"} 0.059268835000000006
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="0.01"} 0
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="0.025"} 0
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="0.05"} 22
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="0.075"} 72
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="0.1"} 86
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="0.15"} 102
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="0.2"} 105
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="0.25"} 105
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="0.3"} 106
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="0.4"} 108
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="0.5"} 109
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="0.6"} 109
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="0.75"} 111
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="1.0"} 111
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="1.25"} 111
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="1.5"} 113
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="2.0"} 113
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="2.5"} 113
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="3.0"} 114
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="4.0"} 114
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="5.0"} 114
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="7.5"} 114
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="10.0"} 114
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service",le="+Inf"} 114
+http_server_request_duration_seconds_count{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service"} 114
+http_server_request_duration_seconds_sum{http_request_method="POST",http_response_status_code="201",http_route="/orders",otel_scope_name="order-service"} 15.980659749999994
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="0.01"} 0
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="0.025"} 0
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="0.05"} 0
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="0.075"} 2
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="0.1"} 2
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="0.15"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="0.2"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="0.25"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="0.3"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="0.4"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="0.5"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="0.6"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="0.75"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="1.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="1.25"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="1.5"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="2.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="2.5"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="3.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="4.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="5.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="7.5"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="10.0"} 3
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service",le="+Inf"} 3
+http_server_request_duration_seconds_count{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service"} 3
+http_server_request_duration_seconds_sum{http_request_method="POST",http_response_status_code="402",http_route="/orders",otel_scope_name="order-service"} 0.26107717199999997
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="0.005"} 0
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="0.01"} 0
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="0.025"} 4
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="0.05"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="0.075"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="0.1"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="0.15"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="0.2"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="0.25"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="0.3"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="0.4"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="0.5"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="0.6"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="0.75"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="1.0"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="1.25"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="1.5"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="2.0"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="2.5"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="3.0"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="4.0"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="5.0"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="7.5"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="10.0"} 6
+http_server_request_duration_seconds_bucket{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service",le="+Inf"} 6
+http_server_request_duration_seconds_count{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service"} 6
+http_server_request_duration_seconds_sum{http_request_method="POST",http_response_status_code="409",http_route="/orders",otel_scope_name="order-service"} 0.174123127
+# HELP jvm_class_count Number of classes currently loaded.
+# TYPE jvm_class_count gauge
+jvm_class_count{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 21578.0
+# HELP jvm_class_loaded_total Number of classes loaded since JVM start.
+# TYPE jvm_class_loaded_total counter
+jvm_class_loaded_total{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 21757.0
+# HELP jvm_class_unloaded_total Number of classes unloaded since JVM start.
+# TYPE jvm_class_unloaded_total counter
+jvm_class_unloaded_total{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 179.0
+# HELP jvm_cpu_count Number of processors available to the Java virtual machine.
+# TYPE jvm_cpu_count gauge
+jvm_cpu_count{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.0
+# HELP jvm_cpu_recent_utilization Recent CPU utilization for the process as reported by the JVM.
+# TYPE jvm_cpu_recent_utilization gauge
+jvm_cpu_recent_utilization{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 0.0962962962962963
+# HELP jvm_cpu_time_seconds_total CPU time used by the process as reported by the JVM.
+# TYPE jvm_cpu_time_seconds_total counter
+jvm_cpu_time_seconds_total{otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 5560.63
+# HELP jvm_gc_duration_seconds Duration of JVM garbage collection actions.
+# TYPE jvm_gc_duration_seconds histogram
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="0.01"} 0
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="0.1"} 0
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="1.0"} 4
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="10.0"} 4
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="+Inf"} 4
+jvm_gc_duration_seconds_count{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 4
+jvm_gc_duration_seconds_sum{jvm_gc_action="end of major GC",jvm_gc_name="MarkSweepCompact",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.312
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="0.01"} 6311
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="0.1"} 6800
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="1.0"} 6808
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="10.0"} 6809
+jvm_gc_duration_seconds_bucket{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8",le="+Inf"} 6809
+jvm_gc_duration_seconds_count{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 6809
+jvm_gc_duration_seconds_sum{jvm_gc_action="end of minor GC",jvm_gc_name="Copy",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 31.58300000000036
+# HELP jvm_memory_committed_bytes Measure of memory committed.
+# TYPE jvm_memory_committed_bytes gauge
+jvm_memory_committed_bytes{jvm_memory_pool_name="CodeHeap 'non-nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2555904.0
+jvm_memory_committed_bytes{jvm_memory_pool_name="CodeHeap 'non-profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2.6083328E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="CodeHeap 'profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 4.4171264E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="Compressed Class Space",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.6580608E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="Eden Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2.4510464E7
+jvm_memory_committed_bytes{jvm_memory_pool_name="Metaspace",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.376256E8
+jvm_memory_committed_bytes{jvm_memory_pool_name="Survivor Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 3014656.0
+jvm_memory_committed_bytes{jvm_memory_pool_name="Tenured Gen",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 6.1022208E7
+# HELP jvm_memory_limit_bytes Measure of max obtainable memory.
+# TYPE jvm_memory_limit_bytes gauge
+jvm_memory_limit_bytes{jvm_memory_pool_name="CodeHeap 'non-nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 5828608.0
+jvm_memory_limit_bytes{jvm_memory_pool_name="CodeHeap 'non-profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.22916864E8
+jvm_memory_limit_bytes{jvm_memory_pool_name="CodeHeap 'profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.22912768E8
+jvm_memory_limit_bytes{jvm_memory_pool_name="Compressed Class Space",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.073741824E9
+jvm_memory_limit_bytes{jvm_memory_pool_name="Eden Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 5.767168E7
+jvm_memory_limit_bytes{jvm_memory_pool_name="Survivor Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 7143424.0
+jvm_memory_limit_bytes{jvm_memory_pool_name="Tenured Gen",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.44048128E8
+# HELP jvm_memory_used_after_last_gc_bytes Measure of memory used, as measured after the most recent garbage collection event on this pool.
+# TYPE jvm_memory_used_after_last_gc_bytes gauge
+jvm_memory_used_after_last_gc_bytes{jvm_memory_pool_name="Eden Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 0.0
+jvm_memory_used_after_last_gc_bytes{jvm_memory_pool_name="Survivor Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1016360.0
+jvm_memory_used_after_last_gc_bytes{jvm_memory_pool_name="Tenured Gen",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 3.6612712E7
+# HELP jvm_memory_used_bytes Measure of memory used.
+# TYPE jvm_memory_used_bytes gauge
+jvm_memory_used_bytes{jvm_memory_pool_name="CodeHeap 'non-nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1848192.0
+jvm_memory_used_bytes{jvm_memory_pool_name="CodeHeap 'non-profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 2.6023808E7
+jvm_memory_used_bytes{jvm_memory_pool_name="CodeHeap 'profiled nmethods'",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 4.1827584E7
+jvm_memory_used_bytes{jvm_memory_pool_name="Compressed Class Space",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.6163616E7
+jvm_memory_used_bytes{jvm_memory_pool_name="Eden Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.2101776E7
+jvm_memory_used_bytes{jvm_memory_pool_name="Metaspace",jvm_memory_type="non_heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.36766976E8
+jvm_memory_used_bytes{jvm_memory_pool_name="Survivor Space",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1016360.0
+jvm_memory_used_bytes{jvm_memory_pool_name="Tenured Gen",jvm_memory_type="heap",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 4.0135E7
+# HELP jvm_thread_count Number of executing platform threads.
+# TYPE jvm_thread_count gauge
+jvm_thread_count{jvm_thread_daemon="false",jvm_thread_state="waiting",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.0
+jvm_thread_count{jvm_thread_daemon="true",jvm_thread_state="runnable",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 13.0
+jvm_thread_count{jvm_thread_daemon="true",jvm_thread_state="timed_waiting",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 13.0
+jvm_thread_count{jvm_thread_daemon="true",jvm_thread_state="waiting",otel_scope_name="io.opentelemetry.runtime-telemetry-java8"} 1.0
+# TYPE orders_placed_total counter
+orders_placed_total{otel_scope_name="order-service"} 114.0
+# TYPE orders_status_time_in_state_seconds histogram
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="authorized",le="1.0"} 11
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="authorized",le="5.0"} 97
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="authorized",le="10.0"} 98
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="authorized",le="30.0"} 98
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="authorized",le="60.0"} 98
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="authorized",le="120.0"} 98
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="authorized",le="300.0"} 98
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="authorized",le="600.0"} 98
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="authorized",le="1800.0"} 98
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="authorized",le="3600.0"} 98
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="authorized",le="7200.0"} 98
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="authorized",le="21600.0"} 98
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="authorized",le="43200.0"} 98
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="authorized",le="86400.0"} 98
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="authorized",le="+Inf"} 98
+orders_status_time_in_state_seconds_count{otel_scope_name="order-service",status="authorized"} 98
+orders_status_time_in_state_seconds_sum{otel_scope_name="order-service",status="authorized"} 175.6
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="dispatched",le="1.0"} 26
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="dispatched",le="5.0"} 27
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="dispatched",le="10.0"} 27
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="dispatched",le="30.0"} 27
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="dispatched",le="60.0"} 27
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="dispatched",le="120.0"} 27
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="dispatched",le="300.0"} 27
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="dispatched",le="600.0"} 27
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="dispatched",le="1800.0"} 27
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="dispatched",le="3600.0"} 27
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="dispatched",le="7200.0"} 27
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="dispatched",le="21600.0"} 27
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="dispatched",le="43200.0"} 27
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="dispatched",le="86400.0"} 27
+orders_status_time_in_state_seconds_bucket{otel_scope_name="order-service",status="dispatched",le="+Inf"} 27
+orders_status_time_in_state_seconds_count{otel_scope_name="order-service",status="dispatched"} 27
+orders_status_time_in_state_seconds_sum{otel_scope_name="order-service",status="dispatched"} 15.084999999999999
+# TYPE orders_status_transitions_total counter
+orders_status_transitions_total{from="authorized",otel_scope_name="order-service",to="cancelled"} 30.0
+orders_status_transitions_total{from="authorized",otel_scope_name="order-service",to="dispatch_failed"} 41.0
+orders_status_transitions_total{from="authorized",otel_scope_name="order-service",to="dispatched"} 27.0
+orders_status_transitions_total{from="dispatched",otel_scope_name="order-service",to="confirmed"} 18.0
+orders_status_transitions_total{from="dispatched",otel_scope_name="order-service",to="payment_failed"} 9.0
+# HELP purekafka_consumer_event_age_seconds Age of a Kafka record when consumed (now - timestamp).
+# TYPE purekafka_consumer_event_age_seconds histogram
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service",le="0.01"} 1
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service",le="0.025"} 3
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service",le="0.05"} 5
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service",le="0.1"} 12
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service",le="0.25"} 32
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service",le="0.5"} 67
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service",le="1.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service",le="2.5"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service",le="5.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service",le="10.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service",le="30.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service",le="60.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service",le="120.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service",le="300.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service",le="600.0"} 68
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service",le="+Inf"} 68
+purekafka_consumer_event_age_seconds_count{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service"} 68
+purekafka_consumer_event_age_seconds_sum{messaging_consumer_group_name="order-service-fulfilment-events",messaging_destination_name="fulfilment-events",otel_scope_name="order-service"} 17.660000000000004
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service",le="0.01"} 2
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service",le="0.025"} 5
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service",le="0.05"} 16
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service",le="0.1"} 28
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service",le="0.25"} 77
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service",le="0.5"} 139
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service",le="1.0"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service",le="2.5"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service",le="5.0"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service",le="10.0"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service",le="30.0"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service",le="60.0"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service",le="120.0"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service",le="300.0"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service",le="600.0"} 147
+purekafka_consumer_event_age_seconds_bucket{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service",le="+Inf"} 147
+purekafka_consumer_event_age_seconds_count{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service"} 147
+purekafka_consumer_event_age_seconds_sum{messaging_consumer_group_name="order-service-payment-events",messaging_destination_name="payment-events",otel_scope_name="order-service"} 37.38500000000001
+# TYPE purekafka_retry_attempts_total counter
+purekafka_retry_attempts_total{otel_scope_name="order-service",outcome="succeeded"} 101.0
+# TYPE purerest_circuit_breaker_state gauge
+purerest_circuit_breaker_state{otel_scope_name="order-service",state="CLOSED"} 1.0
+purerest_circuit_breaker_state{otel_scope_name="order-service",state="HALF_OPEN"} 0.0
+purerest_circuit_breaker_state{otel_scope_name="order-service",state="OPEN"} 0.0
+# TYPE purerest_retry_attempts_total counter
+purerest_retry_attempts_total{otel_scope_name="order-service",outcome="succeeded"} 284.0
+# HELP reconciliation_flags_recorded_total Manual-reconciliation flags actually recorded (first-wins).
+# TYPE reconciliation_flags_recorded_total counter
+reconciliation_flags_recorded_total{otel_scope_name="order-service",reason="capture_failed"} 9.0
+# TYPE target_info gauge
+target_info{service_name="unknown_service:java",telemetry_sdk_language="java",telemetry_sdk_name="opentelemetry",telemetry_sdk_version="1.66.0"} 1

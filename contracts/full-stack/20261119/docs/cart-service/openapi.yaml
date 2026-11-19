@@ -1,0 +1,291 @@
+openapi: 3.1.0
+info:
+  title: Cart Service
+  version: '1.0'
+paths:
+  /carts:
+    post:
+      tags:
+      - carts
+      summary: Create a cart
+      description: 'Creates an empty cart with a server-generated UUID and a 24h TTL
+        (refreshed by every write). Not idempotent: each call is a new cart. No request
+        body.'
+      operationId: postCarts
+      responses:
+        '201':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                items:
+                  SKU-MUG-001: 2
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+  /carts/{id}:
+    get:
+      tags:
+      - carts
+      summary: Get a cart
+      description: One cart with its line items and timestamps. 404 when no such cart
+        exists (never created, deleted, or expired by its TTL).
+      operationId: getCartsId
+      parameters:
+      - name: id
+        in: path
+        description: Cart id (UUID). A malformed id returns 400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                items:
+                  SKU-MUG-001: 2
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+        '404':
+          description: No cart with that id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Cart not found
+    delete:
+      tags:
+      - carts
+      summary: Delete a cart
+      description: Hard-deletes the cart and every line. Deleting an already-absent
+        cart → 404.
+      operationId: deleteCartsId
+      parameters:
+      - name: id
+        in: path
+        description: Cart id (UUID). A malformed id returns 400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      responses:
+        '204':
+          description: ''
+        '404':
+          description: No cart with that id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Cart not found
+  /carts/{id}/items:
+    post:
+      tags:
+      - carts
+      summary: Add an item
+      description: 'Adds the sku''s line, or increments it by `quantity`. The body
+        is validated before the cart lookup: a blank/over-long/reserved sku or a quantity
+        outside 1..999 → 400, and an add that would take an existing line past 999
+        → 400, leaving the cart unchanged. Not idempotent: each call increments. 404
+        when the cart doesn''t exist.'
+      operationId: postCartsIdItems
+      parameters:
+      - name: id
+        in: path
+        description: Cart id (UUID). A malformed id returns 400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddItemRequest'
+            example:
+              sku: SKU-MUG-001
+              quantity: 2
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                items:
+                  SKU-MUG-001: 2
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+        '400':
+          description: Quantity outside 1..999, or an add that would take the line
+            past 999.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - $ref: '#/components/schemas/ErrorResponse'
+                - $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Invalid quantity
+        '404':
+          description: No cart with that id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Cart not found
+  /carts/{id}/items/{sku}:
+    delete:
+      tags:
+      - carts
+      summary: Remove an item
+      description: Drops the sku's line entirely, whatever its quantity; a sku not
+        in the cart is a no-op returning the unchanged cart. The path sku is validated
+        like a body sku (blank/over-long/reserved `__` prefix is a tapir 400 before
+        the handler). 404 when the cart doesn't exist.
+      operationId: deleteCartsIdItemsSku
+      parameters:
+      - name: id
+        in: path
+        description: Cart id (UUID). A malformed id returns 400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      - name: sku
+        in: path
+        description: 'Catalog sku: non-blank, at most 128 chars, never starting with
+          `__` (reserved for cart metadata).'
+        required: true
+        schema:
+          type: string
+        example: SKU-MUG-001
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                items:
+                  SKU-MUG-001: 2
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+        '404':
+          description: No cart with that id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Cart not found
+  /health:
+    get:
+      tags:
+      - health
+      summary: Liveness check
+      description: 200 while the process is up.
+      operationId: getHealth
+      responses:
+        '200':
+          description: ''
+  /health/ready:
+    get:
+      tags:
+      - health
+      summary: Readiness check
+      description: 200 when Redis answers a ping, else 503.
+      operationId: getHealthReady
+      responses:
+        '200':
+          description: ''
+        '503':
+          description: Redis did not answer the readiness ping (no body).
+components:
+  schemas:
+    AddItemRequest:
+      title: AddItemRequest
+      description: One line to add to a cart.
+      type: object
+      required:
+      - sku
+      - quantity
+      properties:
+        sku:
+          description: Catalog sku; non-blank, at most 128 chars, never starting with
+            `__` (reserved for cart metadata).
+          examples:
+          - SKU-MUG-001
+          type: string
+        quantity:
+          description: Units to add, 1..999; an add that would take the line past
+            999 is rejected.
+          examples:
+          - 2
+          type: integer
+          format: int32
+    CartResponse:
+      title: CartResponse
+      description: A cart with its line items and timestamps.
+      type: object
+      required:
+      - id
+      - items
+      - createdAt
+      - updatedAt
+      properties:
+        id:
+          description: Cart id (UUID).
+          examples:
+          - 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+          type: string
+        items:
+          $ref: '#/components/schemas/Map_Int'
+        createdAt:
+          description: When the cart was created (UTC).
+          examples:
+          - '2026-11-01T09:30:00Z'
+          type: string
+          format: date-time
+        updatedAt:
+          description: When the cart last changed (UTC); a read does not bump it.
+          examples:
+          - '2026-11-01T09:45:00Z'
+          type: string
+          format: date-time
+    ErrorResponse:
+      title: ErrorResponse
+      description: Error body.
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          description: Human-readable reason.
+          examples:
+          - Cart not found
+          type: string
+    Map_Int:
+      title: Map_Int
+      description: 'Line items: sku -> quantity (1..999 per line); empty for a new
+        cart.'
+      type: object
+      additionalProperties:
+        type: integer
+        format: int32

@@ -1,0 +1,2 @@
+public.catalog|100
+public.flyway_schema_history|1

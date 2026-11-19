@@ -1,0 +1,952 @@
+openapi: 3.1.0
+info:
+  title: Order Service
+  version: '1.0'
+paths:
+  /orders:
+    get:
+      tags:
+      - orders
+      summary: List a customer's orders
+      description: The customer's order history, newest first. Served from a short-TTL
+        cache, so a just-placed order can take up to the TTL to appear.
+      operationId: getOrders
+      parameters:
+      - name: customerId
+        in: query
+        description: Id (UUID) of the customer whose orders to list.
+        required: true
+        schema:
+          type: string
+        example: 7d1e4b2a-9c3f-4e8a-b5d6-1f2a3b4c5d6e
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrderResponse'
+              example:
+              - id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                customerId: 7d1e4b2a-9c3f-4e8a-b5d6-1f2a3b4c5d6e
+                totalCents: 2598
+                status: authorized
+                items:
+                - id: 5c8d2e1f-3a4b-4c6d-9e7f-0a1b2c3d4e5f
+                  sku: SKU-MUG-001
+                  productName: Gluon Mug
+                  unitPriceCents: 1299
+                  quantity: 2
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+                shippingAddress:
+                  line1: 1 Example Street
+                  line2: Flat 2
+                  city: London
+                  postalCode: EC1A 1AA
+                  country: GB
+        '400':
+          description: 'Invalid value for: query parameter customerId'
+          content:
+            text/plain:
+              schema:
+                type: string
+    post:
+      tags:
+      - orders
+      summary: Place an order
+      description: 'Checkout: validates the items, shipping address and payment method,
+        reserves stock for every line, authorizes payment, then saves the order as
+        `authorized`. Nothing is saved unless every step succeeds, and stock already
+        reserved is released on failure. Not idempotent: each call places a new order.'
+      operationId: postOrders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+            example:
+              customerId: 7d1e4b2a-9c3f-4e8a-b5d6-1f2a3b4c5d6e
+              items:
+              - sku: SKU-MUG-001
+                productName: Gluon Mug
+                unitPriceCents: 1299
+                quantity: 2
+              shippingAddress:
+                line1: 1 Example Street
+                line2: Flat 2
+                city: London
+                postalCode: EC1A 1AA
+                country: GB
+              paymentMethodId: 9b2e4c7a-1f3d-4a6b-8c5e-2d7f0a1b3c4e
+        required: true
+      responses:
+        '201':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                customerId: 7d1e4b2a-9c3f-4e8a-b5d6-1f2a3b4c5d6e
+                totalCents: 2598
+                status: authorized
+                items:
+                - id: 5c8d2e1f-3a4b-4c6d-9e7f-0a1b2c3d4e5f
+                  sku: SKU-MUG-001
+                  productName: Gluon Mug
+                  unitPriceCents: 1299
+                  quantity: 2
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+                shippingAddress:
+                  line1: 1 Example Street
+                  line2: Flat 2
+                  city: London
+                  postalCode: EC1A 1AA
+                  country: GB
+        '400':
+          description: '`items` is empty.'
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - $ref: '#/components/schemas/ErrorResponse'
+                - $ref: '#/components/schemas/ErrorResponse'
+                - $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Order must have at least one item
+        '402':
+          description: The payment provider declined; any reserved stock was released.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentDeclinedResponse'
+              example:
+                error: Payment declined
+                paymentFailure:
+                  reason: insufficient_funds
+        '409':
+          description: One or more lines couldn't be reserved; nothing was reserved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsufficientStockResponse'
+              example:
+                error: Insufficient stock
+                reservationFailures:
+                - sku: SKU-MUG-001
+                  reason: out_of_stock
+        '500':
+          description: Payment was authorized but the order couldn't be saved; stock
+            was released and the authorization lapses.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Order could not be saved
+        '503':
+          description: payment-service couldn't be reached; any reserved stock was
+            released.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - $ref: '#/components/schemas/ErrorResponse'
+                - $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Payment service unavailable
+  /orders/{id}:
+    get:
+      tags:
+      - orders
+      summary: Get an order
+      description: One order with its line items.
+      operationId: getOrdersId
+      parameters:
+      - name: id
+        in: path
+        description: Order id (UUID). A malformed id returns 400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                customerId: 7d1e4b2a-9c3f-4e8a-b5d6-1f2a3b4c5d6e
+                totalCents: 2598
+                status: authorized
+                items:
+                - id: 5c8d2e1f-3a4b-4c6d-9e7f-0a1b2c3d4e5f
+                  sku: SKU-MUG-001
+                  productName: Gluon Mug
+                  unitPriceCents: 1299
+                  quantity: 2
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+                shippingAddress:
+                  line1: 1 Example Street
+                  line2: Flat 2
+                  city: London
+                  postalCode: EC1A 1AA
+                  country: GB
+        '404':
+          description: No order with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Order not found
+    put:
+      tags:
+      - orders
+      summary: Cancel an order (replace)
+      description: Same as PATCH; kept for clients that use PUT.
+      operationId: putOrdersId
+      parameters:
+      - name: id
+        in: path
+        description: Order id (UUID). A malformed id returns 400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      - name: Authorization
+        in: header
+        description: Optional dev operator token (`Bearer <token>`, US-22). Absent
+          means customer cancel.
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateOrderRequest'
+            example:
+              status: cancelled
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                customerId: 7d1e4b2a-9c3f-4e8a-b5d6-1f2a3b4c5d6e
+                totalCents: 2598
+                status: authorized
+                items:
+                - id: 5c8d2e1f-3a4b-4c6d-9e7f-0a1b2c3d4e5f
+                  sku: SKU-MUG-001
+                  productName: Gluon Mug
+                  unitPriceCents: 1299
+                  quantity: 2
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+                shippingAddress:
+                  line1: 1 Example Street
+                  line2: Flat 2
+                  city: London
+                  postalCode: EC1A 1AA
+                  country: GB
+        '400':
+          description: '`status` isn''t a known order status.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'Invalid order status: ''shipped!'''
+        '401':
+          description: The presented operator token is malformed or does not match
+            (US-22 dev token).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Invalid operator token
+        '404':
+          description: No order with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Order not found
+        '409':
+          description: 'The order can''t move to the requested status: it''s past
+            cancelling, or the target isn''t `cancelled`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Illegal status transition to 'dispatched'
+    delete:
+      tags:
+      - orders
+      summary: Delete an order
+      description: Hard-deletes the order and its lines. No event is published.
+      operationId: deleteOrdersId
+      parameters:
+      - name: id
+        in: path
+        description: Order id (UUID). A malformed id returns 400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      responses:
+        '204':
+          description: ''
+        '404':
+          description: No order with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Order not found
+    patch:
+      tags:
+      - orders
+      summary: Cancel an order
+      description: Only `cancelled` is accepted; cancelling publishes `OrderCancelled`.
+        Any other known status returns 409. A configured operator Bearer token records
+        an operator actor; an invalid one returns 401.
+      operationId: patchOrdersId
+      parameters:
+      - name: id
+        in: path
+        description: Order id (UUID). A malformed id returns 400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      - name: Authorization
+        in: header
+        description: Optional dev operator token (`Bearer <token>`, US-22). Absent
+          means customer cancel.
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateOrderRequest'
+            example:
+              status: cancelled
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                customerId: 7d1e4b2a-9c3f-4e8a-b5d6-1f2a3b4c5d6e
+                totalCents: 2598
+                status: authorized
+                items:
+                - id: 5c8d2e1f-3a4b-4c6d-9e7f-0a1b2c3d4e5f
+                  sku: SKU-MUG-001
+                  productName: Gluon Mug
+                  unitPriceCents: 1299
+                  quantity: 2
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+                shippingAddress:
+                  line1: 1 Example Street
+                  line2: Flat 2
+                  city: London
+                  postalCode: EC1A 1AA
+                  country: GB
+        '400':
+          description: '`status` isn''t a known order status.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'Invalid order status: ''shipped!'''
+        '401':
+          description: The presented operator token is malformed or does not match
+            (US-22 dev token).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Invalid operator token
+        '404':
+          description: No order with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Order not found
+        '409':
+          description: 'The order can''t move to the requested status: it''s past
+            cancelling, or the target isn''t `cancelled`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Illegal status transition to 'dispatched'
+  /admin/orders:
+    get:
+      tags:
+      - admin
+      summary: List all orders (admin)
+      description: Every customer's orders, newest first, optionally filtered by status
+        and customer. Served directly from Postgres (no history cache) and not paginated
+        — a demo-scale admin read (ADM-4). Unknown status → 400.
+      operationId: getAdminOrders
+      parameters:
+      - name: status
+        in: query
+        description: Only orders in this lifecycle status.
+        required: false
+        schema:
+          type: string
+        example: authorized
+      - name: customerId
+        in: query
+        description: Only this customer's orders.
+        required: false
+        schema:
+          type: string
+        example: 7d1e4b2a-9c3f-4e8a-b5d6-1f2a3b4c5d6e
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrderResponse'
+              example:
+              - id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                customerId: 7d1e4b2a-9c3f-4e8a-b5d6-1f2a3b4c5d6e
+                totalCents: 2598
+                status: authorized
+                items:
+                - id: 5c8d2e1f-3a4b-4c6d-9e7f-0a1b2c3d4e5f
+                  sku: SKU-MUG-001
+                  productName: Gluon Mug
+                  unitPriceCents: 1299
+                  quantity: 2
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+                shippingAddress:
+                  line1: 1 Example Street
+                  line2: Flat 2
+                  city: London
+                  postalCode: EC1A 1AA
+                  country: GB
+        '400':
+          description: '`status` isn''t a known order status.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'Invalid order status: ''shipped!'''
+  /reconciliations:
+    get:
+      tags:
+      - reconciliations
+      summary: List reconciliation flags
+      description: The manual-reconciliation queue, newest first. Both filters are
+        optional and ANDed; an unknown status → 400 and an unknown orderId returns
+        an empty list. Unauthenticated local/demo read (ADM-4).
+      operationId: getReconciliations
+      parameters:
+      - name: status
+        in: query
+        description: 'open or resolved (default: both).'
+        required: false
+        schema:
+          type: string
+        example: open
+      - name: orderId
+        in: query
+        description: Only this order's flag.
+        required: false
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReconciliationResponse'
+              example:
+              - orderId: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                reason: capture_after_void
+                status: open
+                createdAt: '2026-11-02T10:15:30Z'
+        '400':
+          description: Only `resolved` is accepted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'Invalid reconciliation status: ''open'''
+  /reconciliations/{orderId}:
+    patch:
+      tags:
+      - reconciliations
+      summary: Resolve a reconciliation flag
+      description: 'Marks an open flag resolved, recording the operator id from the
+        token, an optional note and the timestamp. The first resolver wins: a repeat
+        is an idempotent 200 and never overwrites the original. 401 without a valid
+        token, 404 when no flag exists.'
+      operationId: patchReconciliationsOrderid
+      parameters:
+      - name: orderId
+        in: path
+        description: Order id (UUID) whose flag to resolve.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      - name: Authorization
+        in: header
+        description: 'Dev operator token: `Bearer <token>` (ADR 0024/0026).'
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveReconciliationRequest'
+            example:
+              status: resolved
+              note: Refunded manually
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconciliationResponse'
+              example:
+                orderId: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                reason: capture_after_void
+                status: open
+                createdAt: '2026-11-02T10:15:30Z'
+        '400':
+          description: Only `resolved` is accepted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'Invalid reconciliation status: ''open'''
+        '401':
+          description: The dev operator token is absent, malformed or does not match.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Invalid operator token
+        '404':
+          description: No flag for this order.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Reconciliation flag not found
+  /health:
+    get:
+      tags:
+      - health
+      summary: Liveness check
+      description: 200 while the process is up. Checks no dependencies.
+      operationId: getHealth
+      responses:
+        '200':
+          description: ''
+  /health/ready:
+    get:
+      tags:
+      - health
+      summary: Readiness check
+      description: 200 when Postgres answers a ping, 503 when it doesn't.
+      operationId: getHealthReady
+      responses:
+        '200':
+          description: ''
+        '503':
+          description: Postgres didn't answer a ping.
+components:
+  schemas:
+    Address:
+      title: Address
+      type: object
+      required:
+      - line1
+      - city
+      - postalCode
+      - country
+      properties:
+        line1:
+          description: First address line; required.
+          examples:
+          - 1 Example Street
+          type: string
+        line2:
+          description: Second address line; optional.
+          examples:
+          - Flat 2
+          type: string
+        city:
+          description: Town or city; required.
+          examples:
+          - London
+          type: string
+        postalCode:
+          description: Postal code; required.
+          examples:
+          - EC1A 1AA
+          type: string
+        country:
+          description: ISO 3166-1 alpha-2 country code.
+          examples:
+          - GB
+          type: string
+    CreateOrderItemRequest:
+      title: CreateOrderItemRequest
+      description: One line to buy.
+      type: object
+      required:
+      - sku
+      - productName
+      - unitPriceCents
+      - quantity
+      properties:
+        sku:
+          description: Catalog SKU.
+          examples:
+          - SKU-MUG-001
+          type: string
+        productName:
+          description: Name shown on the order.
+          examples:
+          - Gluon Mug
+          type: string
+        unitPriceCents:
+          description: Unit price in cents, at least 0.
+          examples:
+          - 1299
+          type: integer
+          format: int32
+        quantity:
+          description: Units to buy, at least 1.
+          examples:
+          - 2
+          type: integer
+          format: int32
+    CreateOrderRequest:
+      title: CreateOrderRequest
+      description: 'A checkout: what to buy, where to ship it and how to pay.'
+      type: object
+      required:
+      - customerId
+      - shippingAddress
+      - paymentMethodId
+      properties:
+        customerId:
+          description: Id (UUID) of the customer placing the order.
+          examples:
+          - 7d1e4b2a-9c3f-4e8a-b5d6-1f2a3b4c5d6e
+          type: string
+        items:
+          description: Lines to buy; at least one.
+          type: array
+          items:
+            $ref: '#/components/schemas/CreateOrderItemRequest'
+        shippingAddress:
+          $ref: '#/components/schemas/Address'
+          description: Where to ship the order.
+        paymentMethodId:
+          description: Saved payment method (UUID) to authorize against.
+          examples:
+          - 9b2e4c7a-1f3d-4a6b-8c5e-2d7f0a1b3c4e
+          type: string
+        email:
+          description: 'Guest checkout email (ADM-10): where order emails go when
+            the customerId has no account. Optional; blank means absent.'
+          examples:
+          - guest@example.com
+          type: string
+    ErrorResponse:
+      title: ErrorResponse
+      description: Error body.
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          description: Human-readable reason.
+          examples:
+          - Order not found
+          type: string
+    InsufficientStockResponse:
+      title: InsufficientStockResponse
+      description: Error body for lines that couldn't be reserved.
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          description: Human-readable reason.
+          examples:
+          - Insufficient stock
+          type: string
+        reservationFailures:
+          description: Every line that couldn't be reserved.
+          type: array
+          items:
+            $ref: '#/components/schemas/ReservationFailureResponse'
+    OrderItemResponse:
+      title: OrderItemResponse
+      description: One line of an order.
+      type: object
+      required:
+      - id
+      - sku
+      - productName
+      - unitPriceCents
+      - quantity
+      properties:
+        id:
+          description: Line id (UUID).
+          examples:
+          - 5c8d2e1f-3a4b-4c6d-9e7f-0a1b2c3d4e5f
+          type: string
+        sku:
+          description: Catalog SKU.
+          examples:
+          - SKU-MUG-001
+          type: string
+        productName:
+          description: Name shown on the order.
+          examples:
+          - Gluon Mug
+          type: string
+        unitPriceCents:
+          description: Unit price in cents.
+          examples:
+          - 1299
+          type: integer
+          format: int32
+        quantity:
+          description: Units bought.
+          examples:
+          - 2
+          type: integer
+          format: int32
+    OrderResponse:
+      title: OrderResponse
+      description: An order with its line items.
+      type: object
+      required:
+      - id
+      - customerId
+      - totalCents
+      - status
+      - createdAt
+      - updatedAt
+      properties:
+        id:
+          description: Order id (UUID).
+          examples:
+          - 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+          type: string
+        customerId:
+          description: Id (UUID) of the customer who placed the order.
+          examples:
+          - 7d1e4b2a-9c3f-4e8a-b5d6-1f2a3b4c5d6e
+          type: string
+        totalCents:
+          description: Sum of the line totals, in cents.
+          examples:
+          - 2598
+          type: integer
+          format: int32
+        status:
+          description: Lifecycle status.
+          examples:
+          - authorized
+          type: string
+        items:
+          description: The order's lines, by SKU.
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemResponse'
+        createdAt:
+          description: When the order was placed (UTC).
+          examples:
+          - '2026-11-01T09:30:00Z'
+          type: string
+          format: date-time
+        updatedAt:
+          description: When the order last changed (UTC).
+          examples:
+          - '2026-11-01T09:45:00Z'
+          type: string
+          format: date-time
+        shippingAddress:
+          $ref: '#/components/schemas/Address'
+          description: Where to ship; absent on orders placed before US-11.1.
+        guestEmail:
+          description: Guest checkout email (ADM-10); absent for signed-in customers.
+          examples:
+          - guest@example.com
+          type: string
+    PaymentDeclinedResponse:
+      title: PaymentDeclinedResponse
+      description: Error body for a declined payment.
+      type: object
+      required:
+      - error
+      - paymentFailure
+      properties:
+        error:
+          description: Human-readable reason.
+          examples:
+          - Payment declined
+          type: string
+        paymentFailure:
+          $ref: '#/components/schemas/PaymentFailure'
+    PaymentFailure:
+      title: PaymentFailure
+      description: The provider's decline detail.
+      type: object
+      required:
+      - reason
+      properties:
+        reason:
+          description: Why the payment provider declined.
+          examples:
+          - insufficient_funds
+          type: string
+    ReconciliationResponse:
+      title: ReconciliationResponse
+      description: One manual-reconciliation flag and its resolution state.
+      type: object
+      required:
+      - orderId
+      - reason
+      - status
+      - createdAt
+      properties:
+        orderId:
+          description: Order the flag belongs to.
+          examples:
+          - 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+          type: string
+        reason:
+          description: Why manual reconciliation is needed.
+          examples:
+          - capture_after_void
+          type: string
+        status:
+          description: open or resolved.
+          examples:
+          - open
+          type: string
+        createdAt:
+          description: When the flag was recorded.
+          type: string
+          format: date-time
+        operatorId:
+          description: Operator who resolved it, when resolved.
+          type: string
+        note:
+          description: Operator's note, when supplied.
+          type: string
+        resolvedAt:
+          description: When it was resolved.
+          type: string
+          format: date-time
+    ReservationFailureResponse:
+      title: ReservationFailureResponse
+      description: A line that couldn't be reserved.
+      type: object
+      required:
+      - sku
+      - reason
+      properties:
+        sku:
+          description: SKU of the line.
+          examples:
+          - SKU-MUG-001
+          type: string
+        reason:
+          description: Why it couldn't be reserved.
+          examples:
+          - out_of_stock
+          type: string
+    ResolveReconciliationRequest:
+      title: ResolveReconciliationRequest
+      description: Resolve a reconciliation flag.
+      type: object
+      required:
+      - status
+      properties:
+        status:
+          description: Only `resolved` is accepted (ADM-4).
+          examples:
+          - resolved
+          type: string
+        note:
+          description: Optional operator note explaining the resolution.
+          examples:
+          - Refunded manually
+          type: string
+    UpdateOrderRequest:
+      title: UpdateOrderRequest
+      description: A status change.
+      type: object
+      required:
+      - status
+      properties:
+        status:
+          description: Target status; only `cancelled` is accepted.
+          examples:
+          - cancelled
+          type: string

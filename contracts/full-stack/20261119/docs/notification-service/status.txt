@@ -1,0 +1,2 @@
+openapi.yaml: HTTP 200
+asyncapi.json: HTTP 200

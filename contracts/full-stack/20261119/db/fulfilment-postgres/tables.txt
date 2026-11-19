@@ -1,0 +1,4 @@
+public.flyway_schema_history|5
+public.fulfilment_reconciliation|0
+public.fulfilment_task|38
+public.outbox_events|23

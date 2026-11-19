@@ -1,0 +1,8 @@
+catalog-service: catalog-service:latest
+cart-service: cart-service:latest
+order-service: order-service:latest
+inventory-service: inventory-service:latest
+payment-service: payment-service:latest
+notification-service: notification-service:latest
+user-service: user-service:latest
+fulfilment-service: fulfilment-service:latest

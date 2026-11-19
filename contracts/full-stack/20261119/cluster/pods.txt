@@ -1,0 +1,48 @@
+NAME                                       READY   STATUS      RESTARTS        AGE     IP                NODE       NOMINATED NODE   READINESS GATES
+alertmanager-56659b4d8d-n4c7n              1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+apicurio-registry-65c778d967-nc25d         2/2     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+apicurio-registry-ui-745fb55f4f-47dpp      1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+cadvisor-p474p                             1/1     Running     5 (2d23h ago)   16d     192.0.2.1    orbstack   <none>           <none>
+cart-redis-67b75bcdb6-t78bk                1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+cart-service-6db4f4b7d7-z9ptr              1/1     Running     2 (3d2h ago)    3d3h    192.0.2.1    orbstack   <none>           <none>
+catalog-postgres-5dc64f78f6-mc6mg          1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+catalog-redis-6c78d79d89-czmnd             1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+catalog-service-749b5575cd-nvjmz           1/1     Running     1 (3d2h ago)    3d3h    192.0.2.1    orbstack   <none>           <none>
+debezium-connector-register-pjn54          0/1     Completed   0               12m     192.0.2.1   orbstack   <none>           <none>
+elasticsearch-7fb545b478-g6mxc             1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+filebeat-tstcf                             1/1     Running     2 (6d22h ago)   14d     192.0.2.1    orbstack   <none>           <none>
+fulfilment-outbox-cleanup-29918640-mbqtg   0/1     Completed   0               144m    192.0.2.1   orbstack   <none>           <none>
+fulfilment-outbox-cleanup-29918700-kk7np   0/1     Completed   0               84m     192.0.2.1   orbstack   <none>           <none>
+fulfilment-outbox-cleanup-29918760-d9btx   0/1     Completed   0               24m     192.0.2.1   orbstack   <none>           <none>
+fulfilment-postgres-955f9cfdc-l9r59        1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+fulfilment-service-5c55785789-lfcjm        1/1     Running     3 (3d2h ago)    3d3h    192.0.2.1    orbstack   <none>           <none>
+grafana-64c5f878b7-8dmk4                   1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+inventory-postgres-57cc5b7489-bw4t6        1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+inventory-service-55f746994-nt6lv          1/1     Running     2 (3d2h ago)    3d3h    192.0.2.1    orbstack   <none>           <none>
+kafka-6fd47dbc4f-69c4j                     1/1     Running     1 (3d2h ago)    3d3h    192.0.2.1    orbstack   <none>           <none>
+kafka-connect-7c58dd7cdd-qm87d             1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+kafka-exporter-7df55697fc-zxk5v            1/1     Running     4 (3d2h ago)    3d3h    192.0.2.1    orbstack   <none>           <none>
+kibana-6d54668976-q8k2s                    1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+kube-state-metrics-56787575cf-h2zqv        1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+notification-postgres-5f9d96cbf6-pjh7b     1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+notification-service-d489766d5-f49pb       1/1     Running     1 (3d2h ago)    3d3h    192.0.2.1    orbstack   <none>           <none>
+order-outbox-cleanup-29918640-hvvz7        0/1     Completed   0               144m    192.0.2.1   orbstack   <none>           <none>
+order-outbox-cleanup-29918700-h89w7        0/1     Completed   0               84m     192.0.2.1   orbstack   <none>           <none>
+order-outbox-cleanup-29918760-hk6z7        0/1     Completed   0               24m     192.0.2.1   orbstack   <none>           <none>
+order-postgres-5ccb7cf48f-x56wl            1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+order-redis-654f8b74f6-wfhj8               1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+order-service-84cc6d5cc8-ggplg             1/1     Running     2 (3d2h ago)    3d3h    192.0.2.1    orbstack   <none>           <none>
+payment-outbox-cleanup-29918640-4r5g2      0/1     Completed   0               144m    192.0.2.1   orbstack   <none>           <none>
+payment-outbox-cleanup-29918700-9gx2d      0/1     Completed   0               84m     192.0.2.1   orbstack   <none>           <none>
+payment-outbox-cleanup-29918760-5w5lz      0/1     Completed   0               24m     192.0.2.1   orbstack   <none>           <none>
+payment-postgres-7c56556d8c-ggckx          1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+payment-service-554bd47656-kzb4w           1/1     Running     1 (3d2h ago)    3d3h    192.0.2.1    orbstack   <none>           <none>
+postgres-exporter-5bdfcbffbb-p4frh         1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+prometheus-95df9f45d-hzrs6                 1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+redis-exporter-6b5cc8445-6hfzg             1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+tempo-8574b8448-744qh                      1/1     Running     0               3d3h    192.0.2.1    orbstack   <none>           <none>
+user-outbox-cleanup-29918640-8m72d         0/1     Completed   0               144m    192.0.2.1   orbstack   <none>           <none>
+user-outbox-cleanup-29918700-k5r45         0/1     Completed   0               84m     192.0.2.1   orbstack   <none>           <none>
+user-outbox-cleanup-29918760-s25bw         0/1     Completed   0               24m     192.0.2.1   orbstack   <none>           <none>
+user-postgres-58dc7fc668-pw6d5             1/1     Running     0               170m    192.0.2.1   orbstack   <none>           <none>
+user-service-79b9d4478c-fb7vv              1/1     Running     0               8m17s   192.0.2.1   orbstack   <none>           <none>
