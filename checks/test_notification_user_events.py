@@ -77,6 +77,7 @@ def user_lookups(harness: Harness) -> list[str]:
     return [r.path for r in stub.requests() if r.path.startswith("/users/")]
 
 
+@pytest.mark.behaviour("NOTIF-F6", "NOTIF-W13")
 def test_a_user_registered_event_sends_the_welcome_email(
     harness: Harness, replayed: Replay, db: Db
 ) -> None:
@@ -98,6 +99,7 @@ def test_a_user_registered_event_sends_the_welcome_email(
     assert user_lookups(harness) == []
 
 
+@pytest.mark.behaviour("NOTIF-F9")
 def test_a_repeated_event_id_sends_no_second_email(replayed: Replay, db: Db) -> None:
     """The same UserRegistered delivered again (same eventId): still one row for it; the
     eventId is the idempotency key.
@@ -110,6 +112,7 @@ def test_a_repeated_event_id_sends_no_second_email(replayed: Replay, db: Db) -> 
     assert len(found) == 1, f"{len(found)} rows for the repeated event: {found}"
 
 
+@pytest.mark.behaviour("NOTIF-F13")
 def test_an_unrelated_event_type_is_skipped(harness: Harness, replayed: Replay, db: Db) -> None:
     """UserDeleted has no route: no row, nothing dead-lettered; the consumer moves on.
 
@@ -123,6 +126,7 @@ def test_an_unrelated_event_type_is_skipped(harness: Harness, replayed: Replay, 
     assert [r for r in dead_letters(harness) if r.value == skipped] == []
 
 
+@pytest.mark.behaviour("NOTIF-F14", "NOTIF-W14")
 def test_an_undecodable_envelope_is_dead_lettered_unchanged(
     harness: Harness, replayed: Replay, db: Db
 ) -> None:
@@ -140,6 +144,7 @@ def test_an_undecodable_envelope_is_dead_lettered_unchanged(
     assert [row.source_event_id for row in rows(db)] == [event_id(1)]
 
 
+@pytest.mark.behaviour("NOTIF-F14", "NOTIF-W14")
 def test_an_undecodable_payload_is_dead_lettered_unchanged(
     harness: Harness, replayed: Replay, db: Db
 ) -> None:
@@ -156,6 +161,7 @@ def test_an_undecodable_payload_is_dead_lettered_unchanged(
     assert rows(db, source_event_id=event_id(3)) == []
 
 
+@pytest.mark.behaviour("NOTIF-F15")
 def test_a_null_value_is_skipped(harness: Harness, replayed: Replay, db: Db) -> None:
     """A record with no value: no row, no dead letter. Once it is consumed, the whole
     replay has made exactly the table's rows and dead letters, and the group has

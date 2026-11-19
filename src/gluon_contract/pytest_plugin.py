@@ -28,6 +28,7 @@ from typing import Any, Protocol
 import psycopg
 import pytest
 
+from gluon_contract.behaviours import BEHAVIOUR_MARKER
 from gluon_contract.cdc import CdcStack, cdc_home
 from gluon_contract.cluster import ClusterHarness, ConsoleTopicReader, cluster_settings
 from gluon_contract.config import SERVICE_REQUIRED, ConfigError, HarnessConfig, load_config
@@ -58,8 +59,10 @@ SERVICE_MARKER = (
 
 
 def pytest_configure(config: pytest.Config) -> None:
-    """Registers the `service` marker (checks/ runs with --strict-markers too)."""
+    """Registers the `service` and `behaviour` markers (checks/ runs with --strict-markers
+    too)."""
     config.addinivalue_line("markers", SERVICE_MARKER)
+    config.addinivalue_line("markers", BEHAVIOUR_MARKER)
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:

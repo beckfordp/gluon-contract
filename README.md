@@ -28,6 +28,15 @@ check per behaviour; the ninth, an unresolvable recipient, can't occur on
 user-events and comes with order-events); see
 [`conductor/tracks.md`](./conductor/tracks.md).
 
+**Behaviours, not checks, are the measure.** [`docs/behaviours.md`](./docs/behaviours.md)
+catalogues each service's behaviours in two layers, met in order: **functional**
+(`NOTIF-F6`: what a caller or consumer observes; enough for the acceptance suite) and
+**wire** (`NOTIF-W13`: identity with the Scala service on the wire). Each row says what
+reaches it (a route or topic, its input, the evidence), or `none yet`. Checks cite the
+rows they judge (`@pytest.mark.behaviour(...)`; CI holds the citations to the catalogue),
+and gluon `bin/verify-port` prints behaviours met per layer beside the check counts.
+Catalogued so far: notification-service.
+
 ## Prerequisites
 
 - [uv](https://docs.astral.sh/uv/) 0.9 — installs the pinned Python (3.13) and

@@ -1,0 +1,295 @@
+# SPDX-License-Identifier: MIT
+
+"""The behaviour catalogue (`docs/behaviours.md`) and the checks that cite it (gluon
+all-Rust prep P5, RPN-11 retro actions 1-3).
+
+A service's section, `## <service> (<PREFIX>)`, holds two layers of behaviour, met in
+order: **functional** (`<PREFIX>-F<n>`, under `### Functional`: what a caller or
+consumer observes) and **wire** (`<PREFIX>-W<n>`, under `### Wire`: byte identity with
+the Scala service, each refining a functional id or `—`). Every row says what reaches
+it, or `none yet — <the later item that makes it reachable>`.
+
+A check cites the rows it judges with `@pytest.mark.behaviour("<id>", ...)`. The
+citations are read with `ast`, so nothing is imported. `problems` is what CI holds the
+catalogue and the checks to; `tally` counts behaviours met, per layer, from a check
+run's `pytest -rA` output (what gluon `bin/verify-port` prints beside the check counts).
+"""
+
+import ast
+import re
+import sys
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+
+from gluon_contract.check_markers import module_services
+
+BEHAVIOUR_MARKER = (
+    "behaviour(*ids): the docs/behaviours.md rows this check judges (gluon all-Rust prep P5)"
+)
+
+NONE_YET = "none yet"
+NO_REFINES = "—"
+
+_SECTION = re.compile(r"^## (\S+) \(([A-Z]+)\)\s*$")
+_LAYER = re.compile(r"^### (Functional|Wire)\b")
+_ID = re.compile(r"^([A-Z]+)-([FW])(\d+)$")
+_OUTCOME = re.compile(r"^(PASSED|FAILED|ERROR) checks/(test_\w+)\.py::(\w+)", re.MULTILINE)
+
+
+@dataclass(frozen=True, slots=True)
+class Behaviour:
+    """One catalogue row."""
+
+    id: str
+    service: str
+    layer: str
+    """`functional` or `wire`."""
+    text: str
+    refines: str | None
+    """For a wire row, the functional id it refines (None when it stands alone)."""
+    reachable_via: str
+
+    @property
+    def reachable(self) -> bool:
+        """False for a `none yet` row: nothing drives it yet, so nothing may cite it."""
+        return not self.reachable_via.lower().startswith(NONE_YET)
+
+
+@dataclass(frozen=True, slots=True)
+class Catalogue:
+    """The parsed catalogue: its rows, each service's prefix, and what was malformed."""
+
+    behaviours: tuple[Behaviour, ...]
+    prefixes: Mapping[str, str]
+    problems: tuple[str, ...]
+
+    def of(self, service: str) -> tuple[Behaviour, ...]:
+        """The rows of one service, in catalogue order."""
+        return tuple(b for b in self.behaviours if b.service == service)
+
+    def by_id(self) -> dict[str, Behaviour]:
+        return {b.id: b for b in self.behaviours}
+
+
+def parse(text: str) -> Catalogue:
+    """Reads `docs/behaviours.md`: rows are table lines whose first cell is an id."""
+    behaviours: list[Behaviour] = []
+    prefixes: dict[str, str] = {}
+    problems: list[str] = []
+    service: str | None = None
+    layer: str | None = None
+    columns: list[str] = []
+    for number, line in enumerate(text.splitlines(), start=1):
+        if section := _SECTION.match(line):
+            service, layer, columns = section[1], None, []
+            prefixes[service] = section[2]
+            continue
+        if line.startswith("## "):
+            service, layer, columns = None, None, []
+            continue
+        if heading := _LAYER.match(line):
+            layer = heading[1].lower()
+            continue
+        if not line.startswith("|") or service is None:
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if cells and cells[0] == "Id":
+            columns = [cell.lower() for cell in cells]
+            continue
+        if not cells or not _ID.match(cells[0]):
+            continue
+        row = dict(zip(columns, cells, strict=False))
+        found = _row(row, service, prefixes[service], layer, f"line {number}")
+        if isinstance(found, Behaviour):
+            behaviours.append(found)
+        else:
+            problems.extend(found)
+    return Catalogue(tuple(behaviours), prefixes, tuple(problems + _cross(behaviours)))
+
+
+def _row(
+    row: Mapping[str, str], service: str, prefix: str, layer: str | None, where: str
+) -> Behaviour | list[str]:
+    id_ = row["id"]
+    match = _ID.match(id_)
+    assert match is not None
+    problems = []
+    if match[1] != prefix:
+        problems.append(f"{where}: {id_} is in {service}'s section, whose prefix is {prefix}")
+    wanted = {"F": "functional", "W": "wire"}[match[2]]
+    if layer != wanted:
+        problems.append(f"{where}: {id_} is a {wanted} id under {layer or 'no'} layer heading")
+    reachable = row.get("reachable via", "")
+    if not reachable:
+        problems.append(f"{where}: {id_} has no 'Reachable via' (a route or topic, or none yet)")
+    elif reachable.lower().startswith(NONE_YET) and len(reachable) <= len(NONE_YET) + 3:
+        problems.append(f"{where}: {id_} is none yet without the item that makes it reachable")
+    if not row.get("behaviour"):
+        problems.append(f"{where}: {id_} has no behaviour")
+    if not row.get("source"):
+        problems.append(f"{where}: {id_} has no source")
+    refines = row.get("refines", NO_REFINES).strip("`") if wanted == "wire" else None
+    if problems:
+        return problems
+    return Behaviour(
+        id_,
+        service,
+        wanted,
+        row["behaviour"],
+        None if refines in (None, NO_REFINES, "") else refines,
+        reachable,
+    )
+
+
+def _cross(behaviours: Sequence[Behaviour]) -> list[str]:
+    """Ids unique; a wire row refines a functional row of its own service."""
+    problems = []
+    seen: set[str] = set()
+    for b in behaviours:
+        if b.id in seen:
+            problems.append(f"{b.id} is catalogued twice")
+        seen.add(b.id)
+    by_id = {b.id: b for b in behaviours}
+    for b in behaviours:
+        if b.refines is None:
+            continue
+        target = by_id.get(b.refines)
+        if target is None or target.layer != "functional" or target.service != b.service:
+            problems.append(f"{b.id} refines {b.refines}, not a functional row of {b.service}")
+    return problems
+
+
+@dataclass(frozen=True, slots=True)
+class Check:
+    """One check function and the ids it cites."""
+
+    module: str
+    """`test_notification_rest`."""
+    name: str
+    services: tuple[str, ...]
+    cites: tuple[str, ...]
+
+
+def checks(sources: Mapping[str, str]) -> tuple[Check, ...]:
+    """Every module-level `test_*` function of the check modules (by name, source given)."""
+    found = []
+    for module, source in sorted(sources.items()):
+        services = module_services(source) or ()
+        for node in ast.parse(source).body:
+            if isinstance(node, ast.FunctionDef) and node.name.startswith("test_"):
+                cites = tuple(id_ for marker in node.decorator_list for id_ in _cited(marker))
+                found.append(Check(module, node.name, services, cites))
+    return tuple(found)
+
+
+def _cited(node: ast.expr) -> list[str]:
+    """The ids of a `@pytest.mark.behaviour(...)` decorator; [] for any other."""
+    if not (
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "behaviour"
+    ):
+        return []
+    return [
+        arg.value if isinstance(arg, ast.Constant) and isinstance(arg.value, str) else "<?>"
+        for arg in node.args
+    ]
+
+
+def problems(catalogue: Catalogue, found: Sequence[Check]) -> list[str]:
+    """What CI rejects: a malformed catalogue, a citation of an unknown, unreachable or
+    other service's row, and an uncited check of a catalogued service."""
+    out = list(catalogue.problems)
+    by_id = catalogue.by_id()
+    catalogued = {b.service for b in catalogue.behaviours}
+    for check in found:
+        where = f"{check.module}.py::{check.name}"
+        for id_ in check.cites:
+            behaviour = by_id.get(id_)
+            if behaviour is None:
+                out.append(f"{where} cites {id_}, which docs/behaviours.md doesn't catalogue")
+            elif not behaviour.reachable:
+                out.append(f"{where} cites {id_}, which is {behaviour.reachable_via!r}")
+            elif behaviour.service not in check.services:
+                out.append(f"{where} cites {id_}, a {behaviour.service} behaviour")
+        if not check.cites and catalogued & set(check.services):
+            out.append(f"{where} judges a catalogued service but cites no behaviour")
+    return out
+
+
+@dataclass(frozen=True, slots=True)
+class Tally:
+    """Behaviours met per layer, in one service's check run."""
+
+    functional: tuple[int, int]
+    wire: tuple[int, int]
+    unreachable: int
+    unmet_functional: tuple[str, ...]
+
+    def line(self) -> str:
+        f, w = self.functional, self.wire
+        return (
+            f"functional {f[0]}/{f[1]}, wire {w[0]}/{w[1]} (not this session's bar), "
+            f"not reachable yet {self.unreachable}"
+        )
+
+
+def tally(catalogue: Catalogue, found: Sequence[Check], service: str, log: str) -> Tally:
+    """A reachable row is met when a check cites it and every citing check ran and
+    passed (each of a parametrized check's cases)."""
+    outcomes: dict[tuple[str, str], bool] = {}
+    for outcome, module, test in _OUTCOME.findall(log):
+        key = (module, test)
+        outcomes[key] = outcomes.get(key, True) and outcome == "PASSED"
+    citing: dict[str, list[bool]] = {}
+    for check in found:
+        for id_ in check.cites:
+            citing.setdefault(id_, []).append(outcomes.get((check.module, check.name), False))
+    rows = catalogue.of(service)
+    reachable = [b for b in rows if b.reachable]
+
+    def met(b: Behaviour) -> bool:
+        return bool(citing.get(b.id)) and all(citing[b.id])
+
+    def count(layer: str) -> tuple[int, int]:
+        layered = [b for b in reachable if b.layer == layer]
+        return sum(map(met, layered)), len(layered)
+
+    unmet = tuple(b.id for b in reachable if b.layer == "functional" and not met(b))
+    return Tally(count("functional"), count("wire"), len(rows) - len(reachable), unmet)
+
+
+def load(repo: Path) -> tuple[Catalogue, tuple[Check, ...]]:
+    """The repo's catalogue and every check under `checks/`."""
+    catalogue = parse((repo / "docs" / "behaviours.md").read_text(encoding="utf-8"))
+    sources = {
+        path.stem: path.read_text(encoding="utf-8")
+        for path in sorted((repo / "checks").glob("test_*.py"))
+    }
+    return catalogue, checks(sources)
+
+
+def main(argv: Sequence[str]) -> int:
+    """`tally SERVICE LOG`: one line per layer from a check run's output (nothing for a
+    service without catalogued rows); `check`: the problems CI rejects."""
+    repo = Path(__file__).resolve().parents[2]
+    catalogue, found = load(repo)
+    if len(argv) == 3 and argv[0] == "tally":
+        if not catalogue.of(argv[1]):
+            return 0
+        result = tally(catalogue, found, argv[1], Path(argv[2]).read_text(encoding="utf-8"))
+        print(result.line())
+        if result.unmet_functional:
+            print("functional not met: " + ", ".join(result.unmet_functional))
+        return 0
+    if argv == ["check"]:
+        found_problems = problems(catalogue, found)
+        print("\n".join(found_problems) or "behaviour catalogue OK")
+        return 1 if found_problems else 0
+    print("usage: python -m gluon_contract.behaviours tally SERVICE LOG | check", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

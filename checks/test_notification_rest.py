@@ -64,6 +64,7 @@ def seeded(db: Db) -> list[SentEmailRow]:
 # --- GET /emails -------------------------------------------------------------------------------
 
 
+@pytest.mark.behaviour("NOTIF-F1", "NOTIF-W1")
 def test_emails_lists_every_email_newest_first(harness: Harness, seeded: object) -> None:
     """200, every row, newest first, each with all 16 fields (absent values as null).
 
@@ -83,6 +84,7 @@ def test_emails_lists_every_email_newest_first(harness: Harness, seeded: object)
     ],
     ids=["customer", "order", "both", "guest-order", "no-match"],
 )
+@pytest.mark.behaviour("NOTIF-F2", "NOTIF-W1")
 def test_emails_filters_as_captured(
     harness: Harness, seeded: object, query: str, captured: str
 ) -> None:
@@ -93,6 +95,7 @@ def test_emails_filters_as_captured(
     same(call(harness, "GET", f"/emails?{query}"), captured)
 
 
+@pytest.mark.behaviour("NOTIF-W2")
 def test_an_empty_filter_matches_nothing(harness: Harness, seeded: object) -> None:
     """`customerId=` filters on the empty string: 200 [], not every email.
 
@@ -101,6 +104,7 @@ def test_an_empty_filter_matches_nothing(harness: Harness, seeded: object) -> No
     same(call(harness, "GET", "/emails?customerId="), "emails-empty-param")
 
 
+@pytest.mark.behaviour("NOTIF-W3")
 def test_filters_compare_text_not_uuids(harness: Harness, seeded: object) -> None:
     """A filter is any text, matched exactly: `not-a-uuid` is no 400, it finds its row.
 
@@ -110,6 +114,7 @@ def test_filters_compare_text_not_uuids(harness: Harness, seeded: object) -> Non
     same(call(harness, "GET", "/emails?customerId=not-a-uuid"), "emails-not-uuid")
 
 
+@pytest.mark.behaviour("NOTIF-W4")
 def test_a_repeated_filter_is_a_plain_text_400(harness: Harness, seeded: object) -> None:
     """400 text/plain "Invalid value for: query parameter customerId (multiple values)",
     which the OpenAPI spec doesn't list.
@@ -120,6 +125,7 @@ def test_a_repeated_filter_is_a_plain_text_400(harness: Harness, seeded: object)
     assert_text_error(response, 400, captured_text("emails-repeated-param"))
 
 
+@pytest.mark.behaviour("NOTIF-W5")
 def test_a_trailing_slash_is_the_same_resource(harness: Harness, seeded: object) -> None:
     """`/emails/` answers as `/emails`.
 
@@ -128,6 +134,7 @@ def test_a_trailing_slash_is_the_same_resource(harness: Harness, seeded: object)
     same(call(harness, "GET", "/emails/"), "emails-trailing-slash")
 
 
+@pytest.mark.behaviour("NOTIF-W6")
 def test_unknown_query_parameters_are_ignored(harness: Harness, seeded: object) -> None:
     """`?foo=bar` answers as no parameters at all.
 
@@ -136,6 +143,7 @@ def test_unknown_query_parameters_are_ignored(harness: Harness, seeded: object) 
     same(call(harness, "GET", "/emails?foo=bar"), "emails-unknown-param")
 
 
+@pytest.mark.behaviour("NOTIF-W7")
 def test_a_traceparent_does_not_change_the_answer(harness: Harness, seeded: object) -> None:
     """An inbound W3C traceparent is accepted; the answer is the untraced one.
 
@@ -150,6 +158,7 @@ def test_a_traceparent_does_not_change_the_answer(harness: Harness, seeded: obje
     same(response, "emails-traceparent")
 
 
+@pytest.mark.behaviour("NOTIF-F3")
 def test_a_failed_send_shows_when_and_why(harness: Harness, seeded: object, db: Db) -> None:
     """A failed row: status "failed", failedAt set, sentAt null, the error text.
 
@@ -166,6 +175,7 @@ def test_a_failed_send_shows_when_and_why(harness: Harness, seeded: object, db: 
     ("method", "captured"),
     [("POST", "emails-post"), ("DELETE", "emails-delete"), ("HEAD", "emails-head")],
 )
+@pytest.mark.behaviour("NOTIF-W8")
 def test_emails_with_another_method_is_405(harness: Harness, method: str, captured: str) -> None:
     """405 text/plain "Method Not Allowed" (HEAD: no body); there is no write API.
 
@@ -198,6 +208,7 @@ def preflight(harness: Harness, request_headers: str) -> HttpResponse:
     )
 
 
+@pytest.mark.behaviour("NOTIF-F4", "NOTIF-W9")
 def test_a_cors_preflight_is_answered_as_captured(harness: Harness) -> None:
     """200, empty; any origin, PATCH/PUT/GET/POST/DELETE, Content-Type; Vary; no credentials.
 
@@ -208,6 +219,7 @@ def test_a_cors_preflight_is_answered_as_captured(harness: Harness) -> None:
     assert response.body == b"", response.text[:200]
 
 
+@pytest.mark.behaviour("NOTIF-W9")
 def test_a_preflight_for_a_disallowed_header_gets_no_allow_headers(harness: Harness) -> None:
     """Asking for `Authorization`: still 200 and empty, with only `Vary`, no Allow-* at all,
     so the browser refuses the request.
@@ -219,6 +231,7 @@ def test_a_preflight_for_a_disallowed_header_gets_no_allow_headers(harness: Harn
     assert response.body == b"", response.text[:200]
 
 
+@pytest.mark.behaviour("NOTIF-F4")
 def test_a_cross_origin_request_gets_allow_origin(harness: Harness, seeded: object) -> None:
     """`Access-Control-Allow-Origin: *` and no other CORS header (nothing exposed); the
     answer itself unchanged.
@@ -233,6 +246,7 @@ def test_a_cross_origin_request_gets_allow_origin(harness: Harness, seeded: obje
 # --- Health and anything else (gluon TD-42) ----------------------------------------------
 
 
+@pytest.mark.behaviour("NOTIF-W10")
 def test_an_unknown_path_is_a_plain_text_404(harness: Harness) -> None:
     """404 text/plain "Not found".
 
@@ -245,6 +259,7 @@ def test_an_unknown_path_is_a_plain_text_404(harness: Harness) -> None:
 @pytest.mark.parametrize(
     ("path", "captured"), [("/health", "health"), ("/health/ready", "health-ready")]
 )
+@pytest.mark.behaviour("NOTIF-F5", "NOTIF-W11")
 def test_health_endpoints_answer_as_captured(harness: Harness, path: str, captured: str) -> None:
     """200, empty body (`Content-Length: 0`), no Content-Type.
 
@@ -261,6 +276,7 @@ def test_health_endpoints_answer_as_captured(harness: Harness, path: str, captur
     ], response.text[:200]
 
 
+@pytest.mark.behaviour("NOTIF-W11")
 def test_head_on_health_is_a_plain_text_405_without_allow(harness: Harness) -> None:
     """HEAD isn't routed to GET: 405, text/plain, the length of the text a GET would get
     ("Method Not Allowed"), and no `Allow` header.
@@ -277,6 +293,7 @@ def test_head_on_health_is_a_plain_text_405_without_allow(harness: Harness) -> N
 
 
 @pytest.mark.isolated
+@pytest.mark.behaviour("NOTIF-F5")
 def test_readiness_is_503_while_postgres_is_stopped_and_200_once_back(harness: Harness) -> None:
     """/health/ready answers 503 with Postgres stopped, and 200 again once it's back.
 

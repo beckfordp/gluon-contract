@@ -170,6 +170,7 @@ def sends(harness: Harness) -> Sends:
     )
 
 
+@pytest.mark.behaviour("NOTIF-W12")
 def test_a_new_event_is_claimed_before_it_is_sent(sends: Sends) -> None:
     """A new event is claimed first, a `pending` row, and marked sent after the send:
     the row is created before it is sent, by separate writes.
@@ -186,6 +187,7 @@ def test_a_new_event_is_claimed_before_it_is_sent(sends: Sends) -> None:
     )
 
 
+@pytest.mark.behaviour("NOTIF-F7")
 def test_a_carried_address_is_used_without_a_lookup(harness: Harness, sends: Sends) -> None:
     """UserRegistered names its recipient by address: the email goes to that address and
     user-service is never asked for the user.
@@ -202,6 +204,7 @@ def test_a_carried_address_is_used_without_a_lookup(harness: Harness, sends: Sen
     assert asked == [], f"looked up the user: {asked}"
 
 
+@pytest.mark.behaviour("NOTIF-F8")
 def test_the_resolved_recipient_is_recorded(sends: Sends) -> None:
     """The row records who the email went to and whom it is attributed to: the resolved
     address, and the customer, beside what the event named.
@@ -215,6 +218,7 @@ def test_the_resolved_recipient_is_recorded(sends: Sends) -> None:
     assert (row.recipient_email, row.customer_id) == (welcome.email, welcome.user_id)
 
 
+@pytest.mark.behaviour("NOTIF-F6")
 def test_a_sent_email_is_marked_sent_with_sent_at(sends: Sends) -> None:
     """Once sent, the row is `sent` with its `sent_at`, and no failure.
 
@@ -227,6 +231,7 @@ def test_a_sent_email_is_marked_sent_with_sent_at(sends: Sends) -> None:
     assert (row.failed_at, row.error) == (None, None)
 
 
+@pytest.mark.behaviour("NOTIF-F9")
 def test_a_duplicate_of_a_sent_event_is_not_sent_again(db: Db, sends: Sends) -> None:
     """The same event delivered again is not sent again: its row is exactly as the first
     delivery left it (the eventId is the idempotency key).
@@ -239,6 +244,7 @@ def test_a_duplicate_of_a_sent_event_is_not_sent_again(db: Db, sends: Sends) -> 
     assert the_row(db, sends.welcome) == sends.first_row
 
 
+@pytest.mark.behaviour("NOTIF-F11")
 def test_a_duplicate_of_an_unresolved_event_is_not_sent_again(db: Db, sends: Sends) -> None:
     """An event whose row is `unresolved` delivered again is not sent: unresolved is
     terminal, the row stays exactly as it was.
@@ -250,6 +256,7 @@ def test_a_duplicate_of_an_unresolved_event_is_not_sent_again(db: Db, sends: Sen
     assert the_row(db, sends.unresolved) == sends.unresolved_row
 
 
+@pytest.mark.behaviour("NOTIF-F10")
 def test_a_pending_or_failed_row_is_retried_on_redelivery(db: Db, sends: Sends) -> None:
     """An event whose row is `pending` (a send interrupted) or `failed` is sent when it
     is delivered again, on that same row: now `sent`, the failure cleared.
@@ -271,6 +278,7 @@ def test_a_pending_or_failed_row_is_retried_on_redelivery(db: Db, sends: Sends) 
         assert row.recipient_email == registration.email
 
 
+@pytest.mark.behaviour("NOTIF-F12")
 def test_a_transient_failure_is_retried_then_dead_lettered(harness: Harness) -> None:
     """With sent_email unavailable (Postgres stopped), a send fails each time it is
     retried; the record is then dead-lettered as it came (key, value, no headers) and
