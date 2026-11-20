@@ -33,8 +33,10 @@ catalogues each service's behaviours in two layers, met in order: **functional**
 (`NOTIF-F6`: what a caller or consumer observes; enough for the acceptance suite) and
 **wire** (`NOTIF-W13`: identity with the Scala service on the wire). Each row says what
 reaches it (a route or topic, its input, the evidence), or `none yet`. Checks cite the
-rows they judge (`@pytest.mark.behaviour(...)`; CI holds the citations to the catalogue),
-and gluon `bin/verify-port` prints behaviours met per layer beside the check counts.
+rows they judge (`@pytest.mark.behaviour(...)`), acceptance scenarios tag the functional
+rows they exercise (`@NOTIF-F16`; CI holds both to the catalogue), and gluon
+`bin/verify-port` prints behaviours met per layer beside the check counts, counting
+scenarios from an acceptance run against the port when given its report.
 Catalogued so far: notification-service.
 
 ## Prerequisites

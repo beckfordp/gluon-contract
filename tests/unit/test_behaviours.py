@@ -2,11 +2,25 @@
 
 """The behaviour catalogue and the checks' citations of it (gluon all-Rust prep P5)."""
 
+import json
 from pathlib import Path
 
 import pytest
 
-from gluon_contract.behaviours import Check, checks, load, main, parse, problems, tally
+from gluon_contract.behaviours import (
+    Check,
+    Scenario,
+    acceptance_outcomes,
+    checks,
+    load,
+    load_scenarios,
+    main,
+    parse,
+    problems,
+    scenario_problems,
+    scenarios,
+    tally,
+)
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -150,11 +164,116 @@ def test_a_check_that_did_not_run_meets_nothing() -> None:
     assert result.wire == (1, 2)
 
 
+FEATURE = """\
+@CART-F3
+Feature: Add to cart (US-2)
+
+  Background:
+    Given a product is in stock
+
+  @US-2.1 @CART-F1
+  Scenario: Adding a product puts it in my cart
+    When I add it
+
+  Scenario Outline: Removing <what>
+    When I remove <what>
+
+    @CART-W1
+    Examples:
+      | what |
+      | it   |
+"""
+
+
+def test_a_scenario_cites_its_own_and_its_features_tags() -> None:
+    assert scenarios({"us-02-cart.feature": FEATURE}) == (
+        Scenario(
+            "us-02-cart.feature", "Adding a product puts it in my cart", ("CART-F3", "CART-F1")
+        ),
+        Scenario("us-02-cart.feature", "Removing <what>", ("CART-F3",)),
+    )
+
+
+@pytest.mark.parametrize(
+    ("tag", "problem"),
+    [
+        ("@CART-F9", "cites CART-F9, which docs/behaviours.md doesn't catalogue"),
+        ("@CART-F2", "cites CART-F2, which is 'none yet — CART-9 adds the clock'"),
+        ("@CART-W1", "cites CART-W1, a wire row: a scenario can't judge bytes"),
+    ],
+)
+def test_a_bad_scenario_tag_is_a_problem(tag: str, problem: str) -> None:
+    found = scenarios({"us-02-cart.feature": FEATURE.replace("@CART-F1", tag)})
+    assert scenario_problems(parse(CATALOGUE), found) == [
+        f"us-02-cart.feature: Adding a product puts it in my cart {problem}"
+    ]
+
+
+def _report(*specs: tuple[list[str], list[str]]) -> str:
+    """A Playwright JSON report: one spec per (tags, test statuses), nested as bddgen's."""
+    return json.dumps(
+        {
+            "suites": [
+                {
+                    "title": "us-02-cart.feature.spec.js",
+                    "specs": [],
+                    "suites": [
+                        {
+                            "title": "Add to cart (US-2)",
+                            "specs": [
+                                {"tags": tags, "tests": [{"status": s} for s in statuses]}
+                                for tags, statuses in specs
+                            ],
+                        }
+                    ],
+                }
+            ]
+        }
+    )
+
+
+def test_acceptance_outcomes_are_read_per_cited_id() -> None:
+    report = _report(
+        (["US-2.1", "CART-F1"], ["expected"]), (["CART-F3"], ["expected", "unexpected"])
+    )
+    assert acceptance_outcomes(report) == {"CART-F1": [True], "CART-F3": [True, False]}
+
+
+def test_a_passed_scenario_meets_a_row_no_check_cites() -> None:
+    log = "PASSED checks/test_cart_rest.py::test_add\n"
+    report = _report((["CART-F1"], ["expected"]), (["CART-F3"], ["expected", "expected"]))
+    result = tally(parse(CATALOGUE), (), "cart-service", log, acceptance_outcomes(report))
+    assert result.functional == (2, 2)
+    assert result.wire == (0, 2)
+
+
+@pytest.mark.parametrize("status", ["unexpected", "skipped", "flaky"])
+def test_a_scenario_that_did_not_pass_fails_the_rows_it_cites(status: str) -> None:
+    report = _report((["CART-F1"], [status]))
+    result = tally(
+        parse(CATALOGUE), checks(SOURCES), "cart-service", LOG, acceptance_outcomes(report)
+    )
+    assert "CART-F1" in result.unmet_functional  # test_add passed, the scenario didn't
+
+
+def test_without_a_report_scenarios_count_for_nothing() -> None:
+    result = tally(parse(CATALOGUE), (), "cart-service", "")
+    assert result.functional == (0, 2)
+
+
 def test_the_catalogue_and_the_checks_agree() -> None:
     """docs/behaviours.md is well formed and every check cites only what it catalogues."""
     catalogue, found = load(REPO)
     assert problems(catalogue, found) == []
     assert catalogue.of("notification-service")
+
+
+def test_the_acceptance_suites_tags_agree_with_the_catalogue() -> None:
+    """gluon's `tests/acceptance` beside this repo; nothing to hold when it's absent."""
+    features = REPO.parent / "acceptance" / "features"
+    if not features.is_dir():
+        pytest.skip("no gluon tests/acceptance beside this repo")
+    assert scenario_problems(load(REPO)[0], load_scenarios(features)) == []
 
 
 def test_the_cli_tallies_a_run_and_checks_the_catalogue(
@@ -166,5 +285,9 @@ def test_the_cli_tallies_a_run_and_checks_the_catalogue(
     assert capsys.readouterr().out.startswith("functional 0/")
     assert main(["tally", "user-service", str(log)]) == 0
     assert capsys.readouterr().out == ""
+    report = tmp_path / "results.json"
+    report.write_text(_report((["NOTIF-F16"], ["expected"])))  # no check cites it
+    assert main(["tally", "notification-service", str(log), str(report)]) == 0
+    assert capsys.readouterr().out.startswith("functional 1/")
     assert main(["check"]) == 0
     assert main([]) == 2

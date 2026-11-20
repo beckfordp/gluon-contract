@@ -4,8 +4,8 @@ Spec: [spec.md](./spec.md).
 
 ## Phase 1: Scenarios cite, the tally counts them
 
-- [ ] Task 1.1: `scenarios`, `scenario_problems`, `acceptance_outcomes`, `tally(..., acceptance)`, CLI `[REPORT]`, unit tests red first
-- [ ] Task 1.2: `docs/behaviours.md` and README say how scenarios cite and when they count
+- [x] Task 1.1: `scenarios`, `scenario_problems`, `acceptance_outcomes`, `tally(..., acceptance)`, CLI `[REPORT]`, unit tests red first
+- [x] Task 1.2: `docs/behaviours.md` and README say how scenarios cite and when they count
 
 ## Phase 2: Wiring (other repos)
 

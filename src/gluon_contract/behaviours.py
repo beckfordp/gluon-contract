@@ -13,14 +13,22 @@ A check cites the rows it judges with `@pytest.mark.behaviour("<id>", ...)`. The
 citations are read with `ast`, so nothing is imported. `problems` is what CI holds the
 catalogue and the checks to; `tally` counts behaviours met, per layer, from a check
 run's `pytest -rA` output (what gluon `bin/verify-port` prints beside the check counts).
+
+An acceptance scenario cites the functional rows it exercises with a tag, `@CART-F3`, on
+the scenario or its feature (gluon all-Rust session: acceptance first). Given a
+Playwright JSON report of a run against the port, `tally` counts those scenarios beside
+the checks; without one they count for nothing, so a run against another implementation
+never meets a port's rows.
 """
 
 import ast
+import json
 import re
 import sys
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from gluon_contract.check_markers import module_services
 
@@ -34,6 +42,8 @@ NO_REFINES = "—"
 _SECTION = re.compile(r"^## (\S+) \(([A-Z]+)\)\s*$")
 _LAYER = re.compile(r"^### (Functional|Wire)\b")
 _ID = re.compile(r"^([A-Z]+)-([FW])(\d+)$")
+_TAG = re.compile(r"@([A-Z]+-[FW]\d+)\b")
+_KEYWORD = re.compile(r"^(Feature|Scenario Outline|Scenario|Background|Examples):\s*(.*)$")
 _OUTCOME = re.compile(r"^(PASSED|FAILED|ERROR) checks/(test_\w+)\.py::(\w+)", re.MULTILINE)
 
 
@@ -219,6 +229,76 @@ def problems(catalogue: Catalogue, found: Sequence[Check]) -> list[str]:
 
 
 @dataclass(frozen=True, slots=True)
+class Scenario:
+    """One acceptance scenario (an outline counts once) and the ids its tags cite."""
+
+    feature: str
+    """`us-02-cart.feature`."""
+    title: str
+    cites: tuple[str, ...]
+
+
+def scenarios(features: Mapping[str, str]) -> tuple[Scenario, ...]:
+    """Every scenario of the feature files (by name, text given), with its own and its
+    feature's behaviour tags."""
+    found = []
+    for feature, text in sorted(features.items()):
+        feature_tags: list[str] = []
+        pending: list[str] = []
+        for raw in text.splitlines():
+            line = raw.strip()
+            if line.startswith("@"):
+                pending.extend(_TAG.findall(line))
+                continue
+            keyword = _KEYWORD.match(line)
+            if keyword is None:
+                continue
+            if keyword[1] == "Feature":
+                feature_tags = pending
+            elif keyword[1].startswith("Scenario"):
+                found.append(Scenario(feature, keyword[2], tuple(feature_tags + pending)))
+            pending = []
+    return tuple(found)
+
+
+def scenario_problems(catalogue: Catalogue, found: Sequence[Scenario]) -> list[str]:
+    """A scenario may cite only reachable functional rows: it observes what a caller
+    sees, not bytes."""
+    out = []
+    by_id = catalogue.by_id()
+    for scenario in found:
+        where = f"{scenario.feature}: {scenario.title}"
+        for id_ in scenario.cites:
+            behaviour = by_id.get(id_)
+            if behaviour is None:
+                out.append(f"{where} cites {id_}, which docs/behaviours.md doesn't catalogue")
+            elif not behaviour.reachable:
+                out.append(f"{where} cites {id_}, which is {behaviour.reachable_via!r}")
+            elif behaviour.layer != "functional":
+                out.append(f"{where} cites {id_}, a wire row: a scenario can't judge bytes")
+    return out
+
+
+def acceptance_outcomes(report: str) -> dict[str, list[bool]]:
+    """Per cited id, whether each test tagged with it passed, from a Playwright JSON
+    report (`playwright test --reporter=json`); an outline's rows are a test each."""
+    outcomes: dict[str, list[bool]] = {}
+
+    def walk(suite: dict[str, Any]) -> None:
+        for spec in suite.get("specs", []):
+            ids = [tag for tag in spec.get("tags", []) if _ID.match(tag)]
+            for test in spec.get("tests", []):
+                for id_ in ids:
+                    outcomes.setdefault(id_, []).append(test.get("status") == "expected")
+        for child in suite.get("suites", []):
+            walk(child)
+
+    for suite in json.loads(report).get("suites", []):
+        walk(suite)
+    return outcomes
+
+
+@dataclass(frozen=True, slots=True)
 class Tally:
     """Behaviours met per layer, in one service's check run."""
 
@@ -235,9 +315,16 @@ class Tally:
         )
 
 
-def tally(catalogue: Catalogue, found: Sequence[Check], service: str, log: str) -> Tally:
-    """A reachable row is met when a check cites it and every citing check ran and
-    passed (each of a parametrized check's cases)."""
+def tally(
+    catalogue: Catalogue,
+    found: Sequence[Check],
+    service: str,
+    log: str,
+    acceptance: Mapping[str, Sequence[bool]] | None = None,
+) -> Tally:
+    """A reachable row is met when a check or a scenario of the given acceptance run
+    cites it, and every citing check and scenario ran and passed (each of a parametrized
+    check's cases, each of an outline's rows)."""
     outcomes: dict[tuple[str, str], bool] = {}
     for outcome, module, test in _OUTCOME.findall(log):
         key = (module, test)
@@ -246,6 +333,8 @@ def tally(catalogue: Catalogue, found: Sequence[Check], service: str, log: str) 
     for check in found:
         for id_ in check.cites:
             citing.setdefault(id_, []).append(outcomes.get((check.module, check.name), False))
+    for id_, passed in (acceptance or {}).items():
+        citing.setdefault(id_, []).extend(passed)
     rows = catalogue.of(service)
     reachable = [b for b in rows if b.reachable]
 
@@ -270,24 +359,44 @@ def load(repo: Path) -> tuple[Catalogue, tuple[Check, ...]]:
     return catalogue, checks(sources)
 
 
+def load_scenarios(features: Path) -> tuple[Scenario, ...]:
+    """The scenarios of every `*.feature` under `features` (none when it's absent)."""
+    texts = {path.name: path.read_text(encoding="utf-8") for path in features.glob("*.feature")}
+    return scenarios(texts)
+
+
 def main(argv: Sequence[str]) -> int:
-    """`tally SERVICE LOG`: one line per layer from a check run's output (nothing for a
-    service without catalogued rows); `check`: the problems CI rejects."""
+    """`tally SERVICE LOG [REPORT]`: one line per layer from a check run's output and,
+    given one, a Playwright JSON report of an acceptance run against the port (nothing
+    for a service without catalogued rows); `check`: the problems CI rejects, including
+    the acceptance suite's tags when it sits beside this repo (gluon `tests/acceptance`)."""
     repo = Path(__file__).resolve().parents[2]
     catalogue, found = load(repo)
-    if len(argv) == 3 and argv[0] == "tally":
+    if len(argv) in (3, 4) and argv[0] == "tally":
         if not catalogue.of(argv[1]):
             return 0
-        result = tally(catalogue, found, argv[1], Path(argv[2]).read_text(encoding="utf-8"))
+        acceptance = (
+            acceptance_outcomes(Path(argv[3]).read_text(encoding="utf-8"))
+            if len(argv) == 4
+            else None
+        )
+        log = Path(argv[2]).read_text(encoding="utf-8")
+        result = tally(catalogue, found, argv[1], log, acceptance)
         print(result.line())
         if result.unmet_functional:
             print("functional not met: " + ", ".join(result.unmet_functional))
         return 0
     if argv == ["check"]:
-        found_problems = problems(catalogue, found)
+        features = repo.parent / "acceptance" / "features"
+        found_problems = problems(catalogue, found) + scenario_problems(
+            catalogue, load_scenarios(features)
+        )
         print("\n".join(found_problems) or "behaviour catalogue OK")
         return 1 if found_problems else 0
-    print("usage: python -m gluon_contract.behaviours tally SERVICE LOG | check", file=sys.stderr)
+    print(
+        "usage: python -m gluon_contract.behaviours tally SERVICE LOG [REPORT] | check",
+        file=sys.stderr,
+    )
     return 2
 
 

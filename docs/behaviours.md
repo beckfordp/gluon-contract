@@ -20,12 +20,18 @@ done criterion, and no check may cite it. Rows are cut by layer, then by route o
 never by mechanism (RPN-11 problem 3): a mechanism that spans topics (the audited send,
 recipient resolution) is a row under each topic it occurs on.
 
-A check cites the rows it judges: `@pytest.mark.behaviour("NOTIF-F6", "NOTIF-W15")`. A
-row is **met** when a check cites it and every check citing it passed. "Met by" names
-what else meets it (acceptance scenarios, the port's own tests); the checks are found
-from their citations. gluon `bin/verify-port` prints, beside the check counts:
+A check cites the rows it judges: `@pytest.mark.behaviour("NOTIF-F6", "NOTIF-W15")`. An
+acceptance scenario (gluon `tests/acceptance/features`) cites the functional rows it
+exercises with a tag on the scenario or its feature: `@NOTIF-F16`; never a wire row, as
+a scenario sees what a user sees, not bytes. A row is **met** when a check or scenario
+cites it and every citing check and scenario passed. Scenarios count only given the
+Playwright JSON report of a run against the port (`bin/verify-port … --acceptance
+<report>`): a run against Scala never meets a Rust port's rows. "Met by" names what
+else meets it (the port's own tests); the checks and scenarios are found from their
+citations. gluon `bin/verify-port` prints, beside the check counts:
 `functional 15/34, wire 14/23 (not this session's bar), not reachable yet 0` (notification-service, 2026-11-19).
-CI holds this file and the citations to the rules (`gluon_contract.behaviours`,
+CI holds this file and the citations (the acceptance suite's tags too, when it sits
+beside this repo) to the rules (`gluon_contract.behaviours`,
 `tests/unit/test_behaviours.py`; `uv run python -m gluon_contract.behaviours check`).
 
 A section starts `## <service> (<PREFIX>)`; its tables sit under `### Functional` and
