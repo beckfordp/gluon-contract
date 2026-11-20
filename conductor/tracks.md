@@ -6,6 +6,9 @@ This file tracks all major tracks for the project.
 
 ## Tracks
 
+- [ ] **Track: Acceptance scenarios as behaviour evidence (gluon all-Rust prep P5b)**
+  *Link: [./tracks/acceptance-evidence_20261120/](./tracks/acceptance-evidence_20261120/)*
+
 
 ---
 
