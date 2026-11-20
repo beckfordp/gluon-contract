@@ -1,8 +1,8 @@
 {
   "track_id": "acceptance-evidence_20261120",
   "type": "feature",
-  "status": "in_progress",
+  "status": "archived",
   "created_at": "2026-11-20T03:00:00Z",
-  "updated_at": "2026-11-20T03:00:00Z",
+  "updated_at": "2026-11-20T03:25:00Z",
   "description": "Acceptance scenarios cite functional rows by tag; the tally counts them from a Playwright JSON report of a run against the port (gluon all-Rust prep P5b)."
 }
