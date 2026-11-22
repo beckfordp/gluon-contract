@@ -46,6 +46,40 @@ def assert_same(actual: HttpResponse, captured: str, *, service: str) -> None:
         )
 
 
+def assert_same_meaning(
+    actual: HttpResponse, captured: str, fields: tuple[str, ...], *, service: str
+) -> None:
+    """The status, and for a JSON list each item's `fields`, in order, as in the capture:
+    what a caller relies on (a functional check, docs/behaviours.md "Kinds of behaviour"),
+    not the bytes, other fields or headers (wire).
+
+    Raises:
+        AssertionError: naming the capture, with what was expected and what came.
+    """
+    expected = load_exchange(captured, service=service)
+    if actual.status != expected.status:
+        raise AssertionError(
+            f"{captured}: expected {expected.status}, got {actual.status}; "
+            f"body {actual.text[:200]!r}"
+        )
+    try:
+        body = actual.json()
+    except ValueError as error:
+        raise AssertionError(f"{captured}: {error}") from error
+
+    def meaning(items: object) -> object:
+        if not isinstance(items, list):
+            return items
+        return [
+            {f: item.get(f) for f in fields} if isinstance(item, dict) else item for item in items
+        ]
+
+    if meaning(body) != meaning(expected.json()):
+        raise AssertionError(
+            f"{captured}: expected {meaning(expected.json())}, got {meaning(body)}"[:1000]
+        )
+
+
 def assert_text_error(
     actual: HttpResponse, status: int, text: str, *, prefix: bool = False
 ) -> None:

@@ -20,20 +20,17 @@ count. A behaviour that needs a prior state starts from a seeded row
 group has committed past its records (`gluon_contract.consumption`).
 """
 
-import json
 import time
-import uuid
 from dataclasses import dataclass
-from datetime import UTC, datetime
 from typing import Any
 
 import psycopg
 import pytest
+from notification_support import Registration
 
 from gluon_contract.consumption import replay
 from gluon_contract.harness import Harness
 from gluon_contract.kafka import KafkaBroker
-from gluon_contract.notification_scenarios import Scenario
 from gluon_contract.postgres import connect
 from gluon_contract.sent_email import SentEmailRow, insert, rows
 
@@ -43,62 +40,8 @@ pytestmark = pytest.mark.service("notification-service")
 TOPIC = "user-events"
 GROUP = "notification-service-user-events"
 DLQ = f"{TOPIC}-dlq"
-SUBJECT = "Welcome to gshop"
 
 type Db = psycopg.Connection[tuple[Any, ...]]
-
-
-@dataclass(frozen=True, slots=True)
-class Registration:
-    """One fresh UserRegistered: its event id, user and address."""
-
-    event_id: str
-    user_id: str
-    email: str
-
-    @staticmethod
-    def fresh() -> "Registration":
-        """New throwaway ids and a `contract-<uuid>@example.com` address."""
-        return Registration(
-            str(uuid.uuid4()), str(uuid.uuid4()), f"contract-{uuid.uuid4()}@example.com"
-        )
-
-    def scenario(self, comment: str) -> Scenario:
-        """Its record, keyed by the user as user-service publishes it."""
-        value = json.dumps(
-            {
-                "eventId": self.event_id,
-                "eventType": "UserRegistered",
-                "timestamp": "2026-11-18T12:00:00Z",
-                "source": "contract",
-                "correlationId": self.user_id,
-                "payload": {"userId": self.user_id, "email": self.email},
-            },
-            separators=(",", ":"),
-        )
-        return Scenario(TOPIC, self.user_id, value, comment)
-
-    def row(self, status: str, *, error: str | None = None) -> SentEmailRow:
-        """A prior row for its event, as a claim left it (`status`), for a seeded state."""
-        now = datetime.now(UTC)
-        return SentEmailRow(
-            id=str(uuid.uuid4()),
-            source_event_id=self.event_id,
-            event_type="UserRegistered",
-            reason=None,
-            recipient_type="email",
-            recipient_key=self.email,
-            customer_id=self.user_id,
-            order_id=None,
-            subject=SUBJECT,
-            body=f"Welcome, {self.email}. Your gshop account is ready.",
-            status=status,
-            created_at=now,
-            sent_at=None,
-            failed_at=now if status == "failed" else None,
-            error=error,
-            recipient_email=None,
-        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -167,23 +110,6 @@ def sends(harness: Harness) -> Sends:
         seeded["pending"],
         failed,
         seeded["failed"],
-    )
-
-
-@pytest.mark.behaviour("NOTIF-W12")
-def test_a_new_event_is_claimed_before_it_is_sent(sends: Sends) -> None:
-    """A new event is claimed first, a `pending` row, and marked sent after the send:
-    the row is created before it is sent, by separate writes.
-
-    Source: notification-service EmailClientSuite ("the audited client inserts pending,
-    sends, then marks sent") and SentEmailStorePostgresSuite ("claim inserts a pending
-    row"); capture db/sent-email.jsonl (every sent row's created_at precedes its sent_at).
-    Not documented: docs/implicit-behaviours.md N9.
-    """
-    row = sends.first_row
-    assert row.sent_at is not None, f"not sent: {row}"
-    assert row.created_at < row.sent_at, (
-        f"claimed at {row.created_at}, sent at {row.sent_at}: the claim must come first"
     )
 
 

@@ -60,6 +60,7 @@ def login(harness: Harness, email: str, password: str = PASSWORD) -> HttpRespons
 # --- POST /auth/signup -------------------------------------------------------
 
 
+@pytest.mark.behaviour("USER-F1")
 def test_signup_creates_an_account_and_returns_its_first_token(harness: Harness) -> None:
     """201 {userId, token}: a UUID and a 43-character base64url token.
 
@@ -77,6 +78,7 @@ def test_signup_creates_an_account_and_returns_its_first_token(harness: Harness)
     assert is_token(body["token"]), body
 
 
+@pytest.mark.behaviour("USER-F2")
 def test_signup_trims_and_lower_cases_the_email(harness: Harness) -> None:
     """The stored address is trimmed and lower-cased, Unicode included.
 
@@ -88,6 +90,7 @@ def test_signup_trims_and_lower_cases_the_email(harness: Harness) -> None:
     assert call(harness, "GET", f"/users/{user_id}").json()["email"] == f"äda.{local}@example.com"
 
 
+@pytest.mark.behaviour("USER-F3")
 def test_signup_refuses_an_email_already_registered_after_normalisation(harness: Harness) -> None:
     """409 with the exact body, for the same address in another case.
 
@@ -101,6 +104,7 @@ def test_signup_refuses_an_email_already_registered_after_normalisation(harness:
 @pytest.mark.parametrize(
     "email", ["not-an-email", "no-domain@", "@no-local.com", "a b@example.com", ""]
 )
+@pytest.mark.behaviour("USER-F4")
 def test_signup_refuses_an_invalid_email(harness: Harness, email: str) -> None:
     """400 {"error": "Enter a valid email address"}.
 
@@ -109,6 +113,7 @@ def test_signup_refuses_an_invalid_email(harness: Harness, email: str) -> None:
     assert_same(signup(harness, email), "signup-400-email", service=SERVICE)
 
 
+@pytest.mark.behaviour("USER-F4")
 def test_signup_refuses_a_password_under_8_characters(harness: Harness) -> None:
     """400 {"error": "Password must be at least 8 characters"}.
 
@@ -117,6 +122,7 @@ def test_signup_refuses_a_password_under_8_characters(harness: Harness) -> None:
     assert_same(signup(harness, new_email(), "short"), "signup-400-short", service=SERVICE)
 
 
+@pytest.mark.behaviour("USER-W1")
 def test_password_length_is_counted_in_utf16_code_units(harness: Harness) -> None:
     """Four emoji are 8 UTF-16 units (accepted); seven é are 7 (refused).
 
@@ -126,6 +132,7 @@ def test_password_length_is_counted_in_utf16_code_units(harness: Harness) -> Non
     assert_same(signup(harness, new_email(), "ééééééé"), "signup-400-short", service=SERVICE)
 
 
+@pytest.mark.behaviour("USER-W1")
 def test_only_ascii_whitespace_is_trimmed_from_an_email(harness: Harness) -> None:
     """A leading U+00A0 stays part of the address: a different account from the plain one.
 
@@ -142,6 +149,7 @@ def test_only_ascii_whitespace_is_trimmed_from_an_email(harness: Harness) -> Non
 
 
 @pytest.mark.parametrize("content_type", ["text/plain", None])
+@pytest.mark.behaviour("USER-W1")
 def test_signup_does_not_check_the_content_type(harness: Harness, content_type: str | None) -> None:
     """A JSON body is read whatever the Content-Type says, or without one.
 
@@ -167,6 +175,7 @@ def test_signup_does_not_check_the_content_type(harness: Harness, content_type: 
         (b"", "signup-empty-body"),
     ],
 )
+@pytest.mark.behaviour("USER-W1")
 def test_an_undecodable_signup_body_is_a_plain_text_400(
     harness: Harness, body: bytes, captured: str
 ) -> None:
@@ -179,6 +188,7 @@ def test_an_undecodable_signup_body_is_a_plain_text_400(
     assert_text_error(response, 400, "Invalid value for: body (", prefix=True)
 
 
+@pytest.mark.behaviour("USER-W1")
 def test_signup_with_the_wrong_method_is_405(harness: Harness) -> None:
     """GET on a POST route: 405 text/plain "Method Not Allowed".
 
@@ -194,6 +204,7 @@ def test_signup_with_the_wrong_method_is_405(harness: Harness) -> None:
 # --- POST /auth/login --------------------------------------------------------
 
 
+@pytest.mark.behaviour("USER-F5")
 def test_login_returns_the_account_and_a_fresh_token_pair(harness: Harness) -> None:
     """200 {userId, token, refreshToken}, for the same userId signup returned.
 
@@ -215,6 +226,7 @@ def test_login_returns_the_account_and_a_fresh_token_pair(harness: Harness) -> N
     assert body["token"] != body["refreshToken"]
 
 
+@pytest.mark.behaviour("USER-F2")
 def test_login_normalises_the_email_as_signup_does(harness: Harness) -> None:
     """The address is trimmed and lower-cased before lookup.
 
@@ -225,6 +237,7 @@ def test_login_normalises_the_email_as_signup_does(harness: Harness) -> None:
     assert login(harness, f"  {email.upper()} ").status == 200
 
 
+@pytest.mark.behaviour("USER-F6")
 def test_a_wrong_password_and_an_unknown_email_get_the_same_401(harness: Harness) -> None:
     """One body for both, so the response doesn't reveal which emails are registered.
 
@@ -240,6 +253,7 @@ def test_a_wrong_password_and_an_unknown_email_get_the_same_401(harness: Harness
     )
 
 
+@pytest.mark.behaviour("USER-F6")
 def test_login_refuses_an_empty_password_and_an_invalid_email(harness: Harness) -> None:
     """400 "Enter your password" / "Enter a valid email address".
 
@@ -249,6 +263,7 @@ def test_login_refuses_an_empty_password_and_an_invalid_email(harness: Harness) 
     assert_same(login(harness, "not-an-email", PASSWORD), "signup-400-email", service=SERVICE)
 
 
+@pytest.mark.behaviour("USER-W1")
 def test_an_undecodable_login_body_is_a_plain_text_400(harness: Harness) -> None:
     """As for signup.
 
@@ -262,6 +277,7 @@ def test_an_undecodable_login_body_is_a_plain_text_400(harness: Harness) -> None
 
 
 @pytest.mark.isolated
+@pytest.mark.behaviour("USER-F7")
 def test_get_user_returns_id_email_and_creation_instant(
     harness: Harness, db: psycopg.Connection[tuple[Any, ...]]
 ) -> None:
@@ -282,6 +298,7 @@ def test_get_user_returns_id_email_and_creation_instant(
     assert response.json() == {"userId": user_id, "email": email, "createdAt": java_instant(row[0])}
 
 
+@pytest.mark.behaviour("USER-W2")
 def test_an_uppercase_id_is_answered_in_lower_case(harness: Harness) -> None:
     """The path id parses case-insensitively; the body renders it lower-case.
 
@@ -293,6 +310,7 @@ def test_an_uppercase_id_is_answered_in_lower_case(harness: Harness) -> None:
     assert response.json()["userId"] == user_id
 
 
+@pytest.mark.behaviour("USER-F7")
 def test_an_unknown_user_is_404(harness: Harness) -> None:
     """404 {"error": "User not found"}.
 
@@ -305,6 +323,7 @@ def test_an_unknown_user_is_404(harness: Harness) -> None:
     )
 
 
+@pytest.mark.behaviour("USER-W2")
 def test_a_malformed_user_id_is_a_plain_text_400(harness: Harness) -> None:
     """400 text/plain "Invalid value for: path parameter id" (not in the OpenAPI spec).
 
@@ -326,6 +345,7 @@ def test_a_malformed_user_id_is_a_plain_text_400(harness: Harness) -> None:
         ("1--2-3-4", 400),
     ],
 )
+@pytest.mark.behaviour("USER-W2")
 def test_a_user_id_parses_as_java_uuid_fromstring_does(
     harness: Harness, path_id: str, status: int
 ) -> None:
@@ -345,6 +365,7 @@ def test_a_user_id_parses_as_java_uuid_fromstring_does(
         assert_text_error(response, 400, load_exchange("users-400-malformed", service=SERVICE).text)
 
 
+@pytest.mark.behaviour("USER-W2")
 def test_a_user_with_the_wrong_method_is_405(harness: Harness) -> None:
     """DELETE on a GET route: 405 text/plain "Method Not Allowed".
 
@@ -357,6 +378,7 @@ def test_a_user_with_the_wrong_method_is_405(harness: Harness) -> None:
 # --- Anything else -------------------------------------------------------------
 
 
+@pytest.mark.behaviour("USER-W3")
 def test_an_unknown_path_is_a_plain_text_404(harness: Harness) -> None:
     """404 text/plain "Not found".
 
@@ -369,6 +391,7 @@ def test_an_unknown_path_is_a_plain_text_404(harness: Harness) -> None:
     )
 
 
+@pytest.mark.behaviour("USER-W4")
 def test_a_cors_preflight_is_answered_as_captured(harness: Harness) -> None:
     """200, empty; allow any origin, the five methods, Content-Type; no credentials.
 
@@ -388,6 +411,7 @@ def test_a_cors_preflight_is_answered_as_captured(harness: Harness) -> None:
     assert response.body == b""
 
 
+@pytest.mark.behaviour("USER-F8")
 def test_a_cross_origin_request_gets_the_cors_response_headers(harness: Harness) -> None:
     """Any origin allowed; X-Total-Count exposed; the response itself unchanged.
 
@@ -404,6 +428,7 @@ def test_a_cross_origin_request_gets_the_cors_response_headers(harness: Harness)
 
 
 @pytest.mark.parametrize("path", ["/health", "/health/ready"])
+@pytest.mark.behaviour("USER-F9")
 def test_health_endpoints_answer_200_with_no_body(harness: Harness, path: str) -> None:
     """200, empty body, no Content-Type.
 
@@ -414,6 +439,7 @@ def test_health_endpoints_answer_200_with_no_body(harness: Harness, path: str) -
 
 
 @pytest.mark.isolated
+@pytest.mark.behaviour("USER-F9")
 def test_readiness_is_503_while_postgres_is_down(harness: Harness) -> None:
     """/health/ready answers 503 when Postgres doesn't answer a ping; /health stays 200.
 

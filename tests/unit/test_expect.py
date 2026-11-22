@@ -2,10 +2,18 @@
 
 """Comparing a response with a captured one, for any service's checks (gluon RPN-4)."""
 
+import json
+
 import pytest
 
 from gluon_contract.capture import load_exchange
-from gluon_contract.expect import TEXT_PLAIN, assert_same, assert_same_cors, assert_text_error
+from gluon_contract.expect import (
+    TEXT_PLAIN,
+    assert_same,
+    assert_same_cors,
+    assert_same_meaning,
+    assert_text_error,
+)
 from gluon_contract.http import HttpResponse
 
 NOTIFICATION = "notification-service"
@@ -51,6 +59,40 @@ def test_a_body_that_is_not_json_fails_quoting_it() -> None:
     """A JSON answer was captured; text instead says so."""
     with pytest.raises(AssertionError, match="emails-none: body is not JSON: 'oops'"):
         assert_same(json_response(200, b"oops"), "emails-none", service=NOTIFICATION)
+
+
+# --- assert_same_meaning ---------------------------------------------------------------------
+
+FIELDS = ("id", "subject", "status")
+
+
+def test_the_captured_answer_itself_means_the_same() -> None:
+    assert_same_meaning(
+        load_exchange("emails-all", service=NOTIFICATION),
+        "emails-all",
+        FIELDS,
+        service=NOTIFICATION,
+    )
+
+
+def test_other_fields_and_their_order_do_not_matter() -> None:
+    """Only the named fields of each item count: bytes and the rest are wire (W)."""
+    captured = load_exchange("emails-customer", service=NOTIFICATION).json()
+    reshaped = [{k: item[k] for k in reversed(FIELDS)} | {"extra": 1} for item in captured]
+    response = HttpResponse(200, (), json.dumps(reshaped).encode())
+    assert_same_meaning(response, "emails-customer", FIELDS, service=NOTIFICATION)
+
+
+def test_another_order_of_items_fails_showing_both() -> None:
+    captured = load_exchange("emails-customer", service=NOTIFICATION).json()
+    response = json_response(200, json.dumps(captured[::-1]).encode())
+    with pytest.raises(AssertionError, match="emails-customer: expected"):
+        assert_same_meaning(response, "emails-customer", FIELDS, service=NOTIFICATION)
+
+
+def test_another_status_fails_meaning_too() -> None:
+    with pytest.raises(AssertionError, match="expected 200, got 404"):
+        assert_same_meaning(NOT_FOUND, "emails-all", FIELDS, service=NOTIFICATION)
 
 
 # --- assert_text_error -----------------------------------------------------------------------

@@ -19,11 +19,12 @@ for why, and gluon's `plans/rust-port/user-service/plan.md` for the order of wor
 **Status:** the isolated-mode runner is built (RUST-1.2); user-service's
 check groups are done (RUST-1.3 to RUST-6.x); the harness starts
 notification-service too (RPN-3), whose groups arrive one session at a time:
-its REST group (`checks/test_notification_rest.py`, RPN-4) is green against
-notification-service-rs since RPN-5 (24/24); its user-events group
-(`checks/test_notification_user_events.py`, RPN-10) is green since RPN-11 (6/6);
-the audited send's behaviours on user-events have their own group
-(`checks/test_notification_user_events_audited.py`, RPN-11-audited: 8/8, one
+its REST group (`checks/test_notification_rest_*.py`, RPN-4) is green against
+notification-service-rs since RPN-5; its user-events group
+(`checks/test_notification_user_events_*.py`, RPN-10) since RPN-11; each split by
+kind, functional and wire (gluon all-Rust Stage A P0.2: 50/50); the audited send's
+behaviours on user-events have their own group
+(`checks/test_notification_user_events_sends_*.py`, RPN-11-audited, one
 check per behaviour; the ninth, an unresolvable recipient, can't occur on
 user-events and comes with order-events); see
 [`conductor/tracks.md`](./conductor/tracks.md).
@@ -108,9 +109,9 @@ arrive one session at a time, the first its REST group (RPN-4):
 uv run pytest checks --service notification-service --target-cmd "<its build>"
 ```
 
-runs `checks/test_notification_rest.py`,
-`checks/test_notification_user_events.py` and
-`checks/test_notification_user_events_audited.py` (fresh throwaway events, seeded
+runs `checks/test_notification_rest_*.py`,
+`checks/test_notification_user_events_{functional,wire}.py` and
+`checks/test_notification_user_events_sends_*.py` (fresh throwaway events, seeded
 rows, Postgres stopped for the transient failure; it sorts after the user-events
 group, whose capture replay it leaves untouched), and deselects every
 user-service group. Nothing creates `sent_email` rows through the API, so the `/emails`

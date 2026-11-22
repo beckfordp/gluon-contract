@@ -42,6 +42,7 @@ def get(harness: Harness, path: str) -> HttpResponse:
 # --- Swagger UI and the OpenAPI spec ------------------------------------------
 
 
+@pytest.mark.behaviour("USER-D1")
 def test_docs_redirects_to_the_swagger_ui(harness: Harness) -> None:
     """GET /docs: 308 to the relative ./docs/, no body.
 
@@ -56,6 +57,7 @@ def test_docs_redirects_to_the_swagger_ui(harness: Harness) -> None:
     )
 
 
+@pytest.mark.behaviour("USER-W11")
 def test_the_redirect_keeps_the_query(harness: Harness) -> None:
     """GET /docs?… redirects to ./docs/?… (Swagger UI reads its options from the query).
 
@@ -69,6 +71,7 @@ def test_the_redirect_keeps_the_query(harness: Harness) -> None:
 @pytest.mark.parametrize(
     ("path", "captured"), [("/docs/", "docs-slash"), ("/docs/index.html", "docs-index")]
 )
+@pytest.mark.behaviour("USER-D1")
 def test_the_swagger_ui_page_is_served(harness: Harness, path: str, captured: str) -> None:
     """The swagger-ui page, as captured (text/html).
 
@@ -83,6 +86,7 @@ def test_the_swagger_ui_page_is_served(harness: Harness, path: str, captured: st
     assert response.body == expected.body
 
 
+@pytest.mark.behaviour("USER-D1")
 def test_the_initializer_loads_docs_yaml(harness: Harness) -> None:
     """swagger-initializer.js as captured: url "./docs.yaml", showExtensions false.
 
@@ -97,6 +101,7 @@ def test_the_initializer_loads_docs_yaml(harness: Harness) -> None:
     assert response.body == expected.body
 
 
+@pytest.mark.behaviour("USER-D1")
 def test_every_asset_the_page_loads_is_served(harness: Harness) -> None:
     """Each stylesheet, script and icon index.html references answers 200 with content.
 
@@ -114,6 +119,7 @@ def test_every_asset_the_page_loads_is_served(harness: Harness) -> None:
     assert missing == {}
 
 
+@pytest.mark.behaviour("USER-W11")
 def test_the_openapi_spec_is_the_scala_one(harness: Harness) -> None:
     """GET /docs/docs.yaml: application/yaml (no charset), parsed equal to the captured spec.
 
@@ -187,6 +193,7 @@ def captured_conformance(spec: dict[str, Any], name: str) -> str | None:
     return conformance(spec, method, concrete, load_exchange(name, service=SERVICE))
 
 
+@pytest.mark.behaviour("USER-D1")
 def test_responses_conform_to_the_served_spec_as_the_scala_ones_do(harness: Harness) -> None:
     """Each REST scenario's response conforms to the served spec exactly when the captured
     Scala response conforms to the captured spec. The Scala service's own gaps (decode
@@ -234,6 +241,7 @@ def test_responses_conform_to_the_served_spec_as_the_scala_ones_do(harness: Harn
 
 
 @pytest.mark.parametrize("path", ["/docs/docs.yaml", "/docs/", "/health", "/users/USER"])
+@pytest.mark.behaviour("USER-W11")
 def test_head_on_a_get_path_is_405(harness: Harness, path: str) -> None:
     """HEAD is not GET: tapir answers 405 text/plain "Method Not Allowed".
 
@@ -249,6 +257,7 @@ def test_head_on_a_get_path_is_405(harness: Harness, path: str) -> None:
     )
 
 
+@pytest.mark.behaviour("USER-W11")
 def test_an_unknown_file_under_docs_is_an_empty_404(harness: Harness) -> None:
     """Swagger UI's resource endpoint owns /docs/*: an unknown file is its 404, with no body
     (not the plain-text "Not found" of an unknown path).
@@ -265,6 +274,7 @@ def test_an_unknown_file_under_docs_is_an_empty_404(harness: Harness) -> None:
 # --- AsyncAPI -------------------------------------------------------------------
 
 
+@pytest.mark.behaviour("USER-W12")
 def test_the_asyncapi_spec_is_the_scala_one(harness: Harness) -> None:
     """GET /docs/asyncapi.json: application/json, parsed equal to the captured spec.
 
@@ -279,6 +289,7 @@ def test_the_asyncapi_spec_is_the_scala_one(harness: Harness) -> None:
     assert response.json() == json.loads(capture_file("asyncapi.json", service=SERVICE).read_text())
 
 
+@pytest.mark.behaviour("USER-D2")
 def test_asyncapi_without_the_slash_redirects(harness: Harness) -> None:
     """GET /docs/asyncapi: 301 to /docs/asyncapi/ (the page's css/ and js/ are relative).
 
@@ -298,6 +309,7 @@ HTML_FILES = [
 
 
 @pytest.mark.parametrize("path", ["/docs/asyncapi/", "/docs/asyncapi/index.html"])
+@pytest.mark.behaviour("USER-D2")
 def test_the_asyncapi_page_is_served(harness: Harness, path: str) -> None:
     """The rendered AsyncAPI page, text/html, byte-equal to the Scala build's.
 
@@ -310,6 +322,7 @@ def test_the_asyncapi_page_is_served(harness: Harness, path: str) -> None:
 
 
 @pytest.mark.parametrize("name", HTML_FILES[1:])
+@pytest.mark.behaviour("USER-W12")
 def test_the_asyncapi_page_assets_are_the_scala_ones(harness: Harness, name: str) -> None:
     """Each CSS and JS file the page loads, byte-equal to the Scala build's.
 
@@ -320,6 +333,7 @@ def test_the_asyncapi_page_assets_are_the_scala_ones(harness: Harness, name: str
     assert response.body == capture_file(f"asyncapi-html/{name}", service=SERVICE).read_bytes()
 
 
+@pytest.mark.behaviour("USER-W12")
 def test_the_captured_asyncapi_html_is_complete() -> None:
     """The capture holds every file the page loads (guards the checks above).
 

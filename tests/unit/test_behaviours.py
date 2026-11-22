@@ -39,12 +39,19 @@ CATALOGUE = """\
 | CART-F2 | an expired cart is emptied | Scala CartSuite | none yet — CART-9 adds the clock | — |
 | CART-F3 | removing an item drops it | us-02 | `DELETE /cart/items/{id}` | acceptance |
 
+### Docs
+
+| Id | Behaviour | Source | Reachable via | Met by |
+|---|---|---|---|---|
+| CART-D1 | Swagger UI at `/docs/` loads its spec | Stage A | `GET /docs/` | checks |
+
 ### Wire
 
 | Id | Behaviour | Refines | Source | Reachable via | Met by |
 |---|---|---|---|---|---|
 | CART-W1 | the cart's JSON fields in order | CART-F1 | capture | `GET /cart` | checks |
 | CART-W2 | `cart_requests_total` counts requests | — | capture | `GET /cart` | checks |
+| CART-W3 | the OpenAPI spec is Scala's | CART-D1 | capture | `GET /docs/docs.yaml` | — |
 
 ## user-service
 
@@ -56,8 +63,12 @@ SOURCES = {
 import pytest
 pytestmark = pytest.mark.service("cart-service")
 
-@pytest.mark.behaviour("CART-F1", "CART-W1")
+@pytest.mark.behaviour("CART-F1")
 def test_add(harness):
+    pass
+
+@pytest.mark.behaviour("CART-W1")
+def test_add_bytes(harness):
     pass
 
 @pytest.mark.behaviour("CART-F3")
@@ -79,15 +90,18 @@ def test_rows_are_read_per_service_and_layer() -> None:
         ("CART-F1", "functional", None, True),
         ("CART-F2", "functional", None, False),
         ("CART-F3", "functional", None, True),
+        ("CART-D1", "docs", None, True),
         ("CART-W1", "wire", "CART-F1", True),
         ("CART-W2", "wire", None, True),
+        ("CART-W3", "wire", "CART-D1", True),
     ]
     assert catalogue.of("user-service") == ()
 
 
 def test_checks_and_their_citations_are_read_without_importing() -> None:
     assert checks(SOURCES) == (
-        Check("test_cart_rest", "test_add", ("cart-service",), ("CART-F1", "CART-W1")),
+        Check("test_cart_rest", "test_add", ("cart-service",), ("CART-F1",)),
+        Check("test_cart_rest", "test_add_bytes", ("cart-service",), ("CART-W1",)),
         Check("test_cart_rest", "test_remove", ("cart-service",), ("CART-F3",)),
         Check("test_cart_rest", "test_metric", ("cart-service",), ("CART-W2",)),
     )
@@ -100,7 +114,8 @@ def test_checks_and_their_citations_are_read_without_importing() -> None:
         (("| CART-F1 | adding", "| CAR-F9 | adding"), "whose prefix is CART"),
         (("| CART-W2 |", "| CART-F9 |"), "CART-F9 is a functional id under wire layer heading"),
         (("| CART-F1 | capture", "| CART-F9 | capture"), "CART-W1 refines CART-F9"),
-        (("| CART-F1 | capture", "| CART-W2 | capture"), "not a functional row of cart-service"),
+        (("| CART-F1 | capture", "| CART-W2 | capture"), "not a functional or docs row"),
+        (("| CART-D1 | Swagger", "| CART-F9 | Swagger"), "CART-F9 is a functional id under docs"),
         (("none yet — CART-9 adds the clock", "none yet"), "without the item"),
         (("| Scala CartSuite |", "| |"), "CART-F2 has no source"),
     ],
@@ -133,6 +148,32 @@ def test_citing_another_services_row_is_a_problem() -> None:
     ]
 
 
+def test_a_check_citing_two_kinds_is_a_problem() -> None:
+    found = (Check("test_cart_rest", "test_x", ("cart-service",), ("CART-F1", "CART-W1")),)
+    assert problems(parse(CATALOGUE), found) == [
+        "test_cart_rest.py::test_x cites functional and wire rows: a check judges one kind"
+    ]
+
+
+@pytest.mark.parametrize(
+    ("module", "cites", "problem"),
+    [
+        ("test_cart_functional", ("CART-F1",), None),
+        ("test_cart_docs", ("CART-D1",), None),
+        ("test_cart_wire", ("CART-W1",), None),
+        ("test_cart_functional", ("CART-W1",), "a functional module but cites a wire row"),
+        ("test_cart_docs", ("CART-F1",), "a docs module but cites a functional row"),
+        ("test_cart_rest", ("CART-W1",), None),
+    ],
+)
+def test_a_module_named_for_a_kind_cites_only_that_kind(
+    module: str, cites: tuple[str, ...], problem: str | None
+) -> None:
+    found = (Check(module, "test_x", ("cart-service",), cites),)
+    want = [f"{module}.py::test_x is in {problem}"] if problem else []
+    assert problems(parse(CATALOGUE), found) == want
+
+
 def test_an_uncatalogued_services_checks_need_not_cite() -> None:
     found = (Check("test_user_rest", "test_x", ("user-service",), ()),)
     assert problems(parse(CATALOGUE), found) == []
@@ -140,6 +181,7 @@ def test_an_uncatalogued_services_checks_need_not_cite() -> None:
 
 LOG = """\
 PASSED checks/test_cart_rest.py::test_add
+PASSED checks/test_cart_rest.py::test_add_bytes
 PASSED checks/test_cart_rest.py::test_remove[1]
 FAILED checks/test_cart_rest.py::test_remove[2] - assert 1 == 2
 PASSED checks/test_cart_rest.py::test_metric
@@ -149,11 +191,12 @@ PASSED checks/test_cart_rest.py::test_metric
 def test_a_behaviour_is_met_when_every_check_citing_it_passed() -> None:
     result = tally(parse(CATALOGUE), checks(SOURCES), "cart-service", LOG)
     assert result.functional == (1, 2)  # F3: one case of test_remove failed
-    assert result.wire == (2, 2)
+    assert result.docs == (0, 1)
+    assert result.wire == (2, 3)
     assert result.unreachable == 1
     assert result.unmet_functional == ("CART-F3",)
     assert result.line() == (
-        "functional 1/2, wire 2/2 (not this session's bar), not reachable yet 1"
+        "functional 1/2, docs 0/1, wire 2/3 (out of the bar), not reachable yet 1"
     )
 
 
@@ -161,7 +204,7 @@ def test_a_check_that_did_not_run_meets_nothing() -> None:
     log = "PASSED checks/test_cart_rest.py::test_add\n"
     result = tally(parse(CATALOGUE), checks(SOURCES), "cart-service", log)
     assert result.functional == (1, 2)
-    assert result.wire == (1, 2)
+    assert result.wire == (0, 3)
 
 
 FEATURE = """\
@@ -199,7 +242,8 @@ def test_a_scenario_cites_its_own_and_its_features_tags() -> None:
     [
         ("@CART-F9", "cites CART-F9, which docs/behaviours.md doesn't catalogue"),
         ("@CART-F2", "cites CART-F2, which is 'none yet — CART-9 adds the clock'"),
-        ("@CART-W1", "cites CART-W1, a wire row: a scenario can't judge bytes"),
+        ("@CART-W1", "cites CART-W1, a wire row: a scenario judges functional rows only"),
+        ("@CART-D1", "cites CART-D1, a docs row: a scenario judges functional rows only"),
     ],
 )
 def test_a_bad_scenario_tag_is_a_problem(tag: str, problem: str) -> None:
@@ -244,7 +288,7 @@ def test_a_passed_scenario_meets_a_row_no_check_cites() -> None:
     report = _report((["CART-F1"], ["expected"]), (["CART-F3"], ["expected", "expected"]))
     result = tally(parse(CATALOGUE), (), "cart-service", log, acceptance_outcomes(report))
     assert result.functional == (2, 2)
-    assert result.wire == (0, 2)
+    assert result.wire == (0, 3)
 
 
 @pytest.mark.parametrize("status", ["unexpected", "skipped", "flaky"])
@@ -266,6 +310,7 @@ def test_the_catalogue_and_the_checks_agree() -> None:
     catalogue, found = load(REPO)
     assert problems(catalogue, found) == []
     assert catalogue.of("notification-service")
+    assert catalogue.of("user-service")
 
 
 def test_the_acceptance_suites_tags_agree_with_the_catalogue() -> None:
@@ -283,7 +328,7 @@ def test_the_cli_tallies_a_run_and_checks_the_catalogue(
     log.write_text("")
     assert main(["tally", "notification-service", str(log)]) == 0
     assert capsys.readouterr().out.startswith("functional 0/")
-    assert main(["tally", "user-service", str(log)]) == 0
+    assert main(["tally", "cart-service", str(log)]) == 0
     assert capsys.readouterr().out == ""
     report = tmp_path / "results.json"
     report.write_text(_report((["NOTIF-F16"], ["expected"])))  # no check cites it

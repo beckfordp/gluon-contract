@@ -42,6 +42,7 @@ def traced_signup(harness: Harness) -> tuple[str, str, str, Span, Span]:
     return parts.trace_id, parts.span_id, user_id, server, outbox
 
 
+@pytest.mark.behaviour("USER-W9")
 def test_spans_carry_the_service_name(harness: Harness) -> None:
     """service.name is user-service.
 
@@ -51,6 +52,7 @@ def test_spans_carry_the_service_name(harness: Harness) -> None:
     assert server.service_name == outbox.service_name == "user-service"
 
 
+@pytest.mark.behaviour("USER-W9")
 def test_a_request_span_continues_an_inbound_traceparent(harness: Harness) -> None:
     """A SERVER span named "POST /auth/signup", child of the caller's span, with HTTP attributes.
 
@@ -67,6 +69,7 @@ def test_a_request_span_continues_an_inbound_traceparent(harness: Harness) -> No
     }
 
 
+@pytest.mark.behaviour("USER-W9")
 def test_the_outbox_write_is_an_internal_span_under_the_request(harness: Harness) -> None:
     """outbox.write: INTERNAL, a child of the request span, naming the event and aggregate.
 
@@ -85,6 +88,7 @@ def test_the_outbox_write_is_an_internal_span_under_the_request(harness: Harness
     }
 
 
+@pytest.mark.behaviour("USER-W9")
 def test_the_outbox_row_names_the_outbox_write_span(harness: Harness, db: Db) -> None:
     """trace_parent is that span's context, sampled, so consumers join the trace.
 
@@ -102,6 +106,7 @@ def test_the_outbox_row_names_the_outbox_write_span(harness: Harness, db: Db) ->
     assert (parts.trace_id, parts.span_id, parts.sampled) == (trace, outbox.span_id, True)
 
 
+@pytest.mark.behaviour("USER-W9")
 def test_a_request_without_traceparent_starts_a_new_trace(harness: Harness) -> None:
     """No inbound context: the request span is a root.
 
@@ -129,6 +134,7 @@ def only_span_of(harness: Harness, inbound: str) -> Span:
     return span
 
 
+@pytest.mark.behaviour("USER-W9")
 def test_an_unmatched_path_span_has_no_status_code(harness: Harness) -> None:
     """A path no route matches is traced, but without http.response.status_code.
 
@@ -147,6 +153,7 @@ def test_an_unmatched_path_span_has_no_status_code(harness: Harness) -> None:
     assert span.attributes == {"http.request.method": "GET", "url.path": "/no-such-path"}
 
 
+@pytest.mark.behaviour("USER-W9")
 def test_a_cors_preflight_is_not_traced(harness: Harness) -> None:
     """The CORS middleware answers a preflight itself, outside server tracing: no span.
 
@@ -177,6 +184,7 @@ def test_a_cors_preflight_is_not_traced(harness: Harness) -> None:
     assert [s for s in harness.otlp.spans() if s.trace_id == parts.trace_id] == []
 
 
+@pytest.mark.behaviour("USER-W9")
 def test_only_a_server_error_marks_the_span_as_error(harness: Harness) -> None:
     """2xx and 4xx spans keep status UNSET; a 5xx (readiness with Postgres down) is ERROR.
 

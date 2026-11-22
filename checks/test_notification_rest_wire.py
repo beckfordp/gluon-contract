@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: MIT
 
-"""REST contract of notification-service (gluon RPN-4; ADR 0029).
+"""notification-service's REST surface, wire (gluon RPN-4; ADR 0029; all-Rust Stage A
+P0.2): sameness with the Scala service's answers — JSON bodies, plain-text errors,
+headers. Out of the all-Rust bar; the functional half is
+`test_notification_rest_functional.py`.
 
 Expectations come from the reference: the capture
 `contracts/notification-service/20261111` (`http/*.txt`, `openapi.yaml`) and the
@@ -12,32 +15,24 @@ JSON bodies compare exactly as parsed JSON; framework text errors on status,
 Content-Type and text (as user-service's REST group, RUST-1.3).
 """
 
-import time
 from typing import Any
 
-import psycopg
 import pytest
+from notification_support import (
+    SERVICE,
+    call,
+    captured_text,
+    preflight,
+)
 
 from gluon_contract.capture import load_exchange
 from gluon_contract.expect import assert_same, assert_same_cors, assert_text_error
 from gluon_contract.harness import Harness
-from gluon_contract.http import HttpResponse, request
-from gluon_contract.notification_scenarios import O_CUST, O_GUEST, U_FLAKY, U_GONE, U_OK
-from gluon_contract.sent_email import SentEmailRow, captured_rows, existing_at, insert
+from gluon_contract.http import HttpResponse
+from gluon_contract.notification_scenarios import O_CUST, O_GUEST, U_GONE, U_OK
 
 pytestmark = pytest.mark.service("notification-service")
 """notification-service's contract: deselected in a run for another service (RPN-3)."""
-
-SERVICE = "notification-service"
-FLAKY_EVENT = "e0000000-0000-4000-8000-000000000050"
-"""CAPTURE.sh step 6: the always-failing lookup, sent after the REST surface was recorded."""
-
-type Db = psycopg.Connection[tuple[Any, ...]]
-
-
-def call(harness: Harness, method: str, path: str, **kwargs: Any) -> HttpResponse:
-    """One request to the service under test."""
-    return request(harness.base_url, method, path, **kwargs)
 
 
 def same(response: HttpResponse, captured: str) -> None:
@@ -45,27 +40,11 @@ def same(response: HttpResponse, captured: str) -> None:
     assert_same(response, captured, service=SERVICE)
 
 
-def captured_text(captured: str) -> str:
-    """The body of notification-service's captured exchange, as text."""
-    return load_exchange(captured, service=SERVICE).text
-
-
-@pytest.fixture
-def seeded(db: Db) -> list[SentEmailRow]:
-    """`sent_email` holds exactly the rows that existed when `emails-all` was recorded."""
-    date = load_exchange("emails-all", service=SERVICE).header("Date")
-    assert date is not None
-    rows = existing_at(captured_rows(), date)
-    db.execute("delete from sent_email")
-    insert(db, rows)
-    return rows
-
-
 # --- GET /emails -------------------------------------------------------------------------------
 
 
-@pytest.mark.behaviour("NOTIF-F1", "NOTIF-W1")
-def test_emails_lists_every_email_newest_first(harness: Harness, seeded: object) -> None:
+@pytest.mark.behaviour("NOTIF-W1")
+def test_emails_lists_every_email_as_captured(harness: Harness, seeded: object) -> None:
     """200, every row, newest first, each with all 16 fields (absent values as null).
 
     Source: capture http/emails-all.txt; openapi.yaml ("newest first"); EmailRoutesSuite.
@@ -84,7 +63,7 @@ def test_emails_lists_every_email_newest_first(harness: Harness, seeded: object)
     ],
     ids=["customer", "order", "both", "guest-order", "no-match"],
 )
-@pytest.mark.behaviour("NOTIF-F2", "NOTIF-W1")
+@pytest.mark.behaviour("NOTIF-W1")
 def test_emails_filters_as_captured(
     harness: Harness, seeded: object, query: str, captured: str
 ) -> None:
@@ -158,19 +137,6 @@ def test_a_traceparent_does_not_change_the_answer(harness: Harness, seeded: obje
     same(response, "emails-traceparent")
 
 
-@pytest.mark.behaviour("NOTIF-F3")
-def test_a_failed_send_shows_when_and_why(harness: Harness, seeded: object, db: Db) -> None:
-    """A failed row: status "failed", failedAt set, sentAt null, the error text.
-
-    Source: capture http/emails-after-flaky.txt (the row CAPTURE.sh step 6 made).
-    """
-    insert(db, [row for row in captured_rows() if row.source_event_id == FLAKY_EVENT])
-    try:
-        same(call(harness, "GET", f"/emails?customerId={U_FLAKY}"), "emails-after-flaky")
-    finally:
-        db.execute("delete from sent_email where source_event_id = %s", (FLAKY_EVENT,))
-
-
 @pytest.mark.parametrize(
     ("method", "captured"),
     [("POST", "emails-post"), ("DELETE", "emails-delete"), ("HEAD", "emails-head")],
@@ -190,25 +156,8 @@ def test_emails_with_another_method_is_405(harness: Harness, method: str, captur
 
 # --- CORS --------------------------------------------------------------------------------------
 
-ORIGIN = {"Origin": "http://localhost:5173"}
-"""gshop's dev origin, as CAPTURE.sh sends it."""
 
-
-def preflight(harness: Harness, request_headers: str) -> HttpResponse:
-    """OPTIONS /emails asking for GET with `request_headers`, as CAPTURE.sh asks."""
-    return call(
-        harness,
-        "OPTIONS",
-        "/emails",
-        headers={
-            **ORIGIN,
-            "Access-Control-Request-Method": "GET",
-            "Access-Control-Request-Headers": request_headers,
-        },
-    )
-
-
-@pytest.mark.behaviour("NOTIF-F4", "NOTIF-W9")
+@pytest.mark.behaviour("NOTIF-W9")
 def test_a_cors_preflight_is_answered_as_captured(harness: Harness) -> None:
     """200, empty; any origin, PATCH/PUT/GET/POST/DELETE, Content-Type; Vary; no credentials.
 
@@ -231,18 +180,6 @@ def test_a_preflight_for_a_disallowed_header_gets_no_allow_headers(harness: Harn
     assert response.body == b"", response.text[:200]
 
 
-@pytest.mark.behaviour("NOTIF-F4")
-def test_a_cross_origin_request_gets_allow_origin(harness: Harness, seeded: object) -> None:
-    """`Access-Control-Allow-Origin: *` and no other CORS header (nothing exposed); the
-    answer itself unchanged.
-
-    Source: capture http/cors-simple.txt.
-    """
-    response = call(harness, "GET", "/emails", headers=ORIGIN)
-    assert_same_cors(response, "cors-simple", service=SERVICE)
-    same(response, "cors-simple")
-
-
 # --- Health and anything else (gluon TD-42) ----------------------------------------------
 
 
@@ -259,7 +196,7 @@ def test_an_unknown_path_is_a_plain_text_404(harness: Harness) -> None:
 @pytest.mark.parametrize(
     ("path", "captured"), [("/health", "health"), ("/health/ready", "health-ready")]
 )
-@pytest.mark.behaviour("NOTIF-F5", "NOTIF-W11")
+@pytest.mark.behaviour("NOTIF-W11")
 def test_health_endpoints_answer_as_captured(harness: Harness, path: str, captured: str) -> None:
     """200, empty body (`Content-Length: 0`), no Content-Type.
 
@@ -290,25 +227,3 @@ def test_head_on_health_is_a_plain_text_405_without_allow(harness: Harness) -> N
         expected.status,
         *(expected.header(name) for name in names),
     ]
-
-
-@pytest.mark.isolated
-@pytest.mark.behaviour("NOTIF-F5")
-def test_readiness_is_503_while_postgres_is_stopped_and_200_once_back(harness: Harness) -> None:
-    """/health/ready answers 503 with Postgres stopped, and 200 again once it's back.
-
-    Source: capture http/health-ready-pg-stopped.txt and health-ready-pg-restarted.txt
-    (CAPTURE.sh step 8; their bodies are curl's timing trailer, so status only). Runs
-    last: it stops and restarts the database.
-    """
-    stopped = load_exchange("health-ready-pg-stopped", service=SERVICE).status
-    restarted = load_exchange("health-ready-pg-restarted", service=SERVICE).status
-    harness.postgres.stop()
-    try:
-        assert call(harness, "GET", "/health/ready").status == stopped
-    finally:
-        harness.postgres.start()
-    deadline = time.monotonic() + 30
-    while call(harness, "GET", "/health/ready").status != restarted:
-        assert time.monotonic() < deadline, "not ready again 30 s after Postgres came back"
-        time.sleep(0.2)

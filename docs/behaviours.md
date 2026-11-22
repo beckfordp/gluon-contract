@@ -1,17 +1,32 @@
 # Behaviour catalogue
 
-What each service does, as behaviours a port must meet, in two layers met in order
-(gluon all-Rust prep P5; RPN-11 retro actions 1-3):
+What each service does, as behaviours a port must meet (gluon all-Rust prep P5; RPN-11
+retro actions 1-3), of three kinds (gluon all-Rust Stage A P0.2).
 
-- **Functional** (`<PREFIX>-F<n>`): what a caller or consumer can observe — a
-  response's status and meaning, a state change, an event emitted and what it means —
-  not its bytes. Good enough for the acceptance suite to pass: the bar of the all-Rust
-  session. Source: an acceptance scenario (`@US-…`), a Scala test, an ADR.
-- **Wire** (`<PREFIX>-W<n>`): identity with the Scala service on the wire — JSON field
-  names and order, headers, the event envelope and keys, rows, dead letters, metric, log
-  and trace names. Source: a capture (`contracts/full-stack/20261119`, or the service's
-  own). Each refines a functional row, or stands alone (`—`: observability). An exercise
-  after the functional layer.
+## Kinds of behaviour
+
+Classify a behaviour by asking these in order; the first yes is its kind.
+
+| Order | Question | Kind | Id | Check group | In the bar | Why |
+|---|---|---|---|---|---|---|
+| 1 | Does it need sameness with the Scala service's **bytes** (JSON field order, headers, plain-text errors, envelopes, rows, metric/log/trace names, the Scala spec documents)? | **wire** | `<PREFIX>-W<n>` | `wire` | no | Byte identity is an exercise after the port: nothing gluon runs depends on it, and chasing it hid the functional gaps (sandbox turns 12–15) |
+| 2 | Is it **documentation a person reads** (Swagger UI and its OpenAPI, the AsyncAPI document and page)? | **docs** | `<PREFIX>-D<n>` | `docs` | yes (criterion D) | Every service keeps its API documented; it is neither what a caller relies on nor bytes |
+| 3 | Otherwise: what a caller or consumer **observes** — a status and its meaning, a state change, an event and what it means | **functional** | `<PREFIX>-F<n>` | `functional` | yes (criterion F) | What gshop, the seed scripts, the other services and the acceptance suite rely on |
+
+Every service has two docs rows: `<PREFIX>-D1`, Swagger UI at `/docs/` loading
+`/docs/docs.yaml` (OpenAPI 3, exactly the routes served, real answers conform), and
+`<PREFIX>-D2`, `/docs/asyncapi.json` (AsyncAPI 3; "publishes and consumes nothing" for a
+service without events) with its page at `/docs/asyncapi/`. Behaviours every service
+inherits from the template (health, readiness, logging) aren't catalogued unless
+something relies on them.
+
+Rules CI holds (`gluon_contract.behaviours`): a check cites rows of **one kind**; a
+module named for a kind (`checks/test_<short>_functional.py`, `_docs`, `_wire`) holds
+checks of that kind only (gluon `bin/verify-port --group <kind>` runs one); a wire row
+refines a functional or docs row, or stands alone (`—`); an acceptance scenario cites
+functional rows only.
+
+## Rows
 
 Every row says what **reaches** it: the route or topic, the input that drives it, and
 the evidence (a feature step, a capture event). A row nothing drives yet is
@@ -22,20 +37,20 @@ recipient resolution) is a row under each topic it occurs on.
 
 A check cites the rows it judges: `@pytest.mark.behaviour("NOTIF-F6", "NOTIF-W15")`. An
 acceptance scenario (gluon `tests/acceptance/features`) cites the functional rows it
-exercises with a tag on the scenario or its feature: `@NOTIF-F16`; never a wire row, as
+exercises with a tag on the scenario or its feature: `@NOTIF-F16`; never a docs or wire row, as
 a scenario sees what a user sees, not bytes. A row is **met** when a check or scenario
 cites it and every citing check and scenario passed. Scenarios count only given the
 Playwright JSON report of a run against the port (`bin/verify-port … --acceptance
 <report>`): a run against Scala never meets a Rust port's rows. "Met by" names what
 else meets it (the port's own tests); the checks and scenarios are found from their
 citations. gluon `bin/verify-port` prints, beside the check counts:
-`functional 15/34, wire 14/23 (not this session's bar), not reachable yet 0` (notification-service, 2026-11-19).
+`functional 15/34, docs 0/0, wire 14/23 (out of the bar), not reachable yet 0`.
 CI holds this file and the citations (the acceptance suite's tags too, when it sits
 beside this repo) to the rules (`gluon_contract.behaviours`,
 `tests/unit/test_behaviours.py`; `uv run python -m gluon_contract.behaviours check`).
 
-A section starts `## <service> (<PREFIX>)`; its tables sit under `### Functional` and
-`### Wire`, a `####` heading per route or topic. A service without a section (or with an
+A section starts `## <service> (<PREFIX>)`; its tables sit under `### Functional`,
+`### Docs` and `### Wire`, a `####` heading per route or topic. A service without a section (or with an
 empty one) is not catalogued: its checks need not cite, and `verify-port` prints no
 tally for it.
 
@@ -150,8 +165,68 @@ capture `contracts/notification-service/20261111` (event numbers are CAPTURE.sh'
 
 ## user-service (USER)
 
-Not catalogued yet: its 128 checks (by group) and `docs/implicit-behaviours.md` 1–25
-predate this file, and its port is done. Catalogue it when it is next changed.
+Catalogued in gluon all-Rust Stage A P0.2 from its 104 checks (by group, all predating
+this file), us-16 and `docs/implicit-behaviours.md` 1–25. Wire rows are one per topic:
+its checks were written for byte identity first, so each wire row holds a group of them.
+Module names stay by topic (`test_user_rest`, …; `test_user_docs` became
+`test_user_documentation`: a module named for a kind holds that kind only, and it holds
+wire checks too): verify-port's criteria
+need them by group.
+
+### Functional
+
+#### `/users`, `/auth`
+
+| Id | Behaviour | Source | Reachable via | Met by |
+|---|---|---|---|---|
+| USER-F1 | A signup creates the account and answers 201 with it and its first token pair | us-16 @US-16.1 "Creating an account signs me in"; capture `contracts/user-service/20261109` | `POST /users`; us-16 step "I create an account" | user-service-rs `routes.rs` |
+| USER-F2 | The email is trimmed and lower-cased, at signup and at login alike | Scala `UserRoutesSuite`; capture `contracts/user-service/20261109` | `POST /users`, `POST /auth/login` | `email.rs` |
+| USER-F3 | An email already registered (after normalising) is refused with 409 | us-16 @US-16.1 "An email can only be registered once" | `POST /users` twice | `routes.rs` |
+| USER-F4 | An invalid email or a password under 8 characters is refused with 400 | us-16 @US-16.5; Scala `UserRoutesSuite` | `POST /users` | `routes.rs` |
+| USER-F5 | Login answers the account and a fresh token pair | us-16 @US-16.2 "Signing in and out" | `POST /auth/login`; us-16 step "I sign in" | `routes.rs` |
+| USER-F6 | A wrong password and an unknown email get the same 401; an empty password or an invalid email is refused | us-16 @US-16.2 "A wrong password is rejected" | `POST /auth/login` | `routes.rs` |
+| USER-F7 | `GET /users/{id}` answers its id, email and creation instant; an unknown id is 404 | ADR 0025 (notification-service's recipient lookup); capture `contracts/user-service/20261109` | `GET /users/{id}`; notification-service's lookup | `routes.rs` |
+| USER-F8 | gshop's origin may call it from the browser: a cross-origin answer carries the CORS headers | us-16 (gshop calls it); capture `contracts/user-service/20261109` `http/cors-*.txt` | `POST /users` with `Origin` | `routes.rs` |
+| USER-F9 | `/health` is 200 while up; `/health/ready` is 503 while Postgres is down | ADM-6; capture `contracts/user-service/20261109` | `GET /health`, `GET /health/ready` | `health.rs` |
+
+#### user-events
+
+| Id | Behaviour | Source | Reachable via | Met by |
+|---|---|---|---|---|
+| USER-F10 | A signup writes one outbox row, keyed by the user, that reaches user-events as `UserRegistered` (payload valid against the registered schema); a refused signup writes nothing | ADR 0010; notification-service's welcome email (NOTIF-F6) | `POST /users` → outbox → Debezium → `user-events` | `outbox.rs` |
+
+#### Stored credentials and configuration
+
+| Id | Behaviour | Source | Reachable via | Met by |
+|---|---|---|---|---|
+| USER-F11 | An access token lives one hour, a refresh token thirty days | Scala `TokenSuite`; capture `contracts/user-service/20261109` | `POST /users`, `POST /auth/login` | `tokens.rs` |
+| USER-F12 | No plaintext password is stored anywhere | Scala `UserRepositorySuite` | `POST /users`; the database | `password.rs` |
+| USER-F13 | An invalid setting stops startup; the PBKDF2 iteration count and the access-token lifetime are configurable | gluon `environments/local/user-service.values.yaml` | the service's environment at start | `config.rs` |
+
+### Docs
+
+| Id | Behaviour | Source | Reachable via | Met by |
+|---|---|---|---|---|
+| USER-D1 | Swagger UI at `/docs/` loads `/docs/docs.yaml` (OpenAPI 3, the routes served; real answers conform to it) | Stage A decisions (D1); capture `contracts/user-service/20261109` `openapi.yaml` | `GET /docs`, `/docs/`, `/docs/docs.yaml` | `docs.rs` |
+| USER-D2 | `/docs/asyncapi.json` documents user-events; its page is served at `/docs/asyncapi/` | Stage A decisions (D2); capture `contracts/user-service/20261109` `asyncapi.json` | `GET /docs/asyncapi`, `/docs/asyncapi/` | `docs.rs` |
+
+### Wire
+
+| Id | Behaviour | Refines | Source | Reachable via | Met by |
+|---|---|---|---|---|---|
+| USER-W1 | Signup and login edges as Scala's: UTF-16 password length, ASCII-only trimming, no Content-Type check, plain-text 400 for an undecodable body, 405 for another method | USER-F1 | capture `contracts/user-service/20261109`; implicit behaviours 1–9 | `POST /users`, `POST /auth/login` | `routes.rs` |
+| USER-W2 | `/users/{id}` edges as Scala's: an uppercase id answered in lower case, Java `UUID.fromString` parsing, plain-text 400, 405 | USER-F7 | capture `contracts/user-service/20261109`; implicit behaviours 10–14 | `GET /users/{id}` | `routes.rs` |
+| USER-W3 | An unknown path is a plain-text 404 | — | capture `contracts/user-service/20261109` `http/unknown-path.txt` | `GET /nope` | `routes.rs` |
+| USER-W4 | A CORS preflight is answered as captured | USER-F8 | capture `contracts/user-service/20261109` `http/cors-preflight.txt` | `OPTIONS /users` | `routes.rs` |
+| USER-W5 | The outbox envelope is the shared one, and the stand-in routes it as Debezium does | USER-F10 | capture `contracts/user-service/20261109` `db/outbox.jsonl`; ADR 0010 | `POST /users` → outbox | `outbox.rs` |
+| USER-W6 | The schema is the Scala migrations'; passwords PBKDF2 and tokens SHA-256 hex as Scala stores them (a Scala hash logs in) | USER-F12 | Scala migrations; capture `contracts/user-service/20261109` `db/` | the database | `password.rs` |
+| USER-W7 | Logs: logstash fields, the startup line, request lines, the message catalogue, nothing secret | — | capture `contracts/user-service/20261109` `stdout.log` | any request | `logging.rs` |
+| USER-W8 | Metrics: the families, `http_route`, registrations and logins counted | — | capture `contracts/user-service/20261109` `metrics*.txt` | any request | `metrics.rs` |
+| USER-W9 | Traces: the service name, `traceparent` continued, the outbox span, one trace to user-events | — | capture `contracts/user-service/20261109` `otlp/` | any request | `tracing.rs` |
+| USER-W10 | The service name names the spans, logger and metrics; the event source stays `user-service` | — | gluon values file; capture `contracts/user-service/20261109` | the service's environment | `config.rs` |
+| USER-W11 | The OpenAPI document is Scala's; the redirect keeps the query; HEAD is 405; an unknown file under `/docs` is an empty 404 | USER-D1 | capture `contracts/user-service/20261109` `openapi.yaml`, `http/docs-*.txt` | `GET /docs/…` | `docs.rs` |
+| USER-W12 | The AsyncAPI document and its page's assets are Scala's | USER-D2 | capture `contracts/user-service/20261109` `asyncapi.json`, `asyncapi-html/` | `GET /docs/asyncapi/…` | `docs.rs` |
+| USER-W13 | The events probe (`checks/test_probe.py`, RUST-6) consumes as Scala's purekafka does: a lookup per event in its trace, unknown types skipped, poison messages and persistent failures dead-lettered after both retry layers, the breaker, the metric names, a restart after a broker outage | — | gluon RUST-6; capture `contracts/user-service/20261109` | the probe's topic, its user-service stub | `events-probe` |
 
 ## cart-service (CART)
 

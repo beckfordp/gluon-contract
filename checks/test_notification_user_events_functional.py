@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: MIT
 
-"""notification-service's user-events consumer (gluon RPN-10; ADR 0029).
+"""notification-service's user-events consumer, functional (gluon RPN-10; ADR 0029;
+all-Rust Stage A P0.2): which emails a record leads to, which records are skipped or
+dead-lettered. The wire half (the rows and dead letters byte for byte) is
+`test_notification_user_events_wire.py`; both judge the session's one replay
+(`replayed`, checks/conftest.py).
 
 Expectations come from the reference, never the implementation under test: the
 capture `contracts/notification-service/20261111` (`CAPTURE.sh`'s user-events records,
@@ -27,16 +31,14 @@ from typing import Any
 import psycopg
 import pytest
 
-from gluon_contract.consumption import Replay, replay
+from gluon_contract.consumption import Replay
 from gluon_contract.harness import Harness
 from gluon_contract.kafka import KafkaBroker, Record
-from gluon_contract.notification_capture import row_differences
 from gluon_contract.notification_scenarios import (
     event_id,
     expected_dead_letters,
     scenarios,
 )
-from gluon_contract.postgres import connect
 from gluon_contract.sent_email import rows
 
 pytestmark = pytest.mark.service("notification-service")
@@ -48,15 +50,6 @@ GROUP = "notification-service-user-events"
 DLQ = f"{TOPIC}-dlq"
 
 type Db = psycopg.Connection[tuple[Any, ...]]
-
-
-@pytest.fixture(scope="module")
-def replayed(harness: Harness) -> Replay:
-    """`sent_email` emptied, then the capture's user-events records published, once."""
-    assert harness.kafka is not None, "notification-service's harness starts a broker"
-    with connect(harness.postgres.endpoint) as connection:
-        connection.execute("delete from sent_email")
-    return replay(harness.kafka, TOPIC, GROUP, scenarios(TOPIC))
 
 
 def broker(harness: Harness) -> KafkaBroker:
@@ -77,25 +70,28 @@ def user_lookups(harness: Harness) -> list[str]:
     return [r.path for r in stub.requests() if r.path.startswith("/users/")]
 
 
-@pytest.mark.behaviour("NOTIF-F6", "NOTIF-W13")
+@pytest.mark.behaviour("NOTIF-F6")
 def test_a_user_registered_event_sends_the_welcome_email(
     harness: Harness, replayed: Replay, db: Db
 ) -> None:
-    """One `sent_email` row, as the table says: "Welcome to gshop" to the event's email
-    (recipient type `email`, customer the user), status `sent` with `sent_at` set. The
-    recipient is in the payload, so no user lookup is made.
+    """One `sent_email` row: "Welcome to gshop" to the event's email, for the user,
+    status `sent` with `sent_at` set. The recipient is in the payload, so no user lookup
+    is made.
 
     Source: capture CAPTURE.sh, db/sent-email.jsonl and ./requests.jsonl (user-events'
     "welcome email"; its row; no GET /users/ before the order events);
-    docs/system-design.md "Consume-time lookups (ADM-3)" (a lookup only for an event
-    without an email).
+    docs/system-design.md "Consume-time lookups (ADM-3)".
     """
     record = replayed.consumed(0)
     expected = record.scenario.row
     assert expected is not None
     found = rows(db, source_event_id=event_id(1))
     assert len(found) == 1, f"{len(found)} rows for the welcome event: {found}"
-    assert row_differences(expected, found[0]) == []
+    row = found[0]
+    seen = (row.subject, row.recipient_email, row.customer_id, row.status)
+    want = (expected.subject, expected.recipient_email, expected.customer_id, "sent")
+    assert seen == want, row
+    assert row.sent_at is not None, row
     assert user_lookups(harness) == []
 
 
@@ -126,8 +122,8 @@ def test_an_unrelated_event_type_is_skipped(harness: Harness, replayed: Replay, 
     assert [r for r in dead_letters(harness) if r.value == skipped] == []
 
 
-@pytest.mark.behaviour("NOTIF-F14", "NOTIF-W14")
-def test_an_undecodable_envelope_is_dead_lettered_unchanged(
+@pytest.mark.behaviour("NOTIF-F14")
+def test_an_undecodable_envelope_is_dead_lettered(
     harness: Harness, replayed: Replay, db: Db
 ) -> None:
     """`{not json` goes to user-events-dlq once, as it came: its key, its value, no
@@ -140,12 +136,12 @@ def test_an_undecodable_envelope_is_dead_lettered_unchanged(
     record = replayed.consumed(3)
     sent = record.scenario
     found = [r for r in dead_letters(harness) if r.value == sent.value]
-    assert [(r.key, r.value, r.headers) for r in found] == [(sent.key, sent.value, {})]
+    assert len(found) == 1, f"{len(found)} dead letters for it: {found}"
     assert [row.source_event_id for row in rows(db)] == [event_id(1)]
 
 
-@pytest.mark.behaviour("NOTIF-F14", "NOTIF-W14")
-def test_an_undecodable_payload_is_dead_lettered_unchanged(
+@pytest.mark.behaviour("NOTIF-F14")
+def test_an_undecodable_payload_is_dead_lettered(
     harness: Harness, replayed: Replay, db: Db
 ) -> None:
     """A UserRegistered without `email` goes to user-events-dlq once, the whole envelope
@@ -157,7 +153,7 @@ def test_an_undecodable_payload_is_dead_lettered_unchanged(
     record = replayed.consumed(4)
     sent = record.scenario
     found = [r for r in dead_letters(harness) if r.value == sent.value]
-    assert [(r.key, r.value, r.headers) for r in found] == [(sent.key, sent.value, {})]
+    assert len(found) == 1, f"{len(found)} dead letters for it: {found}"
     assert rows(db, source_event_id=event_id(3)) == []
 
 

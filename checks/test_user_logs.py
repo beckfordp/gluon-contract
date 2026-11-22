@@ -39,6 +39,7 @@ def json_lines(harness: Harness) -> list[dict[str, Any]]:
     return [json.loads(line) for line in harness.log_lines() if line.startswith('{"@timestamp"')]
 
 
+@pytest.mark.behaviour("USER-W7")
 def test_json_lines_have_the_logstash_fields(harness: Harness) -> None:
     """@timestamp first, then the base fields; @version "1"; level_value matches level.
 
@@ -55,6 +56,7 @@ def test_json_lines_have_the_logstash_fields(harness: Harness) -> None:
         assert line["level_value"] == LEVELS[line["level"]], line
 
 
+@pytest.mark.behaviour("USER-W7")
 def test_the_startup_line_names_the_ports(harness: Harness) -> None:
     """ "user-service starting" with port and metrics_port.
 
@@ -67,6 +69,7 @@ def test_the_startup_line_names_the_ports(harness: Harness) -> None:
     )
 
 
+@pytest.mark.behaviour("USER-W7")
 def test_request_lines_carry_method_path_and_the_request_span(harness: Harness) -> None:
     """ "Received request" with method, path, trace_id and span_id of the SERVER span.
 
@@ -92,6 +95,7 @@ def test_request_lines_carry_method_path_and_the_request_span(harness: Harness) 
     )
 
 
+@pytest.mark.behaviour("USER-W7")
 def test_no_password_or_token_is_ever_logged(harness: Harness) -> None:
     """Neither the plaintext password nor any issued token appears in the output.
 
@@ -109,6 +113,7 @@ def test_no_password_or_token_is_ever_logged(harness: Harness) -> None:
 TIMESTAMP = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d*[1-9])?Z$")
 
 
+@pytest.mark.behaviour("USER-W7")
 def test_timestamps_are_utc_with_the_fraction_trimmed(harness: Harness) -> None:
     """ISO-8601 in UTC ("Z"), the fraction without trailing zeros (20.75179Z).
 
@@ -227,6 +232,7 @@ OUTCOMES: list[tuple[Scenario, list[tuple[str, str, tuple[str, ...]]]]] = [
 @pytest.mark.parametrize(
     ("scenario", "expected"), OUTCOMES, ids=[scenario.__name__ for scenario, _ in OUTCOMES]
 )
+@pytest.mark.behaviour("USER-W7")
 def test_each_outcome_logs_its_message_at_its_level(
     harness: Harness, scenario: Scenario, expected: list[tuple[str, str, tuple[str, ...]]]
 ) -> None:
@@ -249,6 +255,7 @@ def test_each_outcome_logs_its_message_at_its_level(
         assert lines[-1]["error"] == ERRORS[scenario.__name__], lines[-1]
 
 
+@pytest.mark.behaviour("USER-W7")
 def test_a_user_path_is_logged_with_the_canonical_id(harness: Harness) -> None:
     """GET /users/<UPPER-CASE id> logs path and user_id with the id lower-cased.
 
@@ -265,6 +272,7 @@ def test_a_user_path_is_logged_with_the_canonical_id(harness: Harness) -> None:
     assert {(line["path"], line["user_id"]) for line in lines} == {(f"/users/{user_id}", user_id)}
 
 
+@pytest.mark.behaviour("USER-W7")
 def test_a_request_that_fails_to_decode_logs_nothing(harness: Harness) -> None:
     """Malformed JSON and a malformed id never reach the handler: no line.
 

@@ -3,11 +3,14 @@
 """The behaviour catalogue (`docs/behaviours.md`) and the checks that cite it (gluon
 all-Rust prep P5, RPN-11 retro actions 1-3).
 
-A service's section, `## <service> (<PREFIX>)`, holds two layers of behaviour, met in
-order: **functional** (`<PREFIX>-F<n>`, under `### Functional`: what a caller or
-consumer observes) and **wire** (`<PREFIX>-W<n>`, under `### Wire`: byte identity with
-the Scala service, each refining a functional id or `—`). Every row says what reaches
-it, or `none yet — <the later item that makes it reachable>`.
+A service's section, `## <service> (<PREFIX>)`, holds three kinds of behaviour (gluon
+all-Rust Stage A P0.2), classified in this order: **wire** (`<PREFIX>-W<n>`, under
+`### Wire`: needs sameness with the Scala service's bytes; each refines a functional or
+docs id, or `—`), **docs** (`<PREFIX>-D<n>`, under `### Docs`: documentation a person
+reads), otherwise **functional** (`<PREFIX>-F<n>`, under `### Functional`: what a caller
+or consumer observes). Every row says what reaches it, or `none yet — <the later item
+that makes it reachable>`. A check judges one kind; a module named for a kind
+(`test_<short>_functional`, `_docs`, `_wire`) holds checks of that kind only.
 
 A check cites the rows it judges with `@pytest.mark.behaviour("<id>", ...)`. The
 citations are read with `ast`, so nothing is imported. `problems` is what CI holds the
@@ -40,9 +43,12 @@ NONE_YET = "none yet"
 NO_REFINES = "—"
 
 _SECTION = re.compile(r"^## (\S+) \(([A-Z]+)\)\s*$")
-_LAYER = re.compile(r"^### (Functional|Wire)\b")
-_ID = re.compile(r"^([A-Z]+)-([FW])(\d+)$")
-_TAG = re.compile(r"@([A-Z]+-[FW]\d+)\b")
+_LAYER = re.compile(r"^### (Functional|Docs|Wire)\b")
+_ID = re.compile(r"^([A-Z]+)-([FDW])(\d+)$")
+_TAG = re.compile(r"@([A-Z]+-[FDW]\d+)\b")
+KINDS = {"F": "functional", "D": "docs", "W": "wire"}
+"""Each id letter's kind, in catalogue order."""
+_MODULE_KIND = re.compile(r"_(functional|docs|wire)$")
 _KEYWORD = re.compile(r"^(Feature|Scenario Outline|Scenario|Background|Examples):\s*(.*)$")
 _OUTCOME = re.compile(r"^(PASSED|FAILED|ERROR) checks/(test_\w+)\.py::(\w+)", re.MULTILINE)
 
@@ -54,10 +60,10 @@ class Behaviour:
     id: str
     service: str
     layer: str
-    """`functional` or `wire`."""
+    """Its kind: `functional`, `docs` or `wire`."""
     text: str
     refines: str | None
-    """For a wire row, the functional id it refines (None when it stands alone)."""
+    """For a wire row, the functional or docs id it refines (None when it stands alone)."""
     reachable_via: str
 
     @property
@@ -127,7 +133,7 @@ def _row(
     problems = []
     if match[1] != prefix:
         problems.append(f"{where}: {id_} is in {service}'s section, whose prefix is {prefix}")
-    wanted = {"F": "functional", "W": "wire"}[match[2]]
+    wanted = KINDS[match[2]]
     if layer != wanted:
         problems.append(f"{where}: {id_} is a {wanted} id under {layer or 'no'} layer heading")
     reachable = row.get("reachable via", "")
@@ -153,7 +159,7 @@ def _row(
 
 
 def _cross(behaviours: Sequence[Behaviour]) -> list[str]:
-    """Ids unique; a wire row refines a functional row of its own service."""
+    """Ids unique; a wire row refines a functional or docs row of its own service."""
     problems = []
     seen: set[str] = set()
     for b in behaviours:
@@ -165,8 +171,10 @@ def _cross(behaviours: Sequence[Behaviour]) -> list[str]:
         if b.refines is None:
             continue
         target = by_id.get(b.refines)
-        if target is None or target.layer != "functional" or target.service != b.service:
-            problems.append(f"{b.id} refines {b.refines}, not a functional row of {b.service}")
+        if target is None or target.layer == "wire" or target.service != b.service:
+            problems.append(
+                f"{b.id} refines {b.refines}, not a functional or docs row of {b.service}"
+            )
     return problems
 
 
@@ -209,7 +217,8 @@ def _cited(node: ast.expr) -> list[str]:
 
 def problems(catalogue: Catalogue, found: Sequence[Check]) -> list[str]:
     """What CI rejects: a malformed catalogue, a citation of an unknown, unreachable or
-    other service's row, and an uncited check of a catalogued service."""
+    other service's row, a check citing more than one kind, a kind-named module citing
+    another kind, and an uncited check of a catalogued service."""
     out = list(catalogue.problems)
     by_id = catalogue.by_id()
     catalogued = {b.service for b in catalogue.behaviours}
@@ -225,7 +234,20 @@ def problems(catalogue: Catalogue, found: Sequence[Check]) -> list[str]:
                 out.append(f"{where} cites {id_}, a {behaviour.service} behaviour")
         if not check.cites and catalogued & set(check.services):
             out.append(f"{where} judges a catalogued service but cites no behaviour")
+        out.extend(_kind_problems(where, check, by_id))
     return out
+
+
+def _kind_problems(where: str, check: Check, by_id: Mapping[str, Behaviour]) -> list[str]:
+    """A check judges one kind; in a module named for a kind, that one."""
+    kinds = {by_id[id_].layer for id_ in check.cites if id_ in by_id}
+    ordered = [k for k in KINDS.values() if k in kinds]
+    if len(ordered) > 1:
+        return [f"{where} cites {' and '.join(ordered)} rows: a check judges one kind"]
+    module_kind = _MODULE_KIND.search(check.module)
+    if ordered and module_kind and ordered[0] != module_kind[1]:
+        return [f"{where} is in a {module_kind[1]} module but cites a {ordered[0]} row"]
+    return []
 
 
 @dataclass(frozen=True, slots=True)
@@ -275,7 +297,10 @@ def scenario_problems(catalogue: Catalogue, found: Sequence[Scenario]) -> list[s
             elif not behaviour.reachable:
                 out.append(f"{where} cites {id_}, which is {behaviour.reachable_via!r}")
             elif behaviour.layer != "functional":
-                out.append(f"{where} cites {id_}, a wire row: a scenario can't judge bytes")
+                out.append(
+                    f"{where} cites {id_}, a {behaviour.layer} row: a scenario judges "
+                    "functional rows only"
+                )
     return out
 
 
@@ -300,18 +325,19 @@ def acceptance_outcomes(report: str) -> dict[str, list[bool]]:
 
 @dataclass(frozen=True, slots=True)
 class Tally:
-    """Behaviours met per layer, in one service's check run."""
+    """Behaviours met per kind, in one service's check run."""
 
     functional: tuple[int, int]
+    docs: tuple[int, int]
     wire: tuple[int, int]
     unreachable: int
     unmet_functional: tuple[str, ...]
 
     def line(self) -> str:
-        f, w = self.functional, self.wire
+        f, d, w = self.functional, self.docs, self.wire
         return (
-            f"functional {f[0]}/{f[1]}, wire {w[0]}/{w[1]} (not this session's bar), "
-            f"not reachable yet {self.unreachable}"
+            f"functional {f[0]}/{f[1]}, docs {d[0]}/{d[1]}, wire {w[0]}/{w[1]} "
+            f"(out of the bar), not reachable yet {self.unreachable}"
         )
 
 
@@ -346,7 +372,9 @@ def tally(
         return sum(map(met, layered)), len(layered)
 
     unmet = tuple(b.id for b in reachable if b.layer == "functional" and not met(b))
-    return Tally(count("functional"), count("wire"), len(rows) - len(reachable), unmet)
+    return Tally(
+        count("functional"), count("docs"), count("wire"), len(rows) - len(reachable), unmet
+    )
 
 
 def load(repo: Path) -> tuple[Catalogue, tuple[Check, ...]]:

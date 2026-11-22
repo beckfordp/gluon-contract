@@ -40,6 +40,7 @@ def post(harness: Harness, path: str, email: str, password: str = PASSWORD) -> d
     return result
 
 
+@pytest.mark.behaviour("USER-W6")
 def test_the_schema_matches_the_scala_migrations(db: Db) -> None:
     """Same tables, columns, types, nullability, defaults, constraints and indexes,
     migration history tables aside.
@@ -56,6 +57,7 @@ def test_the_schema_matches_the_scala_migrations(db: Db) -> None:
         assert diff_snapshots(snapshot(reference), snapshot(db)) == []
 
 
+@pytest.mark.behaviour("USER-W6")
 def test_passwords_are_stored_as_pbkdf2_that_verifies_independently(
     harness: Harness, db: Db
 ) -> None:
@@ -76,6 +78,7 @@ def test_passwords_are_stored_as_pbkdf2_that_verifies_independently(
     assert pbkdf2_matches(PASSWORD, row[0])
 
 
+@pytest.mark.behaviour("USER-W6")
 def test_a_password_hashed_by_the_scala_service_logs_in(harness: Harness, db: Db) -> None:
     """Users created by either implementation can log in to the other.
 
@@ -97,6 +100,7 @@ def test_a_password_hashed_by_the_scala_service_logs_in(harness: Harness, db: Db
     assert post(harness, "/auth/login", email)["userId"] == user_id
 
 
+@pytest.mark.behaviour("USER-W6")
 def test_tokens_are_stored_only_as_sha256_hex(harness: Harness, db: Db) -> None:
     """Signup stores one access token, login an access and a refresh token; only hashes.
 
@@ -117,6 +121,7 @@ def test_tokens_are_stored_only_as_sha256_hex(harness: Harness, db: Db) -> None:
     assert sorted(rows) == sorted(expected)
 
 
+@pytest.mark.behaviour("USER-F11")
 def test_tokens_live_one_hour_and_thirty_days(harness: Harness, db: Db) -> None:
     """Access tokens expire 1 h, refresh tokens 30 d after they are stored (within 10 s).
 
@@ -136,6 +141,7 @@ def test_tokens_live_one_hour_and_thirty_days(harness: Harness, db: Db) -> None:
         assert ttl[kind] - timedelta(seconds=10) <= lifetime <= ttl[kind], (kind, lifetime)
 
 
+@pytest.mark.behaviour("USER-F12")
 def test_no_plaintext_password_is_stored_anywhere(harness: Harness, db: Db) -> None:
     """The password appears in no text or JSON column of any table.
 

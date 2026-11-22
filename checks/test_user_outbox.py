@@ -41,6 +41,7 @@ def outbox_rows(db: Db, user_id: str) -> list[dict[str, Any]]:
     return [dict(zip(names, row, strict=True)) for row in cursor.fetchall()]
 
 
+@pytest.mark.behaviour("USER-F10")
 def test_a_signup_writes_one_outbox_row_keyed_by_the_user(harness: Harness, db: Db) -> None:
     """One row; aggregate_id and correlation_id are the userId.
 
@@ -53,6 +54,7 @@ def test_a_signup_writes_one_outbox_row_keyed_by_the_user(harness: Harness, db: 
     assert rows[0]["aggregate_id"] == rows[0]["correlation_id"] == user_id
 
 
+@pytest.mark.behaviour("USER-F10")
 def test_a_refused_signup_writes_nothing(harness: Harness, db: Db) -> None:
     """A duplicate (409) or invalid (400) signup adds no outbox row.
 
@@ -66,6 +68,7 @@ def test_a_refused_signup_writes_nothing(harness: Harness, db: Db) -> None:
     assert db.execute("select count(*) from outbox_events").fetchone() == before
 
 
+@pytest.mark.behaviour("USER-W5")
 def test_the_envelope_is_the_shared_one_with_user_registered_inside(
     harness: Harness, db: Db
 ) -> None:
@@ -102,6 +105,7 @@ def test_the_envelope_is_the_shared_one_with_user_registered_inside(
     assert abs(stamped[0] - created[0]) < timedelta(seconds=10)
 
 
+@pytest.mark.behaviour("USER-F10")
 def test_the_payload_matches_the_registered_schema(harness: Harness, db: Db) -> None:
     """The payload validates against the latest registered version (closed schema).
 
@@ -113,6 +117,7 @@ def test_the_payload_matches_the_registered_schema(harness: Harness, db: Db) -> 
     assert validation_errors(json.loads(row["payload"])["payload"], schema) == []
 
 
+@pytest.mark.behaviour("USER-F10")
 def test_debezium_routes_the_row_as_registered(harness: Harness, db: Db) -> None:
     """Topic user-events, key the userId, value the envelope, traceparent and correlation_id.
 

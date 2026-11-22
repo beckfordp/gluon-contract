@@ -18,5 +18,7 @@ from gluon_contract.pytest_plugin import (  # noqa: F401
     pytest_collection_modifyitems,
     pytest_configure,
     pytest_report_header,
+    replayed,
+    seeded,
     user_events,
 )

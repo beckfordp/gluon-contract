@@ -86,6 +86,7 @@ def settle(seconds: float = 2.0) -> None:
     time.sleep(seconds)
 
 
+@pytest.mark.behaviour("USER-W13")
 def test_a_lookup_is_made_per_event_inside_the_events_trace(
     kafka: KafkaBroker, lookup_stub: HttpStub, probe: Probe
 ) -> None:
@@ -134,6 +135,7 @@ def _consumer_and_client(run: ProbeRun, trace: str) -> tuple[Any, Any]:
     return consumer, client
 
 
+@pytest.mark.behaviour("USER-W13")
 def test_an_unknown_event_type_is_skipped(
     kafka: KafkaBroker, lookup_stub: HttpStub, probe: Probe
 ) -> None:
@@ -152,6 +154,7 @@ def test_an_unknown_event_type_is_skipped(
     wait_until(lambda: kafka.committed(run.group, run.topic) == {0: 2}, "both offsets committed")
 
 
+@pytest.mark.behaviour("USER-W13")
 def test_a_poison_message_is_dead_lettered_with_its_key_and_value(
     kafka: KafkaBroker, lookup_stub: HttpStub, probe: Probe
 ) -> None:
@@ -170,6 +173,7 @@ def test_a_poison_message_is_dead_lettered_with_its_key_and_value(
     wait_until(lambda: lookups(lookup_stub, user_id) == 1, "the next event handled")
 
 
+@pytest.mark.behaviour("USER-W13")
 def test_transient_failures_are_retried(
     kafka: KafkaBroker, lookup_stub: HttpStub, probe: Probe
 ) -> None:
@@ -187,6 +191,7 @@ def test_transient_failures_are_retried(
     assert kafka.records(run.dlq_topic) == []
 
 
+@pytest.mark.behaviour("USER-W13")
 def test_a_lookup_past_its_timeout_is_abandoned_and_retried(
     kafka: KafkaBroker, lookup_stub: HttpStub, probe: Probe
 ) -> None:
@@ -205,6 +210,7 @@ def test_a_lookup_past_its_timeout_is_abandoned_and_retried(
     assert kafka.records(run.dlq_topic) == []
 
 
+@pytest.mark.behaviour("USER-W13")
 def test_an_unknown_user_is_unresolved_not_retried(
     kafka: KafkaBroker, lookup_stub: HttpStub, probe: Probe
 ) -> None:
@@ -222,6 +228,7 @@ def test_an_unknown_user_is_unresolved_not_retried(
     assert kafka.records(run.dlq_topic) == []
 
 
+@pytest.mark.behaviour("USER-W13")
 def test_persistent_failures_are_dead_lettered_after_both_retry_layers(
     kafka: KafkaBroker, lookup_stub: HttpStub, probe: Probe
 ) -> None:
@@ -244,6 +251,7 @@ def test_persistent_failures_are_dead_lettered_after_both_retry_layers(
     assert lookups(lookup_stub, user_id) == 4
 
 
+@pytest.mark.behaviour("USER-W13")
 def test_the_circuit_breaker_opens_and_then_rejects_without_calling(
     kafka: KafkaBroker, lookup_stub: HttpStub, probe: Probe
 ) -> None:
@@ -278,6 +286,7 @@ def test_the_circuit_breaker_opens_and_then_rejects_without_calling(
     ]
 
 
+@pytest.mark.behaviour("USER-W13")
 def test_purekafka_and_purerest_metric_names_are_exported(
     kafka: KafkaBroker, lookup_stub: HttpStub, probe: Probe
 ) -> None:
@@ -323,6 +332,7 @@ def test_purekafka_and_purerest_metric_names_are_exported(
     assert shapes["purekafka_consumer_event_age_seconds"].buckets == EVENT_AGE_BUCKETS
 
 
+@pytest.mark.behaviour("USER-W13")
 def test_the_stream_restarts_after_a_broker_outage(
     kafka: KafkaBroker, lookup_stub: HttpStub, probe: Probe
 ) -> None:

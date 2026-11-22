@@ -53,6 +53,7 @@ def counter(harness: Harness, name: str, **labels: str) -> float:
     return sum(found)
 
 
+@pytest.mark.behaviour("USER-W8")
 def test_the_service_families_match_the_capture(harness: Harness) -> None:
     """Same names, types, label names and bucket boundaries as the Scala service exposes.
 
@@ -70,6 +71,7 @@ def test_the_service_families_match_the_capture(harness: Harness) -> None:
         assert got == expected[name], name
 
 
+@pytest.mark.behaviour("USER-W8")
 def test_http_route_is_the_raw_path_with_uuid_segments_as_id(harness: Harness) -> None:
     """/users/<uuid> is recorded as /users/{id}; a malformed id keeps its raw path.
 
@@ -93,6 +95,7 @@ def test_http_route_is_the_raw_path_with_uuid_segments_as_id(harness: Harness) -
     assert ("/auth/signup", "POST", "201") in routes, routes
 
 
+@pytest.mark.behaviour("USER-W8")
 def test_registrations_are_counted_by_outcome(harness: Harness) -> None:
     """users_registrations_total{outcome=created|duplicate}.
 
@@ -107,6 +110,7 @@ def test_registrations_are_counted_by_outcome(harness: Harness) -> None:
     assert counter(harness, "users_registrations_total", outcome="duplicate") == duplicate + 1
 
 
+@pytest.mark.behaviour("USER-W8")
 def test_successful_logins_are_counted(harness: Harness) -> None:
     """users_logins_total counts successful logins only.
 
@@ -130,6 +134,7 @@ def http_series(harness: Harness) -> list[dict[str, str]]:
     ]
 
 
+@pytest.mark.behaviour("USER-W8")
 def test_a_segment_is_an_id_when_java_would_parse_it_as_a_uuid(harness: Harness) -> None:
     """http_route collapses a segment java.util.UUID.fromString accepts, however short.
 
@@ -143,6 +148,7 @@ def test_a_segment_is_an_id_when_java_would_parse_it_as_a_uuid(harness: Harness)
     assert ("/users/0123456789abcdef0123456789abcdef", "400") in routes, routes
 
 
+@pytest.mark.behaviour("USER-W8")
 def test_an_unmatched_path_is_recorded_without_a_status_code(harness: Harness) -> None:
     """The 404 for a path no route matches comes from outside the metered routes.
 
@@ -156,6 +162,7 @@ def test_an_unmatched_path_is_recorded_without_a_status_code(harness: Harness) -
     assert all("http_response_status_code" not in s for s in series), series
 
 
+@pytest.mark.behaviour("USER-W8")
 def test_a_cors_preflight_is_not_recorded(harness: Harness) -> None:
     """CORS answers a preflight outside the metered routes: no OPTIONS series.
 

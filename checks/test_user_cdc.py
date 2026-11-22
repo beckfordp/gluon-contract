@@ -46,6 +46,7 @@ def published(harness: Harness, db: Db, cdc: CdcStack) -> tuple[dict[str, Any], 
     return row, record
 
 
+@pytest.mark.behaviour("USER-F10")
 def test_a_signup_is_published_on_user_events_as_registered(
     harness: Harness, db: Db, cdc: CdcStack
 ) -> None:
@@ -68,6 +69,7 @@ def test_a_signup_is_published_on_user_events_as_registered(
     }
 
 
+@pytest.mark.behaviour("USER-W5")
 def test_the_outbox_groups_stand_in_routes_as_debezium_does(
     harness: Harness, db: Db, cdc: CdcStack
 ) -> None:
@@ -88,6 +90,7 @@ def test_the_outbox_groups_stand_in_routes_as_debezium_does(
 
 
 @pytest.mark.cluster
+@pytest.mark.behaviour("USER-W9")
 def test_a_signup_reaches_user_events_in_its_trace(
     harness: Harness, user_events: TopicReader
 ) -> None:

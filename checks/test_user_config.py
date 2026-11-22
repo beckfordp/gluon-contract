@@ -76,6 +76,7 @@ def started(process: TargetProcess) -> str:
         {"OTEL_TRACES_SAMPLER_ARG": "abc"},
     ],
 )
+@pytest.mark.behaviour("USER-F13")
 def test_an_invalid_value_stops_startup(
     harness: Harness, tmp_path: Path, override: dict[str, str]
 ) -> None:
@@ -93,6 +94,7 @@ def test_an_invalid_value_stops_startup(
         assert process.returncode != 0, override
 
 
+@pytest.mark.behaviour("USER-F13")
 def test_the_pbkdf2_iteration_count_is_configurable(
     harness: Harness, tmp_path: Path, db: Db
 ) -> None:
@@ -109,6 +111,7 @@ def test_the_pbkdf2_iteration_count_is_configurable(
     assert row[0].startswith("pbkdf2$1000$"), row[0]
 
 
+@pytest.mark.behaviour("USER-F13")
 def test_the_access_token_lifetime_is_configurable(
     harness: Harness, tmp_path: Path, db: Db
 ) -> None:
@@ -127,6 +130,7 @@ def test_the_access_token_lifetime_is_configurable(
     assert abs(float(row[0]) - 7200) <= 10, row
 
 
+@pytest.mark.behaviour("USER-W10")
 def test_the_service_name_names_the_spans(harness: Harness, tmp_path: Path) -> None:
     """USER_SERVICE_NAME becomes service.name.
 
@@ -140,6 +144,7 @@ def test_the_service_name_names_the_spans(harness: Harness, tmp_path: Path) -> N
         )
 
 
+@pytest.mark.behaviour("USER-W10")
 def test_the_service_name_names_the_logger(harness: Harness, tmp_path: Path) -> None:
     """USER_SERVICE_NAME is the logger_name of the service's own lines.
 
@@ -152,6 +157,7 @@ def test_the_service_name_names_the_logger(harness: Harness, tmp_path: Path) -> 
     assert json.loads(line)["logger_name"] == "renamed-user-service"
 
 
+@pytest.mark.behaviour("USER-W10")
 def test_the_event_source_stays_user_service(harness: Harness, tmp_path: Path, db: Db) -> None:
     """USER_SERVICE_NAME doesn't reach the envelope: source is always "user-service".
 
@@ -167,6 +173,7 @@ def test_the_event_source_stays_user_service(harness: Harness, tmp_path: Path, d
     assert row == ("user-service",)
 
 
+@pytest.mark.behaviour("USER-W10")
 def test_the_service_name_scopes_the_metrics(harness: Harness, tmp_path: Path) -> None:
     """USER_SERVICE_NAME is the otel_scope_name of every service series (the JVM runtime
     scopes aside).

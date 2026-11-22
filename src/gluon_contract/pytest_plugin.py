@@ -29,16 +29,20 @@ import psycopg
 import pytest
 
 from gluon_contract.behaviours import BEHAVIOUR_MARKER
+from gluon_contract.capture import load_exchange
 from gluon_contract.cdc import CdcStack, cdc_home
 from gluon_contract.cluster import ClusterHarness, ConsoleTopicReader, cluster_settings
 from gluon_contract.config import SERVICE_REQUIRED, ConfigError, HarnessConfig, load_config
+from gluon_contract.consumption import Replay, replay
 from gluon_contract.harness import Harness
 from gluon_contract.http_stub import HttpStub
 from gluon_contract.kafka import KafkaBroker, Record
+from gluon_contract.notification_scenarios import scenarios
 from gluon_contract.otlp_stub import OtlpStub
 from gluon_contract.ports import free_port
 from gluon_contract.postgres import connect
 from gluon_contract.probe import probe_env
+from gluon_contract.sent_email import SentEmailRow, captured_rows, existing_at, insert
 from gluon_contract.services import KNOWN_SERVICES, UnknownServiceError, profile, stub_answer
 from gluon_contract.target import TargetProcess
 
@@ -330,3 +334,28 @@ def probe(
 
     with started:
         yield start
+
+
+@pytest.fixture
+def seeded(db: psycopg.Connection[tuple[Any, ...]]) -> list[SentEmailRow]:
+    """notification-service: `sent_email` holds exactly the rows that existed when the
+    capture's `emails-all` was recorded (the REST checks, functional and wire)."""
+    date = load_exchange("emails-all", service="notification-service").header("Date")
+    assert date is not None
+    rows = existing_at(captured_rows(), date)
+    db.execute("delete from sent_email")
+    insert(db, rows)
+    return rows
+
+
+@pytest.fixture(scope="session")
+def replayed(harness: Harness) -> Replay:
+    """notification-service: `sent_email` emptied, then the capture's user-events records
+    published, once for the session (the user-events checks, functional and wire, judge
+    the same replay: its event ids are the capture's, so a second would be duplicates)."""
+    assert harness.kafka is not None, "notification-service's harness starts a broker"
+    with connect(harness.postgres.endpoint) as connection:
+        connection.execute("delete from sent_email")
+    return replay(
+        harness.kafka, "user-events", "notification-service-user-events", scenarios("user-events")
+    )
