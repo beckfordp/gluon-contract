@@ -6,6 +6,9 @@ This file tracks all major tracks for the project.
 
 ## Tracks
 
+- [~] **Track: cart-service RED (gluon all-Rust Stage A)**
+  *Link: [./tracks/cart-red_20261122/](./tracks/cart-red_20261122/)*
+
 
 ---
 
