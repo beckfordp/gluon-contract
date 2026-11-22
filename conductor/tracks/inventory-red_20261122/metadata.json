@@ -1,0 +1,8 @@
+{
+  "track_id": "inventory-red_20261122",
+  "type": "feature",
+  "status": "in_progress",
+  "created_at": "2026-11-22T23:45:00Z",
+  "updated_at": "2026-11-22T23:45:00Z",
+  "description": "inventory-service RED: capture, profile, INVENTORY F/D rows and checks seen red against the skeleton (gluon all-Rust Stage A)."
+}

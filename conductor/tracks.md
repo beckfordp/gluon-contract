@@ -6,6 +6,8 @@ This file tracks all major tracks for the project.
 
 ## Tracks
 
+- [~] **Track: inventory-service RED: capture, profile, INVENTORY F/D rows and checks (all-Rust Stage A)**
+  *Link: [./tracks/inventory-red_20261122/](./tracks/inventory-red_20261122/)*
 
 ---
 
