@@ -55,14 +55,14 @@ def test_notification_service_calls_user_service_and_order_service() -> None:
 
 def test_the_known_services_are_the_profiled_ones() -> None:
     """In the order the ports began; a run names one (there is no default)."""
-    assert KNOWN_SERVICES == ("user-service", "notification-service")
+    assert KNOWN_SERVICES == ("user-service", "notification-service", "cart-service")
 
 
 def test_a_service_without_a_profile_is_an_error_naming_the_known_ones() -> None:
     """order-service is a gluon service, but the harness can't start it yet."""
     with pytest.raises(UnknownServiceError, match="order-service") as raised:
         profile("order-service")
-    assert "user-service, notification-service" in str(raised.value)
+    assert "user-service, notification-service, cart-service" in str(raised.value)
 
 
 def test_topics_need_a_broker() -> None:
@@ -89,17 +89,17 @@ def test_a_stub_for_a_service_without_answers_finds_nothing() -> None:
 
 
 def test_a_new_service_is_one_profile(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Adding a service (cart-service, say) is its profile plus its checks (gluon TD-44):
+    """Adding a service (basket-service, say) is its profile plus its checks (gluon TD-44):
     the harness finds its capture, names its variables, configures a run for it, and
     stubs it for a caller, with nothing else edited."""
-    cart = ServiceProfile(name="cart-service", calls=("user-service",), stub=lambda _: b"{}")
-    monkeypatch.setattr(services, "PROFILES", (*services.PROFILES, cart))
-    capture = tmp_path / "cart-service" / "20261120"
+    basket = ServiceProfile(name="basket-service", calls=("user-service",), stub=lambda _: b"{}")
+    monkeypatch.setattr(services, "PROFILES", (*services.PROFILES, basket))
+    capture = tmp_path / "basket-service" / "20261120"
     capture.mkdir(parents=True)
     (capture / "PROVENANCE.md").write_text("laptop\n", encoding="utf-8")
 
-    assert profile("cart-service").capture(tmp_path) == capture
-    assert variable_prefix("cart-service") == "CART_SERVICE"
+    assert profile("basket-service").capture(tmp_path) == capture
+    assert variable_prefix("basket-service") == "BASKET_SERVICE"
     endpoints = Endpoints(
         http_port=1,
         metrics_port=2,
@@ -108,24 +108,24 @@ def test_a_new_service_is_one_profile(tmp_path: Path, monkeypatch: pytest.Monkey
         otlp_endpoint="http://127.0.0.1:4",
         service_urls={"user-service": "http://stub"},
     )
-    env = service_env("cart-service", endpoints, base_env={})
-    assert (env["CART_SERVICE_PORT"], env["POSTGRES_DB"], env["USER_SERVICE_URL"]) == (
+    env = service_env("basket-service", endpoints, base_env={})
+    assert (env["BASKET_SERVICE_PORT"], env["POSTGRES_DB"], env["USER_SERVICE_URL"]) == (
         "1",
-        "cart",
+        "basket",
         "http://stub",
     )
-    assert stub_answer("cart-service")("/carts/1") == b"{}"
+    assert stub_answer("basket-service")("/carts/1") == b"{}"
     pg_bin = tmp_path / "pg"
     pg_bin.mkdir()
     for tool in ("initdb", "pg_ctl", "createdb"):
         (pg_bin / tool).write_text("#!/bin/sh\n", encoding="utf-8")
         (pg_bin / tool).chmod(0o755)
     config = load_config(
-        {"CONTRACT_TARGET_CMD": "cart", "CONTRACT_SERVICE": "cart-service"},
+        {"CONTRACT_TARGET_CMD": "basket", "CONTRACT_SERVICE": "basket-service"},
         cwd=tmp_path,
         which=lambda name: str(pg_bin / name),
     )
-    assert config.service == "cart-service"
+    assert config.service == "basket-service"
 
 
 def test_a_profile_says_how_its_stub_answers_writes(monkeypatch: pytest.MonkeyPatch) -> None:

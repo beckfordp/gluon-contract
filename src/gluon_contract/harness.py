@@ -28,6 +28,7 @@ from gluon_contract.kafka import KafkaBroker
 from gluon_contract.otlp_stub import OtlpStub
 from gluon_contract.ports import free_port
 from gluon_contract.postgres import ThrowawayPostgres
+from gluon_contract.redis_server import ThrowawayRedis
 from gluon_contract.services import ServiceProfile, profile, stub_answer, stub_writes
 from gluon_contract.target import TargetProcess
 
@@ -42,6 +43,8 @@ class Harness:
     otlp: OtlpStub
     kafka: KafkaBroker | None
     """The service's broker, if its profile reads Kafka."""
+    redis: ThrowawayRedis | None
+    """The service's Redis, if its profile reads it (a check may stop and restart it)."""
     stubs: dict[str, HttpStub]
     """A stub per service it calls, by service name (scripted by the checks that need it)."""
     endpoints: Endpoints
@@ -64,6 +67,7 @@ class Harness:
         self.config = config
         self.profile: ServiceProfile = profile(config.service)
         self.kafka = None
+        self.redis = None
         self.stubs = {}
         self._base_env = dict(os.environ if base_env is None else base_env)
         self._work_root = work_root
@@ -88,6 +92,8 @@ class Harness:
                     KafkaBroker(self._kafka_home(), self.work_dir / "kafka")
                 )
                 self.kafka.create_topics(self.profile.topics)
+            if self.profile.redis:
+                self.redis = self._stack.enter_context(ThrowawayRedis())
             for called in self.profile.calls:
                 self.stubs[called] = self._stack.enter_context(
                     HttpStub(stub_answer(called), writes=stub_writes(called))
@@ -100,6 +106,7 @@ class Harness:
                 otlp_endpoint=self.otlp.endpoint,
                 kafka_bootstrap=None if self.kafka is None else self.kafka.bootstrap,
                 service_urls={name: stub.url for name, stub in self.stubs.items()},
+                redis_url=None if self.redis is None else self.redis.url,
             )
             self.target = self._stack.enter_context(
                 TargetProcess(

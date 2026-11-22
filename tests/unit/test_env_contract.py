@@ -25,6 +25,7 @@ from gluon_contract.services import (
     KNOWN_SERVICES,
     ServiceProfile,
     UnknownServiceError,
+    profile,
     variable_prefix,
 )
 
@@ -44,6 +45,7 @@ NOTIFICATION_ENDPOINTS = Endpoints(
     postgres_port=15432,
     otlp_endpoint="http://127.0.0.1:14318",
     kafka_bootstrap="127.0.0.1:19092",
+    redis_url="redis://127.0.0.1:16379",
     service_urls={
         "user-service": "http://127.0.0.1:18091",
         "order-service": "http://127.0.0.1:18092",
@@ -194,26 +196,48 @@ def test_the_variables_are_the_ones_gluon_local_sets(service: str) -> None:
     expected = {entry["name"] for entry in values["env"]} | {
         f"{prefix}_PORT",
         f"{prefix}_METRICS_PORT",
-        "POSTGRES_PORT",
     }
+    if profile(service).postgres:
+        expected.add("POSTGRES_PORT")
     assert set(service_env(service, NOTIFICATION_ENDPOINTS, base_env={})) == expected
 
 
 def test_a_profiles_own_prefix_names_its_variables(monkeypatch: pytest.MonkeyPatch) -> None:
     """A service whose variables don't follow `<DOMAIN>_SERVICE` says so in its profile
     (gluon TD-44): the ports, and the URL a caller of it reads, use that prefix."""
-    odd = ServiceProfile(name="cart-service", prefix="CART")
-    caller = ServiceProfile(name="checkout-service", calls=("cart-service",))
+    odd = ServiceProfile(name="basket-service", prefix="BASKET")
+    caller = ServiceProfile(name="checkout-service", calls=("basket-service",))
     monkeypatch.setattr(services, "PROFILES", (*services.PROFILES, odd, caller))
-    assert variable_prefix("cart-service") == "CART"
-    env = service_env("cart-service", ENDPOINTS, base_env={})
-    assert env["CART_PORT"] == "18080"
-    assert env["CART_METRICS_PORT"] == "19090"
-    called = replace(ENDPOINTS, service_urls={"cart-service": "http://stub"})
-    assert service_env("checkout-service", called, base_env={})["CART_URL"] == "http://stub"
+    assert variable_prefix("basket-service") == "BASKET"
+    env = service_env("basket-service", ENDPOINTS, base_env={})
+    assert env["BASKET_PORT"] == "18080"
+    assert env["BASKET_METRICS_PORT"] == "19090"
+    called = replace(ENDPOINTS, service_urls={"basket-service": "http://stub"})
+    assert service_env("checkout-service", called, base_env={})["BASKET_URL"] == "http://stub"
 
 
 def test_without_its_own_prefix_a_service_derives_one() -> None:
     """`<DOMAIN>_SERVICE`, for profiled and unprofiled (only called) services alike."""
     assert variable_prefix("notification-service") == "NOTIFICATION_SERVICE"
     assert variable_prefix("order-service") == "ORDER_SERVICE"
+
+
+def test_cart_service_gets_redis_and_its_contract_variables() -> None:
+    """cart-service reads REDIS_URI (its application.conf; gluon-local cart-redis); the
+    POSTGRES_* it is also given it ignores (all-Rust Stage A, cart)."""
+    endpoints = replace(ENDPOINTS, redis_url="redis://127.0.0.1:16379")
+    env = service_env("cart-service", endpoints, base_env={})
+    assert env["REDIS_URI"] == "redis://127.0.0.1:16379"
+    assert env["CART_SERVICE_PORT"] == "18080"
+    assert env["CART_SERVICE_METRICS_PORT"] == "19090"
+    assert not any(name.startswith("POSTGRES_") for name in env), "its store is Redis"
+
+
+def test_cart_service_without_a_redis_is_an_error() -> None:
+    with pytest.raises(MissingEndpointError, match="REDIS_URI"):
+        service_env("cart-service", ENDPOINTS, base_env={})
+
+
+def test_gluon_local_gives_cart_service_redis() -> None:
+    values = (GLUON_LOCAL / "cart-service.values.yaml").read_text()
+    assert "REDIS_URI" in values

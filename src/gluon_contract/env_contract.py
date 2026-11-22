@@ -17,6 +17,9 @@ from gluon_contract.services import domain_of, profile, variable_prefix
 BASE_VARIABLES = ("PATH", "HOME", "LANG", "TZ", "JAVA_HOME")
 """Passed through from the harness so the process can run at all; nothing else is."""
 
+REDIS_VARIABLE = "REDIS_URI"
+"""Where a service that reads Redis finds it (gluon-local: `redis://<domain>-redis:6379`)."""
+
 KAFKA_VARIABLE = "KAFKA_BOOTSTRAP_SERVERS"
 """Where a service that reads Kafka finds its broker (gluon-local: `kafka:9092`)."""
 
@@ -38,6 +41,8 @@ class Endpoints:
     """The broker, for a service that reads Kafka."""
     service_urls: Mapping[str, str] = field(default_factory=dict)
     """The stub standing in for each service it calls, by service name."""
+    redis_url: str | None = None
+    """The Redis, for a service that reads it."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -77,18 +82,27 @@ def service_env(
         {
             f"{prefix}_PORT": str(endpoints.http_port),
             f"{prefix}_METRICS_PORT": str(endpoints.metrics_port),
-            "POSTGRES_HOST": endpoints.postgres_host,
-            "POSTGRES_PORT": str(endpoints.postgres_port),
-            "POSTGRES_DB": login.database,
-            "POSTGRES_USER": login.user,
-            "POSTGRES_PASSWORD": login.password,
             "OTEL_EXPORTER_OTLP_ENDPOINT": endpoints.otlp_endpoint,
         }
     )
+    if needs.postgres:
+        env.update(
+            {
+                "POSTGRES_HOST": endpoints.postgres_host,
+                "POSTGRES_PORT": str(endpoints.postgres_port),
+                "POSTGRES_DB": login.database,
+                "POSTGRES_USER": login.user,
+                "POSTGRES_PASSWORD": login.password,
+            }
+        )
     if needs.kafka:
         if endpoints.kafka_bootstrap is None:
             raise MissingEndpointError(f"{service} reads {KAFKA_VARIABLE}: no broker was given")
         env[KAFKA_VARIABLE] = endpoints.kafka_bootstrap
+    if needs.redis:
+        if endpoints.redis_url is None:
+            raise MissingEndpointError(f"{service} reads {REDIS_VARIABLE}: no Redis was given")
+        env[REDIS_VARIABLE] = endpoints.redis_url
     for called in needs.calls:
         variable = f"{variable_prefix(called)}_URL"
         if called not in endpoints.service_urls:

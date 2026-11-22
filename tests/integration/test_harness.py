@@ -12,6 +12,7 @@ import socket
 import sys
 import urllib.error
 import urllib.request
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -196,3 +197,29 @@ def test_a_broker_that_cant_start_tears_everything_down(pg_bin: Path, tmp_path: 
         harness.__enter__()
     assert list(work_root.iterdir()) == []
     assert processes_mentioning(str(work_root)) == []
+
+
+def test_cart_service_gets_a_redis_it_can_lose_and_no_postgres_variables(
+    pg_bin: Path, tmp_path: Path
+) -> None:
+    """cart-service's profile (all-Rust Stage A): a throwaway Redis as REDIS_URI, no
+    POSTGRES_*; readiness follows the Redis a check stops and starts again."""
+    cart = replace(
+        config(pg_bin, tmp_path),
+        service="cart-service",
+        target_argv=(sys.executable, str(STAND_IN), "--service", "cart-service"),
+    )
+    with Harness(cart, base_env=BASE_ENV, work_root=tmp_path) as harness:
+        assert harness.redis is not None
+        assert harness.endpoints.redis_url == harness.redis.url
+        _, body = get(harness.base_url + "/__env")
+        env = json.loads(body)
+        assert env["REDIS_URI"] == harness.redis.url
+        assert not any(name.startswith("POSTGRES_") for name in env)
+        assert get(harness.base_url + "/health/ready")[0] == 200
+        harness.redis.stop()
+        assert get(harness.base_url + "/health/ready")[0] == 503
+        harness.redis.start_again()
+        assert get(harness.base_url + "/health/ready")[0] == 200
+        port = harness.redis.port
+    assert port_closed(port)

@@ -82,8 +82,13 @@ def _procargs_environ() -> list[bytes]:
 
 
 def postgres_accepts() -> bool:
-    """Whether the database named by the contract accepts a TCP connection."""
-    address = (os.environ["POSTGRES_HOST"], int(os.environ["POSTGRES_PORT"]))
+    """Whether the store named by the contract accepts a TCP connection: the database,
+    or for a service given no Postgres (cart-service), its `REDIS_URI`."""
+    if "POSTGRES_HOST" in os.environ:
+        address = (os.environ["POSTGRES_HOST"], int(os.environ["POSTGRES_PORT"]))
+    else:
+        host, port = os.environ["REDIS_URI"].removeprefix("redis://").rsplit(":", 1)
+        address = (host, int(port))
     try:
         with socket.create_connection(address, timeout=1):
             return True

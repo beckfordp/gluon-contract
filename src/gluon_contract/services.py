@@ -34,6 +34,10 @@ class ServiceProfile:
     name: str
     kafka: bool = False
     """Reads `KAFKA_BOOTSTRAP_SERVERS`: the harness starts a broker."""
+    redis: bool = False
+    """Reads `REDIS_URI`: the harness starts a throwaway Redis (all-Rust Stage A)."""
+    postgres: bool = True
+    """Reads `POSTGRES_*` (every service but cart-service, whose store is Redis)."""
     topics: tuple[str, ...] = ()
     """The topics it consumes, created on that broker before it starts."""
     calls: tuple[str, ...] = ()
@@ -85,6 +89,9 @@ PROFILES = (
         topics=("user-events", "order-events", "payment-events", "fulfilment-events"),
         calls=("user-service", "order-service"),
     ),
+    # Its carts live in Redis only (no Postgres: the POSTGRES_* it is given go unread);
+    # called by gshop alone (all-Rust Stage A, cart).
+    ServiceProfile(name="cart-service", redis=True, postgres=False),
 )
 
 KNOWN_SERVICES = tuple(known.name for known in PROFILES)
