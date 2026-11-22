@@ -23,6 +23,7 @@ from gluon_contract.services import (
     UnknownServiceError,
     profile,
     stub_answer,
+    stub_writes,
     variable_prefix,
 )
 
@@ -125,3 +126,14 @@ def test_a_new_service_is_one_profile(tmp_path: Path, monkeypatch: pytest.Monkey
         which=lambda name: str(pg_bin / name),
     )
     assert config.service == "cart-service"
+
+
+def test_a_profile_says_how_its_stub_answers_writes(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A service the harness stubs answers writes as its profile says (all-Rust Stage A
+    P0.3); without a profile, or by default, none."""
+    assert stub_writes("user-service")("POST", "/users", b"{}") is None
+    assert stub_writes("payment-service")("POST", "/payments", b"{}") is None
+    answered = (201, b"{}")
+    payment = services.ServiceProfile(name="payment-service", writes=lambda m, p, b: answered)
+    monkeypatch.setattr(services, "PROFILES", (*services.PROFILES, payment))
+    assert stub_writes("payment-service")("POST", "/payments", b"{}") == answered

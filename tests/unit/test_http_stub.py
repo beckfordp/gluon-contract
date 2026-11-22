@@ -155,3 +155,50 @@ def test_the_port_is_free_after_stopping() -> None:
         port = stub.port
     with socket.socket() as probe:
         assert probe.connect_ex(("127.0.0.1", port)) != 0
+
+
+# --- Writes (gluon all-Rust Stage A P0.3: order-service POSTs to payment and inventory) ---
+
+
+def send(stub: HttpStub, method: str, path: str, body: bytes) -> tuple[int, bytes]:
+    """One request with a JSON body, (status, body)."""
+    connection = http.client.HTTPConnection("127.0.0.1", stub.port, timeout=10)
+    try:
+        connection.request(method, path, body=body, headers={"Content-Type": "application/json"})
+        response = connection.getresponse()
+        return response.status, response.read()
+    finally:
+        connection.close()
+
+
+def payments(method: str, path: str, body: bytes) -> tuple[int, bytes] | None:
+    """A payment-service stand-in: authorizes any POST /payments, echoing its order."""
+    if (method, path) == ("POST", "/payments"):
+        order = json.loads(body)["orderId"]
+        return 201, json.dumps({"orderId": order, "status": "AUTHORIZED"}).encode()
+    return None
+
+
+@pytest.mark.parametrize("method", ["POST", "PUT", "PATCH", "DELETE"])
+def test_a_stub_without_write_answers_finds_nothing(method: str) -> None:
+    with HttpStub() as stub:
+        assert send(stub, method, "/payments", b"{}") == (404, b"")
+
+
+def test_a_write_is_answered_and_recorded_with_its_body() -> None:
+    with HttpStub(writes=payments) as stub:
+        status, body = send(stub, "POST", "/payments", b'{"orderId":"o-1"}')
+        assert (status, json.loads(body)) == (201, {"orderId": "o-1", "status": "AUTHORIZED"})
+        assert send(stub, "DELETE", "/payments/o-1", b"") == (404, b"")
+        recorded = [(r.method, r.path, r.body) for r in stub.requests()]
+    assert recorded == [
+        ("POST", "/payments", b'{"orderId":"o-1"}'),
+        ("DELETE", "/payments/o-1", b""),
+    ]
+
+
+def test_a_scripted_status_applies_to_writes_too() -> None:
+    with HttpStub(writes=payments) as stub:
+        stub.script(Status(503))
+        assert send(stub, "POST", "/payments", b'{"orderId":"o-1"}') == (503, b"")
+        assert send(stub, "POST", "/payments", b'{"orderId":"o-1"}')[0] == 201

@@ -55,11 +55,12 @@ type Behaviour = Status | Delay | Hang | Reset
 
 @dataclass(frozen=True, slots=True)
 class StubRequest:
-    """One request received: method, path, headers (names lower-case)."""
+    """One request received: method, path, headers (names lower-case), body."""
 
     method: str
     path: str
     headers: dict[str, str] = field(default_factory=dict)
+    body: bytes = b""
 
 
 type Answer = Callable[[str], bytes | None]
@@ -72,12 +73,24 @@ def no_answer(_path: str) -> None:
     return None
 
 
+type WriteAnswer = Callable[[str, str, bytes], tuple[int, bytes] | None]
+"""How a stub answers an unscripted POST, PUT, PATCH or DELETE (method, path, body): the
+status and JSON body, or None for a 404 (gluon all-Rust Stage A P0.3)."""
+
+
+def no_write(_method: str, _path: str, _body: bytes) -> None:
+    """Accepts no write: a 404 for every one."""
+    return None
+
+
 class HttpStub:
     """The stub server; a context manager."""
 
-    def __init__(self, answer: Answer = no_answer) -> None:
-        """Ready to start; `answer` says how it answers unscripted GETs."""
+    def __init__(self, answer: Answer = no_answer, *, writes: WriteAnswer = no_write) -> None:
+        """Ready to start; `answer` says how it answers unscripted GETs, `writes` how it
+        answers unscripted POSTs, PUTs, PATCHes and DELETEs."""
         self._answer = answer
+        self._writes = writes
         self._script: deque[Behaviour] = deque()
         self._requests: list[StubRequest] = []
         self._lock = threading.Lock()
@@ -144,9 +157,25 @@ class HttpStub:
             protocol_version = "HTTP/1.1"
 
             def do_GET(self) -> None:
-                stub._record(
-                    StubRequest("GET", self.path, {k.lower(): v for k, v in self.headers.items()})
-                )
+                self._respond("GET")
+
+            def do_POST(self) -> None:
+                self._respond("POST")
+
+            def do_PUT(self) -> None:
+                self._respond("PUT")
+
+            def do_PATCH(self) -> None:
+                self._respond("PATCH")
+
+            def do_DELETE(self) -> None:
+                self._respond("DELETE")
+
+            def _respond(self, method: str) -> None:
+                length = int(self.headers.get("Content-Length") or 0)
+                sent = self.rfile.read(length) if length else b""
+                headers = {k.lower(): v for k, v in self.headers.items()}
+                stub._record(StubRequest(method, self.path, headers, sent))
                 behaviour = stub._next()
                 if isinstance(behaviour, Delay):
                     time.sleep(behaviour.seconds)
@@ -159,10 +188,14 @@ class HttpStub:
                     self.close_connection = True
                     self.connection.shutdown(socket.SHUT_RDWR)
                     return
-                found = stub._answer(self.path)
-                default = 404 if found is None else 200
+                if method == "GET":
+                    found = stub._answer(self.path)
+                    answered = None if found is None else (200, found)
+                else:
+                    answered = stub._writes(method, self.path, sent)
+                default, found_body = (404, b"") if answered is None else answered
                 status = default if behaviour is None else behaviour.code
-                body = found if status == 200 and found is not None else b""
+                body = found_body if status == default else b""
                 self.send_response(status)
                 if body:
                     self.send_header("Content-Type", "application/json")

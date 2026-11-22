@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from gluon_contract.contracts import CONTRACTS_ROOT, latest_capture
-from gluon_contract.http_stub import Answer, no_answer
+from gluon_contract.http_stub import Answer, WriteAnswer, no_answer, no_write
 
 
 class UnknownServiceError(Exception):
@@ -41,7 +41,9 @@ class ServiceProfile:
     prefix: str | None = None
     """Its variables' prefix (`<prefix>_PORT`, `<prefix>_URL`), if not `<DOMAIN>_SERVICE`."""
     stub: Answer = no_answer
-    """How a stub standing in for it answers, for a service that calls it."""
+    """How a stub standing in for it answers GETs, for a service that calls it."""
+    writes: WriteAnswer = no_write
+    """How that stub answers POSTs, PUTs, PATCHes and DELETEs (all-Rust Stage A P0.3)."""
 
     def capture(self, root: Path = CONTRACTS_ROOT) -> Path:
         """What the Scala service was captured doing: its newest `contracts/<name>/<date>/`.
@@ -122,6 +124,12 @@ def stub_answer(service: str) -> Answer:
     (no profile) finds nothing until a check scripts it."""
     known = _known(service)
     return no_answer if known is None else known.stub
+
+
+def stub_writes(service: str) -> WriteAnswer:
+    """How a stub for `service` answers writes: its profile's; none without a profile."""
+    known = _known(service)
+    return no_write if known is None else known.writes
 
 
 def _known(service: str) -> ServiceProfile | None:
