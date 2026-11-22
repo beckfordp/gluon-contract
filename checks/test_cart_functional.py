@@ -95,12 +95,12 @@ def test_adding_puts_a_line_in_the_cart_and_adding_again_increments_it(harness: 
 @pytest.mark.parametrize(
     ("sku", "quantity", "captured"),
     [
-        ("SKU-MUG-001", 995, "add-400-over-limit"),
-        ("SKU-MUG-001", 0, "add-400-quantity-zero"),
-        ("SKU-MUG-001", 1000, "add-400-quantity-1000"),
-        ("  ", 1, "add-400-sku-blank"),
-        ("__created_at", 1, "add-400-sku-reserved"),
-        ("S" * 129, 1, "add-400-sku-long"),
+        pytest.param("SKU-MUG-001", 995, "add-400-over-limit", id="add-400-over-limit"),
+        pytest.param("SKU-MUG-001", 0, "add-400-quantity-zero", id="add-400-quantity-zero"),
+        pytest.param("SKU-MUG-001", 1000, "add-400-quantity-1000", id="add-400-quantity-1000"),
+        pytest.param("  ", 1, "add-400-sku-blank", id="add-400-sku-blank"),
+        pytest.param("__created_at", 1, "add-400-sku-reserved", id="add-400-sku-reserved"),
+        pytest.param("S" * 129, 1, "add-400-sku-long", id="add-400-sku-long"),
     ],
 )
 def test_an_add_outside_the_limits_is_refused_and_changes_nothing(
@@ -228,9 +228,11 @@ def test_readiness_follows_redis_and_a_cart_is_never_read_as_missing(harness: Ha
     answered(call(harness, "GET", "/health/ready"), 200, "ready")
     harness.redis.stop()
     try:
-        assert probe(harness, "/health/ready", PROBE_TIMEOUT_S) not in {200}
+        ready = probe(harness, "/health/ready", PROBE_TIMEOUT_S)
+        assert ready != 200, f"ready, Redis down: answered {ready}, expected 503 or nothing"
         answered(call(harness, "GET", "/health"), 200, "health, Redis down")
-        assert probe(harness, f"/carts/{MISSING}", 20.0) not in {200, 404}
+        read = probe(harness, f"/carts/{MISSING}", 20.0)
+        assert read not in {200, 404}, f"GET, Redis down: answered {read}, expected an error"
     finally:
         harness.redis.start_again()
     answered(call(harness, "GET", "/health/ready"), 200, "ready, Redis back")
