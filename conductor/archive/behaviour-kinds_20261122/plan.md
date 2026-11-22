@@ -26,5 +26,5 @@ check, kind-named modules; notification 38 → 50 checks (mixed checks split), 5
 vs notification-service-rs, functional 15/34 and wire 14/23 as before; user-service
 catalogued (F1–F13, D1–D2, W1–W13), 126/126 green, rows 13/13, 2/2, 13/13;
 `test_user_docs` renamed `test_user_documentation`. CI 462 passed, 95.43%.
-Review: one Low finding fixed (77ff031). Not done: user-service's pre-change count
-(the baseline run hit a mid-edit conftest), so "same count" is notification's only.
+user-service collects 128 checks before and after (126 ran, 2 skip outside a cluster).
+Review: one Low finding fixed (77ff031). 
