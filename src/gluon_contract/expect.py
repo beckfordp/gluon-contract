@@ -49,7 +49,8 @@ def assert_same(actual: HttpResponse, captured: str, *, service: str) -> None:
 def assert_same_meaning(
     actual: HttpResponse, captured: str, fields: tuple[str, ...], *, service: str
 ) -> None:
-    """The status, and for a JSON list each item's `fields`, in order, as in the capture:
+    """The status, and the JSON body's `fields` (each item's, in order, for a list), as in
+    the capture:
     what a caller relies on (a functional check, docs/behaviours.md "Kinds of behaviour"),
     not the bytes, other fields or headers (wire).
 
@@ -67,12 +68,12 @@ def assert_same_meaning(
     except ValueError as error:
         raise AssertionError(f"{captured}: {error}") from error
 
-    def meaning(items: object) -> object:
-        if not isinstance(items, list):
-            return items
-        return [
-            {f: item.get(f) for f in fields} if isinstance(item, dict) else item for item in items
-        ]
+    def meaning(body: object) -> object:
+        if isinstance(body, dict):
+            return {f: body.get(f) for f in fields}
+        if isinstance(body, list):
+            return [meaning(item) for item in body]
+        return body
 
     if meaning(body) != meaning(expected.json()):
         raise AssertionError(

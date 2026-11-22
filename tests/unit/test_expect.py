@@ -90,6 +90,14 @@ def test_another_order_of_items_fails_showing_both() -> None:
         assert_same_meaning(response, "emails-customer", FIELDS, service=NOTIFICATION)
 
 
+def test_an_object_body_compares_its_fields_only() -> None:
+    """user-service's `users-200` is one object: its other fields don't count."""
+    captured = load_exchange("users-200", service="user-service").json()
+    body = {"userId": captured["userId"], "email": captured["email"], "extra": 1}
+    response = HttpResponse(200, (), json.dumps(body).encode())
+    assert_same_meaning(response, "users-200", ("userId", "email"), service="user-service")
+
+
 def test_another_status_fails_meaning_too() -> None:
     with pytest.raises(AssertionError, match="expected 200, got 404"):
         assert_same_meaning(NOT_FOUND, "emails-all", FIELDS, service=NOTIFICATION)
