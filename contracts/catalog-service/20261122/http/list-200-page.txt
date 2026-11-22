@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+Date: Sun, 22 Nov 2026 21:42:52 GMT
+Connection: keep-alive
+X-Total-Count: 3
+Content-Type: application/json
+Content-Length: 201
+
+[{"id":"5069048f-2c04-49ca-96e7-6d53c3a67979","name":"Logo Tee","description":"","priceCents":0,"sku":"SKU-TEE-002","createdAt":"2026-11-22T21:42:51.470557Z","updatedAt":"2026-11-22T21:42:51.470557Z"}]

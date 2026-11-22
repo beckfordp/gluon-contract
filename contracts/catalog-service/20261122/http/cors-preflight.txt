@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Date: Sun, 22 Nov 2026 21:42:52 GMT
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: PATCH, PUT, GET, POST, DELETE
+Access-Control-Allow-Headers: Content-Type
+Vary: Access-Control-Request-Method, Access-Control-Request-Headers
+Content-Length: 0
+

@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+Date: Sun, 22 Nov 2026 21:42:52 GMT
+Connection: keep-alive
+X-Total-Count: 4
+Content-Type: application/json
+Content-Length: 813
+
+[{"id":"bb34cbdd-662d-40df-82a1-004b2aa438da","name":"Cap","description":"d","priceCents":5,"sku":"SKU-CAP-003","createdAt":"2026-11-22T21:42:52.614468Z","updatedAt":"2026-11-22T21:42:52.614468Z"},{"id":"02d27b0b-d197-4b1d-b4e5-7257e79f1cd0","name":"Mug again","description":"d","priceCents":1,"sku":"SKU-MUG-001","createdAt":"2026-11-22T21:42:51.499576Z","updatedAt":"2026-11-22T21:42:51.499576Z"},{"id":"5069048f-2c04-49ca-96e7-6d53c3a67979","name":"Logo Tee","description":"","priceCents":0,"sku":"SKU-TEE-002","createdAt":"2026-11-22T21:42:51.470557Z","updatedAt":"2026-11-22T21:42:51.470557Z"},{"id":"cc3349fb-88e9-497d-a1b4-0982031a9162","name":"Classic Mug v3","description":"350ml","priceCents":1599,"sku":"SKU-MUG-001","createdAt":"2026-11-22T21:42:51.428527Z","updatedAt":"2026-11-22T21:42:51.744161Z"}]
