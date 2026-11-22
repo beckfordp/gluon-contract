@@ -41,3 +41,6 @@ notification-service check groups (sandbox, after RPN-8):
 
 Laptop:
 - RUST-5.4: (laptop) Cluster mode with the Rust service deployed — REST group against gluon-local, the real `user-events` topic
+
+- [~] **Track: catalog-service RED (gluon all-Rust Stage A)**
+  *Link: [./tracks/catalog-red_20261122/](./tracks/catalog-red_20261122/)*
