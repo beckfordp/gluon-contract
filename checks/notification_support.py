@@ -10,10 +10,11 @@ from datetime import UTC, datetime
 from typing import Any
 
 import psycopg
+from support import call
 
 from gluon_contract.capture import load_exchange
 from gluon_contract.harness import Harness
-from gluon_contract.http import HttpResponse, request
+from gluon_contract.http import HttpResponse
 from gluon_contract.notification_scenarios import Scenario
 from gluon_contract.sent_email import SentEmailRow
 
@@ -28,11 +29,6 @@ ORIGIN = {"Origin": "http://localhost:5173"}
 """gshop's dev origin, as CAPTURE.sh sends it."""
 
 type Db = psycopg.Connection[tuple[Any, ...]]
-
-
-def call(harness: Harness, method: str, path: str, **kwargs: Any) -> HttpResponse:
-    """One request to the service under test."""
-    return request(harness.base_url, method, path, **kwargs)
 
 
 def captured_text(captured: str) -> str:

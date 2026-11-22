@@ -55,3 +55,30 @@ def signed_up(target: Harness | str, email: str, **kwargs: Any) -> dict[str, Any
     assert response.status == 201, f"signup: {response.status} {response.text[:200]}"
     body: dict[str, Any] = response.json()
     return body
+
+
+def call(harness: Harness, method: str, path: str, **kwargs: Any) -> HttpResponse:
+    """One request to the service under test."""
+    return request(harness.base_url, method, path, **kwargs)
+
+
+def answered(response: HttpResponse, status: int, what: str) -> HttpResponse:
+    """`response`, when its status is `status`.
+
+    Raises:
+        AssertionError: "<what>: answered <status>, expected …" with the body
+            (verify-port's `--expect-red "answered 404"` matches it).
+    """
+    if response.status != status:
+        raise AssertionError(
+            f"{what}: answered {response.status}, expected {status}; body {response.body[:200]!r}"
+        )
+    return response
+
+
+def probe(harness: Harness, path: str, timeout_s: float) -> int | None:
+    """GET `path`'s status, or None when nothing answers within `timeout_s`."""
+    try:
+        return call(harness, "GET", path, timeout_s=timeout_s).status
+    except OSError:
+        return None

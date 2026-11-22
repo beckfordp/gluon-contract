@@ -17,23 +17,12 @@ from cart_support import (
     MISSING,
     ORIGIN,
     add,
-    answered,
-    call,
     captured_json,
     new_cart,
 )
-from support import JSON
+from support import JSON, answered, call, probe
 
 from gluon_contract.harness import Harness
-
-
-def probe(harness: Harness, path: str, timeout_s: float) -> int | None:
-    """GET `path`'s status, or None when nothing answers within `timeout_s`."""
-    try:
-        return call(harness, "GET", path, timeout_s=timeout_s).status
-    except OSError:
-        return None
-
 
 pytestmark = pytest.mark.service("cart-service")
 """cart-service's contract: deselected in a run for another service (RPN-3)."""

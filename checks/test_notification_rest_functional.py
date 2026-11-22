@@ -19,9 +19,9 @@ from notification_support import (
     ORIGIN,
     SERVICE,
     Db,
-    call,
     preflight,
 )
+from support import call
 
 from gluon_contract.capture import load_exchange
 from gluon_contract.expect import assert_same_meaning

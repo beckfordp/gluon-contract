@@ -20,10 +20,10 @@ from typing import Any
 import pytest
 from notification_support import (
     SERVICE,
-    call,
     captured_text,
     preflight,
 )
+from support import call
 
 from gluon_contract.capture import load_exchange
 from gluon_contract.expect import assert_same, assert_same_cors, assert_text_error

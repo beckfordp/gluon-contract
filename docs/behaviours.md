@@ -260,6 +260,33 @@ text errors, metrics, logs) are out of the bar and not catalogued yet.
 
 ## catalog-service (CATALOG)
 
+Catalogued in gluon all-Rust Stage A (catalog RED) from what calls it: gshop's
+`catalogClient.ts` (list, get), the admin catalogue, `seed-watches.sh` (create), us-01
+and us-28, and the cluster's readiness probe. Postgres is its store; Redis caches the
+list pages. Wire rows are out of the bar and not catalogued yet.
+
+### Functional
+
+| Id | Behaviour | Source | Reachable via | Met by |
+|---|---|---|---|---|
+| CATALOG-F1 | `POST /catalogs` answers 201 with the entry (id, name, description, priceCents, sku, createdAt = updatedAt); a sku already used is a new entry, not a conflict | seed-watches.sh; us-28; capture `contracts/catalog-service/20261122` `http/create-201*.txt` | `POST /catalogs` | catalog-service-rs |
+| CATALOG-F2 | A blank name, a negative price or a blank sku is 400 with its JSON reason; an undecodable body is 400 | capture `contracts/catalog-service/20261122` `http/create-400-*.txt`; Scala `CatalogRules` | `POST /catalogs` | catalog-service-rs |
+| CATALOG-F3 | `GET /catalogs/{id}` answers the entry; an id no entry has is 404 "Catalog not found"; a malformed id 400 | us-01 product page; gshop `catalogClient.ts`; capture `contracts/catalog-service/20261122` `http/get-*.txt` | `GET /catalogs/{id}` | catalog-service-rs |
+| CATALOG-F4 | `PATCH` and `PUT /catalogs/{id}` set name, description and priceCents (sku kept, updatedAt moves); the body is judged before the lookup; a missing entry 404 | admin catalogue; capture `contracts/catalog-service/20261122` `http/patch-*.txt`, `put-*.txt` | `PATCH`/`PUT /catalogs/{id}` | catalog-service-rs |
+| CATALOG-F5 | `DELETE /catalogs/{id}` is 204, then the entry is gone (404 on read and on a second delete) | capture `contracts/catalog-service/20261122` `http/delete-*.txt` | `DELETE /catalogs/{id}` | catalog-service-rs |
+| CATALOG-F6 | `GET /catalogs` pages newest first (ties by id) with `X-Total-Count` the true total; limit 20 and offset 0 by default; past the end `[]` with the total | us-01 @US-1.1 browse; gshop `catalogClient.ts`; capture `contracts/catalog-service/20261122` `http/list-200*.txt` | `GET /catalogs` | catalog-service-rs |
+| CATALOG-F7 | A limit outside 1–100 or a negative offset is 400 "Invalid pagination parameters"; a non-numeric one 400 | capture `contracts/catalog-service/20261122` `http/list-400-*.txt` | `GET /catalogs?limit&offset` | catalog-service-rs |
+| CATALOG-F8 | Each page is cached in Redis at `catalog-list:<limit>:<offset>` as `{"catalogs","total"}` for 60 s, with no invalidation on write: a write isn't seen in a cached page until the entry goes, then it is | US-1.2; capture `contracts/catalog-service/20261122` `redis-*.txt`, `http/list-200-cached-stale.txt`, `list-200-after-expiry.txt` | Redis, then `GET /catalogs` | catalog-service-rs |
+| CATALOG-F9 | Readiness follows Postgres only: Redis down, still ready and the list answered from Postgres; Postgres down, not ready within the probe and reads 500 | the cluster's readiness probe; Scala `HealthRoutes`, `CatalogRoutes` ("falls back to Postgres if Redis fails"; its client hangs instead: capture `contracts/catalog-service/20261122` `http/list-200-redis-down.txt`, all-Rust decision A10) | `/health/ready`, `GET /catalogs` | catalog-service-rs |
+| CATALOG-F10 | gshop's origin may call it from the browser: the preflight allows PATCH with Content-Type; `X-Total-Count` is exposed | gshop (another origin); capture `contracts/catalog-service/20261122` `http/cors-*.txt` | `OPTIONS`, any route with `Origin` | catalog-service-rs |
+
+### Docs
+
+| Id | Behaviour | Source | Reachable via | Met by |
+|---|---|---|---|---|
+| CATALOG-D1 | Swagger UI at `/docs/` loads `/docs/docs.yaml`, OpenAPI 3 describing exactly the Scala service's operations | Stage A decisions (D1); capture `contracts/catalog-service/20261122` `openapi.yaml` | `GET /docs/`, `/docs/docs.yaml` | catalog-service-rs |
+| CATALOG-D2 | `/docs/asyncapi.json` is an AsyncAPI 3 document with no channels; its page at `/docs/asyncapi/` says the service publishes and consumes nothing | Stage A decisions (D2); the Scala service serves none (capture `contracts/catalog-service/20261122` `http/asyncapi-*.txt`: 404; all-Rust decision A6) | `GET /docs/asyncapi.json`, `/docs/asyncapi/` | catalog-service-rs |
+
 ## inventory-service (INV)
 
 ## fulfilment-service (FUL)

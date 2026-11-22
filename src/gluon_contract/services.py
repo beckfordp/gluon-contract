@@ -92,6 +92,9 @@ PROFILES = (
     # Its carts live in Redis only (no Postgres: the POSTGRES_* it is given go unread);
     # called by gshop alone (all-Rust Stage A, cart).
     ServiceProfile(name="cart-service", redis=True, postgres=False),
+    # Postgres is its store; Redis caches the list pages (US-1.2). No Kafka, no calls
+    # (all-Rust Stage A, catalog).
+    ServiceProfile(name="catalog-service", redis=True),
 )
 
 KNOWN_SERVICES = tuple(known.name for known in PROFILES)

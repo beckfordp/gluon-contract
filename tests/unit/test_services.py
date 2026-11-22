@@ -55,7 +55,12 @@ def test_notification_service_calls_user_service_and_order_service() -> None:
 
 def test_the_known_services_are_the_profiled_ones() -> None:
     """In the order the ports began; a run names one (there is no default)."""
-    assert KNOWN_SERVICES == ("user-service", "notification-service", "cart-service")
+    assert KNOWN_SERVICES == (
+        "user-service",
+        "notification-service",
+        "cart-service",
+        "catalog-service",
+    )
 
 
 def test_a_service_without_a_profile_is_an_error_naming_the_known_ones() -> None:

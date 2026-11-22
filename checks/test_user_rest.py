@@ -31,7 +31,7 @@ cluster mode too: these need only the service's API (RUST-5.4)."""
 SERVICE = "user-service"
 
 
-def call(
+def send(
     harness: Harness,
     method: str,
     path: str,
@@ -87,7 +87,7 @@ def test_signup_trims_and_lower_cases_the_email(harness: Harness) -> None:
     """
     local = uuid.uuid4().hex[:12]
     user_id = signup(harness, f"  ÄDA.{local}@Example.COM ").json()["userId"]
-    assert call(harness, "GET", f"/users/{user_id}").json()["email"] == f"äda.{local}@example.com"
+    assert send(harness, "GET", f"/users/{user_id}").json()["email"] == f"äda.{local}@example.com"
 
 
 @pytest.mark.behaviour("USER-F3")
@@ -144,7 +144,7 @@ def test_only_ascii_whitespace_is_trimmed_from_an_email(harness: Harness) -> Non
     assert nbsp.status == 201, nbsp.text
     assert signup(harness, email).status == 201
     assert (
-        call(harness, "GET", f"/users/{nbsp.json()['userId']}").json()["email"] == "\u00a0" + email
+        send(harness, "GET", f"/users/{nbsp.json()['userId']}").json()["email"] == "\u00a0" + email
     )
 
 
@@ -156,7 +156,7 @@ def test_signup_does_not_check_the_content_type(harness: Harness, content_type: 
     Source: capture http/signup-text-plain.txt and http/signup-no-content-type.txt (both 201).
     """
     headers = {} if content_type is None else {"Content-Type": content_type}
-    response = call(
+    response = send(
         harness,
         "POST",
         "/auth/signup",
@@ -184,7 +184,7 @@ def test_an_undecodable_signup_body_is_a_plain_text_400(
     Source: capture http/<captured>.txt; the user's 2026-11-09 decision on the prefix.
     """
     assert load_exchange(captured, service=SERVICE).text.startswith("Invalid value for: body (")
-    response = call(harness, "POST", "/auth/signup", body=body, headers=JSON)
+    response = send(harness, "POST", "/auth/signup", body=body, headers=JSON)
     assert_text_error(response, 400, "Invalid value for: body (", prefix=True)
 
 
@@ -195,7 +195,7 @@ def test_signup_with_the_wrong_method_is_405(harness: Harness) -> None:
     Source: capture http/signup-wrong-method.txt.
     """
     assert_text_error(
-        call(harness, "GET", "/auth/signup"),
+        send(harness, "GET", "/auth/signup"),
         405,
         load_exchange("signup-wrong-method", service=SERVICE).text,
     )
@@ -269,7 +269,7 @@ def test_an_undecodable_login_body_is_a_plain_text_400(harness: Harness) -> None
 
     Source: capture http/login-malformed-json.txt.
     """
-    response = call(harness, "POST", "/auth/login", body=b"{not json", headers=JSON)
+    response = send(harness, "POST", "/auth/login", body=b"{not json", headers=JSON)
     assert_text_error(response, 400, "Invalid value for: body (", prefix=True)
 
 
@@ -287,7 +287,7 @@ def test_get_user_returns_id_email_and_creation_instant(
     """
     email = new_email()
     user_id = signup(harness, email).json()["userId"]
-    response = call(harness, "GET", f"/users/{user_id}")
+    response = send(harness, "GET", f"/users/{user_id}")
     expected = load_exchange("users-200", service=SERVICE)
     assert (response.status, response.header("Content-Type")) == (
         200,
@@ -305,7 +305,7 @@ def test_an_uppercase_id_is_answered_in_lower_case(harness: Harness) -> None:
     Source: capture http/users-200-uppercase-id.txt.
     """
     user_id = signup(harness, new_email()).json()["userId"]
-    response = call(harness, "GET", f"/users/{user_id.upper()}")
+    response = send(harness, "GET", f"/users/{user_id.upper()}")
     assert response.status == 200
     assert response.json()["userId"] == user_id
 
@@ -317,7 +317,7 @@ def test_an_unknown_user_is_404(harness: Harness) -> None:
     Source: capture http/users-404.txt.
     """
     assert_same(
-        call(harness, "GET", "/users/00000000-0000-0000-0000-000000000000"),
+        send(harness, "GET", "/users/00000000-0000-0000-0000-000000000000"),
         "users-404",
         service=SERVICE,
     )
@@ -329,7 +329,7 @@ def test_a_malformed_user_id_is_a_plain_text_400(harness: Harness) -> None:
 
     Source: capture http/users-400-malformed.txt.
     """
-    response = call(harness, "GET", "/users/not-a-uuid")
+    response = send(harness, "GET", "/users/not-a-uuid")
     assert_text_error(response, 400, load_exchange("users-400-malformed", service=SERVICE).text)
 
 
@@ -358,7 +358,7 @@ def test_a_user_id_parses_as_java_uuid_fromstring_does(
     against the JDK; capture http/users-404.txt and users-400-malformed.txt for
     the two answers. Implicit behaviour (RUST-1.9).
     """
-    response = call(harness, "GET", f"/users/{path_id}")
+    response = send(harness, "GET", f"/users/{path_id}")
     if status == 404:
         assert_same(response, "users-404", service=SERVICE)
     else:
@@ -371,7 +371,7 @@ def test_a_user_with_the_wrong_method_is_405(harness: Harness) -> None:
 
     Source: capture http/users-wrong-method.txt.
     """
-    response = call(harness, "DELETE", "/users/00000000-0000-0000-0000-000000000000")
+    response = send(harness, "DELETE", "/users/00000000-0000-0000-0000-000000000000")
     assert_text_error(response, 405, load_exchange("users-wrong-method", service=SERVICE).text)
 
 
@@ -385,7 +385,7 @@ def test_an_unknown_path_is_a_plain_text_404(harness: Harness) -> None:
     Source: capture http/unknown-path.txt.
     """
     assert_text_error(
-        call(harness, "GET", "/no-such-path"),
+        send(harness, "GET", "/no-such-path"),
         404,
         load_exchange("unknown-path", service=SERVICE).text,
     )
@@ -397,7 +397,7 @@ def test_a_cors_preflight_is_answered_as_captured(harness: Harness) -> None:
 
     Source: capture http/cors-preflight.txt (header lists compared as sets).
     """
-    response = call(
+    response = send(
         harness,
         "OPTIONS",
         "/auth/signup",
@@ -417,7 +417,7 @@ def test_a_cross_origin_request_gets_the_cors_response_headers(harness: Harness)
 
     Source: capture http/cors-simple.txt.
     """
-    response = call(
+    response = send(
         harness,
         "POST",
         "/auth/login",
@@ -434,7 +434,7 @@ def test_health_endpoints_answer_200_with_no_body(harness: Harness, path: str) -
 
     Source: capture http/health.txt and http/health-ready.txt.
     """
-    response = call(harness, "GET", path)
+    response = send(harness, "GET", path)
     assert (response.status, response.body, response.header("Content-Type")) == (200, b"", None)
 
 
@@ -448,11 +448,11 @@ def test_readiness_is_503_while_postgres_is_down(harness: Harness) -> None:
     """
     harness.postgres.stop()
     try:
-        assert call(harness, "GET", "/health/ready").status == 503
-        assert call(harness, "GET", "/health").status == 200
+        assert send(harness, "GET", "/health/ready").status == 503
+        assert send(harness, "GET", "/health").status == 200
     finally:
         harness.postgres.start()
     deadline = time.monotonic() + 30
-    while call(harness, "GET", "/health/ready").status != 200:
+    while send(harness, "GET", "/health/ready").status != 200:
         assert time.monotonic() < deadline, "not ready again 30 s after Postgres came back"
         time.sleep(0.2)
