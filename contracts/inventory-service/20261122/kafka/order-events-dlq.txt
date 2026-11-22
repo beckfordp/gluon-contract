@@ -1,0 +1,3 @@
+NO_HEADERS	k-bad	{not json
+NO_HEADERS	k-bad-id	{"eventId":"e0000000-0000-4000-8000-000000000009","eventType":"OrderCancelled","timestamp":"2026-11-22T10:00:00Z","source":"capture","correlationId":"c-9","payload":{"orderId":"nope","customerId":"7c9e6679-7425-40de-944b-e07fc1f90ae7","timestamp":"2026-11-22T10:00:00Z","reason":"customer"}}
+NO_HEADERS	k-bad-payload	{"eventId":"e0000000-0000-4000-8000-000000000010","eventType":"OrderCancelled","timestamp":"2026-11-22T10:00:00Z","source":"capture","correlationId":"c-10","payload":{"customerId":"c"}}

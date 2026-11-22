@@ -1,0 +1,847 @@
+openapi: 3.1.0
+info:
+  title: Inventory Service
+  version: '1.0'
+paths:
+  /inventorys/order-reservations:
+    get:
+      tags:
+      - order-reservations
+      summary: List the reservation ledger
+      description: Admin read of every reservation line, optionally filtered by orderId
+        (UUID) and status (`active`/`released`/`shipped`). Returns ledger rows in
+        order/line order. Read-only; no event is published.
+      operationId: getInventorysOrder-reservations
+      parameters:
+      - name: orderId
+        in: query
+        description: Only this order's ledger rows; must be a UUID.
+        required: false
+        schema:
+          type: string
+        example: 5c1d9e2f-8b3a-4c7d-9e0f-2a1b3c4d5e6f
+      - name: status
+        in: query
+        description: Only `active`, `released` or `shipped` rows.
+        required: false
+        schema:
+          type: string
+        example: active
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReservationLedgerEntryResponse'
+        '400':
+          description: Invalid filter value.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: status must be active, released or shipped
+    post:
+      tags:
+      - order-reservations
+      summary: Reserve stock for an order
+      description: All-or-nothing bulk reservation, idempotent per `orderId`. Validates
+        the body (UUIDs, non-empty `items`, positive `quantity`, no duplicate `orderItemId`)
+        → 400. Reserves every line in one transaction, summing demand per SKU in `Long`,
+        or reserves nothing and returns 409 listing every failed line. An order that
+        still holds active lines returns its original lines and reserves nothing more
+        (201); a released order returns 409 rather than reporting stock it no longer
+        holds. No event is published.
+      operationId: postInventorysOrder-reservations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReserveOrderRequest'
+            example:
+              orderId: 5c1d9e2f-8b3a-4c7d-9e0f-2a1b3c4d5e6f
+              items:
+              - orderItemId: a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+                sku: watch-rolex-submariner
+                quantity: 2
+        required: true
+      responses:
+        '201':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderReservationResponse'
+              example:
+                orderId: 5c1d9e2f-8b3a-4c7d-9e0f-2a1b3c4d5e6f
+                items:
+                - orderItemId: a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+                  sku: watch-rolex-submariner
+                  quantity: 2
+        '400':
+          description: 'The reservation body failed validation: `orderId` or an `orderItemId`
+            isn''t a UUID, `items` is empty, a line''s `quantity` is not positive,
+            or an `orderItemId` repeats.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: orderId must be a UUID
+        '409':
+          description: The order's reservation was already released or shipped; stock
+            is not held.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - $ref: '#/components/schemas/ErrorResponse'
+                - $ref: '#/components/schemas/ReservationRejectedResponse'
+              example:
+                error: Order reservation already released or shipped
+  /inventorys/order-reservations/{orderId}/release:
+    post:
+      tags:
+      - order-reservations
+      summary: Release an order's reservation
+      description: 'Returns every active line to `quantityAvailable` and marks its
+        ledger lines released. Always 204: unknown, already-released or non-UUID `orderId`
+        holds nothing, so compensation is safe to retry. No event is published.'
+      operationId: postInventorysOrder-reservationsOrderidRelease
+      parameters:
+      - name: orderId
+        in: path
+        description: Order id; any string is accepted and a non-UUID is a no-op.
+        required: true
+        schema:
+          type: string
+        example: 5c1d9e2f-8b3a-4c7d-9e0f-2a1b3c4d5e6f
+      responses:
+        '204':
+          description: ''
+  /inventorys:
+    get:
+      tags:
+      - inventorys
+      summary: List inventory
+      description: Stock records ordered by SKU. Optional exact `sku` filter; an unknown
+        filter returns `[]`. Never 404s.
+      operationId: getInventorys
+      parameters:
+      - name: sku
+        in: query
+        description: Exact SKU to filter by.
+        required: false
+        schema:
+          type: string
+        example: watch-rolex-submariner
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/InventoryResponse'
+              example:
+              - id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                sku: watch-rolex-submariner
+                quantityAvailable: 25
+                quantityReserved: 3
+                createdAt: '2026-11-01T12:00:00Z'
+                updatedAt: '2026-11-01T12:05:00Z'
+    post:
+      tags:
+      - inventorys
+      summary: Create inventory
+      description: 'Creates a stock record for a SKU; `quantityReserved` starts at
+        0. Body is validated first: blank `sku` or a negative quantity → 400. SKU
+        is unique: an existing SKU → 409. Not idempotent — each successful call creates
+        a new record.'
+      operationId: postInventorys
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateInventoryRequest'
+            example:
+              sku: watch-rolex-submariner
+              quantityAvailable: 25
+        required: true
+      responses:
+        '201':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                sku: watch-rolex-submariner
+                quantityAvailable: 25
+                quantityReserved: 3
+                createdAt: '2026-11-01T12:00:00Z'
+                updatedAt: '2026-11-01T12:05:00Z'
+        '400':
+          description: 'The body failed validation: a blank `sku` (create only) or
+            a negative `quantityAvailable`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: quantityAvailable must not be negative
+        '409':
+          description: A stock record already exists for this SKU.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Inventory already exists for this sku
+  /inventorys/{id}:
+    get:
+      tags:
+      - inventorys
+      summary: Get inventory
+      description: One stock record by id. 404 for an unknown id; a malformed UUID
+        is rejected by the path decoder as 400.
+      operationId: getInventorysId
+      parameters:
+      - name: id
+        in: path
+        description: Inventory record id (UUID).
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                sku: watch-rolex-submariner
+                quantityAvailable: 25
+                quantityReserved: 3
+                createdAt: '2026-11-01T12:00:00Z'
+                updatedAt: '2026-11-01T12:05:00Z'
+        '404':
+          description: No inventory record with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Inventory not found
+    put:
+      tags:
+      - inventorys
+      summary: Update inventory (replace)
+      description: Same as PATCH — sets `quantityAvailable` only; kept for PUT clients.
+      operationId: putInventorysId
+      parameters:
+      - name: id
+        in: path
+        description: Inventory record id (UUID).
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateInventoryRequest'
+            example:
+              quantityAvailable: 25
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                sku: watch-rolex-submariner
+                quantityAvailable: 25
+                quantityReserved: 3
+                createdAt: '2026-11-01T12:00:00Z'
+                updatedAt: '2026-11-01T12:05:00Z'
+        '400':
+          description: 'The body failed validation: a blank `sku` (create only) or
+            a negative `quantityAvailable`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: quantityAvailable must not be negative
+        '404':
+          description: No inventory record with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Inventory not found
+    delete:
+      tags:
+      - inventorys
+      summary: Delete inventory
+      description: Hard-deletes the record; repeat → 404. Past reservation ledger
+        lines for the SKU are left untouched.
+      operationId: deleteInventorysId
+      parameters:
+      - name: id
+        in: path
+        description: Inventory record id (UUID).
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      responses:
+        '204':
+          description: ''
+        '404':
+          description: No inventory record with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Inventory not found
+    patch:
+      tags:
+      - inventorys
+      summary: Update inventory
+      description: Sets `quantityAvailable`. Idempotent. `quantityReserved` is changed
+        only by reserve, release and ship on the `order_reservations` ledger; a sent
+        value is ignored. Body is checked first (400), then existence (404).
+      operationId: patchInventorysId
+      parameters:
+      - name: id
+        in: path
+        description: Inventory record id (UUID).
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateInventoryRequest'
+            example:
+              quantityAvailable: 25
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                sku: watch-rolex-submariner
+                quantityAvailable: 25
+                quantityReserved: 3
+                createdAt: '2026-11-01T12:00:00Z'
+                updatedAt: '2026-11-01T12:05:00Z'
+        '400':
+          description: 'The body failed validation: a blank `sku` (create only) or
+            a negative `quantityAvailable`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: quantityAvailable must not be negative
+        '404':
+          description: No inventory record with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Inventory not found
+  /reconciliations:
+    get:
+      tags:
+      - reconciliations
+      summary: List reconciliation flags
+      description: The manual-reconciliation queue, newest first. Both filters are
+        optional and ANDed; an unknown status → 400 and a malformed orderId returns
+        an empty list. Unauthenticated local/demo read (ADM-4).
+      operationId: getReconciliations
+      parameters:
+      - name: status
+        in: query
+        description: 'open or resolved (default: both).'
+        required: false
+        schema:
+          type: string
+        example: open
+      - name: orderId
+        in: query
+        description: Only this order's flag.
+        required: false
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReconciliationResponse'
+              example:
+              - orderId: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                reason: dispatch_after_release
+                status: open
+                createdAt: '2026-11-02T10:15:30Z'
+        '400':
+          description: Only `resolved` is accepted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'Invalid reconciliation status: ''open'''
+  /reconciliations/{orderId}:
+    patch:
+      tags:
+      - reconciliations
+      summary: Resolve a reconciliation flag
+      description: 'Marks an open flag resolved, recording the operator id from the
+        token, an optional note and the timestamp. The first resolver wins: a repeat
+        is an idempotent 200 and never overwrites the original. 401 without a valid
+        token, 404 when no flag exists.'
+      operationId: patchReconciliationsOrderid
+      parameters:
+      - name: orderId
+        in: path
+        description: Order id (UUID) whose flag to resolve.
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      - name: Authorization
+        in: header
+        description: 'Dev operator token: `Bearer <token>` (ADR 0024/0026).'
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveReconciliationRequest'
+            example:
+              status: resolved
+              note: Checked stock
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconciliationResponse'
+              example:
+                orderId: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                reason: dispatch_after_release
+                status: open
+                createdAt: '2026-11-02T10:15:30Z'
+        '400':
+          description: Only `resolved` is accepted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'Invalid reconciliation status: ''open'''
+        '401':
+          description: The dev operator token is absent, malformed or does not match.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Invalid operator token
+        '404':
+          description: No flag for this order.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Reconciliation flag not found
+  /health:
+    get:
+      tags:
+      - health
+      summary: Liveness check
+      description: 200 while the process is up.
+      operationId: getHealth
+      responses:
+        '200':
+          description: ''
+  /health/ready:
+    get:
+      tags:
+      - health
+      summary: Readiness check
+      description: 200 when Postgres answers a ping, else 503.
+      operationId: getHealthReady
+      responses:
+        '200':
+          description: ''
+        '503':
+          description: Postgres didn't answer a ping.
+components:
+  schemas:
+    CreateInventoryRequest:
+      title: CreateInventoryRequest
+      description: A new stock record to create.
+      type: object
+      required:
+      - sku
+      - quantityAvailable
+      properties:
+        sku:
+          description: Unique stock-keeping unit code.
+          examples:
+          - watch-rolex-submariner
+          type: string
+        quantityAvailable:
+          description: Units currently available, >= 0.
+          examples:
+          - 25
+          type: integer
+          format: int32
+    ErrorResponse:
+      title: ErrorResponse
+      description: Error body.
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          description: Human-readable reason.
+          examples:
+          - Inventory not found
+          type: string
+    InventoryResponse:
+      title: InventoryResponse
+      description: A stock record.
+      type: object
+      required:
+      - id
+      - sku
+      - quantityAvailable
+      - quantityReserved
+      - createdAt
+      - updatedAt
+      properties:
+        id:
+          description: Inventory record id (UUID).
+          examples:
+          - 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+          type: string
+        sku:
+          description: Unique stock-keeping unit code.
+          examples:
+          - watch-rolex-submariner
+          type: string
+        quantityAvailable:
+          description: Units currently available.
+          examples:
+          - 25
+          type: integer
+          format: int32
+        quantityReserved:
+          description: Units held by active reservations.
+          examples:
+          - 3
+          type: integer
+          format: int32
+        createdAt:
+          description: UTC creation timestamp.
+          examples:
+          - '2026-11-01T12:00:00Z'
+          type: string
+          format: date-time
+        updatedAt:
+          description: UTC last-update timestamp.
+          examples:
+          - '2026-11-01T12:05:00Z'
+          type: string
+          format: date-time
+    OrderReservationResponse:
+      title: OrderReservationResponse
+      description: The lines the order now holds.
+      type: object
+      required:
+      - orderId
+      properties:
+        orderId:
+          description: Order id (UUID).
+          examples:
+          - 5c1d9e2f-8b3a-4c7d-9e0f-2a1b3c4d5e6f
+          type: string
+        items:
+          description: Every line the order now holds.
+          type: array
+          items:
+            $ref: '#/components/schemas/ReservationLineResponse'
+    ReconciliationResponse:
+      title: ReconciliationResponse
+      description: One manual-reconciliation flag and its resolution state.
+      type: object
+      required:
+      - orderId
+      - reason
+      - status
+      - createdAt
+      properties:
+        orderId:
+          description: Order the flag belongs to.
+          examples:
+          - 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+          type: string
+        reason:
+          description: Why manual reconciliation is needed.
+          examples:
+          - dispatch_after_release
+          type: string
+        status:
+          description: open or resolved.
+          examples:
+          - open
+          type: string
+        createdAt:
+          description: When the flag was recorded.
+          type: string
+          format: date-time
+        operatorId:
+          description: Operator who resolved it, when resolved.
+          type: string
+        note:
+          description: Operator's note, when supplied.
+          type: string
+        resolvedAt:
+          description: When it was resolved.
+          type: string
+          format: date-time
+    ReservationFailureResponse:
+      title: ReservationFailureResponse
+      description: A line that couldn't be reserved.
+      type: object
+      required:
+      - orderItemId
+      - sku
+      - reason
+      properties:
+        orderItemId:
+          description: Failed line id (UUID).
+          examples:
+          - a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+          type: string
+        sku:
+          description: SKU that could not be reserved.
+          examples:
+          - watch-rolex-submariner
+          type: string
+        reason:
+          description: '`insufficient_stock` (summed demand exceeds available) or
+            `unknown_sku` (no stock record).'
+          examples:
+          - insufficient_stock
+          type: string
+    ReservationLedgerEntryResponse:
+      title: ReservationLedgerEntryResponse
+      description: One persisted reservation-ledger row.
+      type: object
+      required:
+      - orderId
+      - orderItemId
+      - lineNo
+      - sku
+      - quantity
+      - status
+      - reservedAt
+      properties:
+        orderId:
+          description: Order id (UUID).
+          examples:
+          - 5c1d9e2f-8b3a-4c7d-9e0f-2a1b3c4d5e6f
+          type: string
+        orderItemId:
+          description: order-service line id (UUID).
+          examples:
+          - a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+          type: string
+        lineNo:
+          description: Request position within the order.
+          examples:
+          - 1
+          type: integer
+          format: int32
+        sku:
+          description: SKU held.
+          examples:
+          - watch-rolex-submariner
+          type: string
+        quantity:
+          description: Units held.
+          examples:
+          - 2
+          type: integer
+          format: int32
+        status:
+          description: '`active` or `released`.'
+          examples:
+          - active
+          type: string
+        reservedAt:
+          description: When the line was reserved (ISO-8601 instant).
+          examples:
+          - '2026-11-02T10:00:00Z'
+          type: string
+          format: date-time
+        releasedAt:
+          description: When the line was released, if it was (ISO-8601 instant).
+          examples:
+          - '2026-11-02T10:05:00Z'
+          type: string
+          format: date-time
+    ReservationLineResponse:
+      title: ReservationLineResponse
+      description: One successfully reserved line.
+      type: object
+      required:
+      - orderItemId
+      - sku
+      - quantity
+      properties:
+        orderItemId:
+          description: order-service line id (UUID).
+          examples:
+          - a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+          type: string
+        sku:
+          description: SKU held.
+          examples:
+          - watch-rolex-submariner
+          type: string
+        quantity:
+          description: Units held.
+          examples:
+          - 2
+          type: integer
+          format: int32
+    ReservationRejectedResponse:
+      title: ReservationRejectedResponse
+      description: Error body for lines that couldn't be reserved.
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          description: Human-readable summary; always `Insufficient stock`.
+          examples:
+          - Insufficient stock
+          type: string
+        failures:
+          description: Every failed line, in request order.
+          type: array
+          items:
+            $ref: '#/components/schemas/ReservationFailureResponse'
+    ReserveOrderItemRequest:
+      title: ReserveOrderItemRequest
+      description: One line to reserve.
+      type: object
+      required:
+      - orderItemId
+      - sku
+      - quantity
+      properties:
+        orderItemId:
+          description: order-service line id (UUID).
+          examples:
+          - a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+          type: string
+        sku:
+          description: SKU to reserve.
+          examples:
+          - watch-rolex-submariner
+          type: string
+        quantity:
+          description: Units to reserve, > 0.
+          examples:
+          - 2
+          type: integer
+          format: int32
+    ReserveOrderRequest:
+      title: ReserveOrderRequest
+      description: A bulk stock reservation for one order.
+      type: object
+      required:
+      - orderId
+      properties:
+        orderId:
+          description: Order id (UUID); the idempotency key.
+          examples:
+          - 5c1d9e2f-8b3a-4c7d-9e0f-2a1b3c4d5e6f
+          type: string
+        items:
+          description: Lines to reserve, at least one; all-or-nothing.
+          type: array
+          items:
+            $ref: '#/components/schemas/ReserveOrderItemRequest'
+    ResolveReconciliationRequest:
+      title: ResolveReconciliationRequest
+      description: Resolve a reconciliation flag.
+      type: object
+      required:
+      - status
+      properties:
+        status:
+          description: Only `resolved` is accepted (ADM-4).
+          examples:
+          - resolved
+          type: string
+        note:
+          description: Optional operator note explaining the resolution.
+          examples:
+          - Checked stock manually
+          type: string
+    UpdateInventoryRequest:
+      title: UpdateInventoryRequest
+      description: A stock update. `quantityReserved` is owned by the reservation
+        ledger; a sent value is ignored.
+      type: object
+      required:
+      - quantityAvailable
+      properties:
+        quantityAvailable:
+          description: Units currently available, >= 0.
+          examples:
+          - 25
+          type: integer
+          format: int32

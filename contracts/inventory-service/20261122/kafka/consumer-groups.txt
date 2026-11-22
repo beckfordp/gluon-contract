@@ -1,0 +1,4 @@
+GROUP TOPIC PARTITION CURRENT-OFFSET LOG-END-OFFSET
+GROUP TOPIC PARTITION CURRENT-OFFSET LOG-END-OFFSET
+inventory-service-fulfilment-events fulfilment-events 0 8 8
+inventory-service-order-events order-events 0 6 6

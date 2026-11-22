@@ -1,0 +1,7 @@
+HTTP/1.1 409 Conflict
+Date: Sun, 22 Nov 2026 23:48:13 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 241
+
+{"error":"Insufficient stock","failures":[{"orderItemId":"00000000-0000-4000-9000-000000000003","sku":"SKU-B","reason":"insufficient_stock"},{"orderItemId":"00000000-0000-4000-9000-000000000004","sku":"SKU-B","reason":"insufficient_stock"}]}

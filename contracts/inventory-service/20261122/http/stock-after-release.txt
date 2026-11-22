@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Date: Sun, 22 Nov 2026 23:48:14 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 376
+
+[{"id":"1c3fa7f8-0941-4ac3-b693-8b1f868f876c","sku":"SKU-A","quantityAvailable":10,"quantityReserved":0,"createdAt":"2026-11-22T23:48:12.996255Z","updatedAt":"2026-11-22T23:48:14.099060Z"},{"id":"a288c874-6427-4054-b6a6-ad8c67f33af6","sku":"SKU-B","quantityAvailable":3,"quantityReserved":0,"createdAt":"2026-11-22T23:48:13.041148Z","updatedAt":"2026-11-22T23:48:14.099060Z"}]

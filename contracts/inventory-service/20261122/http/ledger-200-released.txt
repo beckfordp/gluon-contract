@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Date: Sun, 22 Nov 2026 23:48:14 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 497
+
+[{"orderId":"00000000-0000-4000-8000-000000000001","orderItemId":"00000000-0000-4000-9000-000000000001","lineNo":0,"sku":"SKU-A","quantity":4,"status":"released","reservedAt":"2026-11-22T23:48:13.589049Z","releasedAt":"2026-11-22T23:48:14.099060Z"},{"orderId":"00000000-0000-4000-8000-000000000001","orderItemId":"00000000-0000-4000-9000-000000000002","lineNo":1,"sku":"SKU-B","quantity":1,"status":"released","reservedAt":"2026-11-22T23:48:13.589049Z","releasedAt":"2026-11-22T23:48:14.099060Z"}]

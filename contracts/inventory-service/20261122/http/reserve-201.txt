@@ -1,0 +1,7 @@
+HTTP/1.1 201 Created
+Date: Sun, 22 Nov 2026 23:48:13 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 224
+
+{"orderId":"00000000-0000-4000-8000-000000000001","items":[{"orderItemId":"00000000-0000-4000-9000-000000000001","sku":"SKU-A","quantity":4},{"orderItemId":"00000000-0000-4000-9000-000000000002","sku":"SKU-B","quantity":1}]}

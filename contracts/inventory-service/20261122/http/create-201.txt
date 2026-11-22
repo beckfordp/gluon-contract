@@ -1,0 +1,7 @@
+HTTP/1.1 201 Created
+Date: Sun, 22 Nov 2026 23:48:13 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 187
+
+{"id":"1c3fa7f8-0941-4ac3-b693-8b1f868f876c","sku":"SKU-A","quantityAvailable":10,"quantityReserved":0,"createdAt":"2026-11-22T23:48:12.996255Z","updatedAt":"2026-11-22T23:48:12.996255Z"}

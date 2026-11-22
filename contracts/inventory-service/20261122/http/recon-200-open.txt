@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Date: Sun, 22 Nov 2026 23:49:00 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 382
+
+[{"orderId":"00000000-0000-4000-8000-000000000006","reason":"cancel_after_dispatch","status":"open","createdAt":"2026-11-22T23:48:27.340659Z","operatorId":null,"note":null,"resolvedAt":null},{"orderId":"00000000-0000-4000-8000-000000000007","reason":"dispatch_after_release","status":"open","createdAt":"2026-11-22T23:48:18.104645Z","operatorId":null,"note":null,"resolvedAt":null}]

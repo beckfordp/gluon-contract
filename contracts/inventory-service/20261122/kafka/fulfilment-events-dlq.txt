@@ -1,0 +1,2 @@
+NO_HEADERS	k-bad	{not json
+NO_HEADERS	k-bad-id	{"eventId":"e0000000-0000-4000-8000-000000000012","eventType":"DispatchConfirmed","timestamp":"2026-11-22T10:00:00Z","source":"capture","correlationId":"c-12","payload":{"orderId":"nope","trackingNo":"TRK-12"}}
