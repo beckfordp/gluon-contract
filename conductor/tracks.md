@@ -6,6 +6,9 @@ This file tracks all major tracks for the project.
 
 ## Tracks
 
+- [x] **Track: Harness stubs answer writes (gluon all-Rust Stage A P0.3)**
+  *Link: [./tracks/stub-writes_20261122/](./tracks/stub-writes_20261122/)*
+
 
 ---
 
