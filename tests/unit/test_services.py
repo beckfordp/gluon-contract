@@ -60,6 +60,7 @@ def test_the_known_services_are_the_profiled_ones() -> None:
         "notification-service",
         "cart-service",
         "catalog-service",
+        "inventory-service",
     )
 
 

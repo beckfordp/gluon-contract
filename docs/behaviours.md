@@ -289,6 +289,42 @@ list pages. Wire rows are out of the bar and not catalogued yet.
 
 ## inventory-service (INV)
 
+Catalogued in gluon all-Rust Stage A (inventory RED) from what calls it: order-service's
+`InventoryClient` (reserve, release), the admin screens (`adminClient.ts`: stock, ledger,
+reconciliations), gshop's `inventoryClient.ts`, `seed-demo-data` (create), and the
+cluster's readiness probe; and what it consumes: `order-events` and `fulfilment-events`.
+Postgres is its store. Wire rows are out of the bar and not catalogued yet.
+
+### Functional
+
+| Id | Behaviour | Source | Reachable via | Met by |
+|---|---|---|---|---|
+| INV-F1 | `POST /inventorys` answers 201 with the record (id, sku, quantityAvailable, quantityReserved 0, createdAt = updatedAt); a sku already stocked is 409 "Inventory already exists for this sku" | seed-demo-data; capture `contracts/inventory-service/20261122` `http/create-201*.txt`, `create-409-duplicate-sku.txt` | `POST /inventorys` | inventory-service-rs |
+| INV-F2 | A blank sku or a negative quantity is 400 with its JSON reason; an undecodable body is 400 | capture `contracts/inventory-service/20261122` `http/create-400-*.txt`; Scala `StockLevels` | `POST /inventorys` | inventory-service-rs |
+| INV-F3 | `GET /inventorys/{id}` answers the record; an id nothing has is 404 "Inventory not found"; a malformed id 400 | admin stock; capture `contracts/inventory-service/20261122` `http/get-*.txt` | `GET /inventorys/{id}` | inventory-service-rs |
+| INV-F4 | `PATCH` and `PUT /inventorys/{id}` set quantityAvailable (sku, quantityReserved kept; updatedAt moves); negative 400; missing 404 | admin stock; capture `contracts/inventory-service/20261122` `http/patch-*.txt`, `put-200.txt` | `PATCH`/`PUT /inventorys/{id}` | inventory-service-rs |
+| INV-F5 | `DELETE /inventorys/{id}` is 204, then the record is gone (404 on read and on a second delete) | capture `contracts/inventory-service/20261122` `http/delete-*.txt` | `DELETE /inventorys/{id}` | inventory-service-rs |
+| INV-F6 | `GET /inventorys` lists every record in sku order; `?sku=` the one with that sku exactly, an unknown one `[]` | gshop `inventoryClient.ts` (stock badges); capture `contracts/inventory-service/20261122` `http/list-200*.txt` | `GET /inventorys` | inventory-service-rs |
+| INV-F7 | `POST /inventorys/order-reservations` is all-or-nothing: 201 with the order's lines, each sku's quantity moved from available to reserved and the ledger lines active from line 0; or 409 "Insufficient stock" listing every failed line in request order (`insufficient_stock` for demand summed per sku over what's available, `unknown_sku`), nothing reserved | order-service `InventoryClient`; us-11-14 checkout; capture `contracts/inventory-service/20261122` `http/reserve-201.txt`, `reserve-409-*.txt`, `stock-after-*.txt` | `POST /inventorys/order-reservations` | inventory-service-rs |
+| INV-F8 | A reservation is idempotent per orderId: while the order holds active lines, a repeat (any lines) is 201 with the lines it holds and reserves nothing more; once released or shipped, 409 "Order reservation already released or shipped" | order-service retries; capture `contracts/inventory-service/20261122` `http/reserve-201-repeat-other-lines.txt`, `reserve-409-released.txt` | `POST /inventorys/order-reservations` | inventory-service-rs |
+| INV-F9 | A reservation body that isn't valid is 400 with its reason (orderId or orderItemId not a UUID, items empty, quantity not positive, an orderItemId repeated); an undecodable body 400 | capture `contracts/inventory-service/20261122` `http/reserve-400-*.txt`; Scala `ReserveOrder.validate` | `POST /inventorys/order-reservations` | inventory-service-rs |
+| INV-F10 | `POST /inventorys/order-reservations/{orderId}/release` is always 204: active lines go back to available and are released with releasedAt; again, an unknown order or a non-UUID changes nothing | order-service compensation; capture `contracts/inventory-service/20261122` `http/release-204*.txt`, `stock-after-release.txt` | `POST …/{orderId}/release` | inventory-service-rs |
+| INV-F11 | `GET /inventorys/order-reservations` lists the ledger by order then line, filtered by `?orderId` and `?status` (active, released, shipped); another status or a non-UUID orderId is 400 with its reason | admin ledger (`adminClient.ts`); capture `contracts/inventory-service/20261122` `http/ledger-*.txt` | `GET /inventorys/order-reservations` | inventory-service-rs |
+| INV-F12 | OrderCancelled on `order-events` releases the order's active lines; if they were already shipped, nothing moves and the order is flagged `cancel_after_dispatch` | us-09-21 cancellation; Scala `OrderCancelledConsumer`; capture `contracts/inventory-service/20261122` `db/ledger.txt`, `db/reconciliation.txt` | `order-events` | inventory-service-rs |
+| INV-F13 | DispatchConfirmed on `fulfilment-events` ships the order's active lines (reserved down, available unchanged), a duplicate changes nothing; if they were released, the order is flagged `dispatch_after_release`; an order never reserved is skipped | us-17-19 fulfilment; Scala `FulfilmentEventConsumer`; capture `contracts/inventory-service/20261122` `db/*.txt` | `fulfilment-events` | inventory-service-rs |
+| INV-F14 | A record it can't handle (undecodable, a payload without orderId, a non-UUID orderId) goes to `<topic>-dlq` once with its key and value; an unrelated eventType is skipped; the consumer moves on | docs/system-design.md "Envelope"; capture `contracts/inventory-service/20261122` `kafka/*-dlq.txt`, `kafka/consumer-groups.txt` | `order-events`, `fulfilment-events` | inventory-service-rs |
+| INV-F15 | `GET /reconciliations` lists flags (orderId, reason, status, createdAt, operatorId, note, resolvedAt) newest first, filtered by `?status` (open, resolved; another is 400) and `?orderId` (a non-UUID `[]`) | admin reconciliations (ADM-4); capture `contracts/inventory-service/20261122` `http/recon-*.txt` | `GET /reconciliations` | inventory-service-rs |
+| INV-F16 | `PATCH /reconciliations/{orderId}` resolves a flag for a `Bearer` operator token (scheme any case, token trimmed; else 401 "Invalid operator token"), recording the operator, the note and resolvedAt; a status other than `resolved` 400; no flag 404; the first resolver wins, a repeat 200 unchanged | admin reconciliations (ADM-4, ADR 0024/0026); capture `contracts/inventory-service/20261122` `http/resolve-*.txt`; Scala `OperatorAuth` | `PATCH /reconciliations/{orderId}` | inventory-service-rs |
+| INV-F17 | Readiness follows Postgres: down, not ready within the probe and reads 500; liveness stays | the cluster's readiness probe; capture `contracts/inventory-service/20261122` `http/health-*.txt`, `get-500-postgres-down.txt` | `/health/ready` | inventory-service-rs |
+| INV-F18 | gshop's origin may call it from the browser: the preflight allows PATCH with Content-Type and Authorization for any origin | gshop admin (another origin); capture `contracts/inventory-service/20261122` `http/cors-*.txt` | `OPTIONS`, any route with `Origin` | inventory-service-rs |
+
+### Docs
+
+| Id | Behaviour | Source | Reachable via | Met by |
+|---|---|---|---|---|
+| INV-D1 | Swagger UI at `/docs/` loads `/docs/docs.yaml`, OpenAPI 3 describing exactly the Scala service's operations | Stage A decisions (D1); capture `contracts/inventory-service/20261122` `openapi.yaml` | `GET /docs/`, `/docs/docs.yaml` | inventory-service-rs |
+| INV-D2 | `/docs/asyncapi.json` is AsyncAPI 3 receiving OrderCancelled on `order-events` and DispatchConfirmed on `fulfilment-events`, payloads' required fields as Scala's; its page at `/docs/asyncapi/` names both | Stage A decisions (D2); capture `contracts/inventory-service/20261122` `http/asyncapi-*.txt` | `GET /docs/asyncapi.json`, `/docs/asyncapi/` | inventory-service-rs |
+
 ## fulfilment-service (FUL)
 
 ## payment-service (PAY)

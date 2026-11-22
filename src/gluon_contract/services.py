@@ -95,6 +95,14 @@ PROFILES = (
     # Postgres is its store; Redis caches the list pages (US-1.2). No Kafka, no calls
     # (all-Rust Stage A, catalog).
     ServiceProfile(name="catalog-service", redis=True),
+    # Postgres is its store; it consumes OrderCancelled and DispatchConfirmed and
+    # dead-letters to `<topic>-dlq`. Called by order-service, gshop and the admin screens;
+    # calls nothing (all-Rust Stage A, inventory).
+    ServiceProfile(
+        name="inventory-service",
+        kafka=True,
+        topics=("order-events", "fulfilment-events"),
+    ),
 )
 
 KNOWN_SERVICES = tuple(known.name for known in PROFILES)
