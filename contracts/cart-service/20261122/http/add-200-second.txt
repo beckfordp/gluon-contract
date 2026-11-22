@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Date: Sun, 22 Nov 2026 20:29:05 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 171
+
+{"id":"eb01af72-2a9a-4bc7-b179-3d5327bbeb37","items":{"SKU-MUG-001":5,"SKU-TEE-002":1},"createdAt":"2026-11-22T20:29:05.702227Z","updatedAt":"2026-11-22T20:29:05.922585Z"}

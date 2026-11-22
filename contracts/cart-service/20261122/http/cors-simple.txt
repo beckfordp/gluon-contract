@@ -1,0 +1,8 @@
+HTTP/1.1 201 Created
+Date: Sun, 22 Nov 2026 20:29:06 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 140
+Access-Control-Allow-Origin: *
+
+{"id":"508907c2-7115-466f-8947-220ffac0d85f","items":{},"createdAt":"2026-11-22T20:29:06.457634Z","updatedAt":"2026-11-22T20:29:06.457634Z"}
