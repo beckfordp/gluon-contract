@@ -230,6 +230,34 @@ need them by group.
 
 ## cart-service (CART)
 
+Catalogued in gluon all-Rust Stage A (cart RED) from what calls it: gshop's
+`cartClient.ts` (create, get, add, remove, health), us-02 and us-14, the cluster's
+readiness probe, and a Scala → Rust switch that keeps Redis (k8s-local-up resets
+Postgres only). Its store is Redis alone. Wire rows (the bytes: field order, tapir's
+text errors, metrics, logs) are out of the bar and not catalogued yet.
+
+### Functional
+
+| Id | Behaviour | Source | Reachable via | Met by |
+|---|---|---|---|---|
+| CART-F1 | `POST /carts` answers 201 with a new empty cart (id, no items, createdAt = updatedAt); every call is a new cart | us-02 @US-2.1 "A new shopper's cart is empty"; capture `contracts/cart-service/20261122` `http/create-201.txt` | `POST /carts`; gshop `getOrCreateCartId` | cart-service-rs |
+| CART-F2 | `GET /carts/{id}` answers the cart; an id no cart has is 404 "Cart not found"; a malformed id 400 | us-02 "I view my cart"; capture `contracts/cart-service/20261122` `http/get-*.txt` | `GET /carts/{id}` | cart-service-rs |
+| CART-F3 | Adding answers the whole cart: a new sku's line, or the line incremented; updatedAt moves, createdAt stays | us-02 "Adding one more increases the quantity"; capture `contracts/cart-service/20261122` `http/add-200*.txt` | `POST /carts/{id}/items` | cart-service-rs |
+| CART-F4 | A quantity outside 1..999, a line past 999, or a blank, over-long or `__` sku is 400 with its reason and changes nothing; the body is judged before the cart is looked up; a missing cart is 404 | Scala `CartRoutes` addItemEndpoint; capture `contracts/cart-service/20261122` `http/add-400-*.txt`, `add-404.txt` | `POST /carts/{id}/items` | cart-service-rs |
+| CART-F5 | Removing a sku drops its line whatever its quantity; an absent sku answers the cart unchanged; a reserved sku is 400; a missing cart 404 | us-02 "Removing the product empties my cart"; us-14 "I remove it from my cart"; capture `contracts/cart-service/20261122` `http/remove-*.txt` | `DELETE /carts/{id}/items/{sku}` | cart-service-rs |
+| CART-F6 | Deleting a cart is 204; after it, reading or deleting it is 404 | Scala `CartRoutes`; capture `contracts/cart-service/20261122` `http/delete-*.txt` | `DELETE /carts/{id}` | cart-service-rs |
+| CART-F7 | A cart expires 24 h after its last write (every write starts the TTL again) | Scala `CartRoutes` create ("a 24h TTL (refreshed by every write)"); capture `contracts/cart-service/20261122` `redis-ttl.txt` | `POST /carts`, any write; Redis TTL | cart-service-rs |
+| CART-F8 | gshop's origin may call it from the browser: any origin allowed; GET, POST and DELETE with `Content-Type` pass a preflight | gshop calls it cross-origin; Scala `Cors.scala`; capture `contracts/cart-service/20261122` `http/cors-*.txt` | `OPTIONS /carts`, `POST /carts` with `Origin` | cart-service-rs |
+| CART-F9 | `/health` is 200 while up; while Redis is down `/health/ready` isn't 200 within the probe's 1 s (503 or no answer), and is 200 when it is back; a cart read while Redis is down is never answered 200 or 404 | the cluster's readiness probe; ADM-6; capture `contracts/cart-service/20261122` `http/health*.txt`, `get-500-redis-down.txt` | `GET /health`, `/health/ready`, `/carts/{id}` | cart-service-rs |
+| CART-F10 | A cart the Scala service stored (hash `cart:<id>`, `__created_at`/`__updated_at`, sku → quantity) reads and updates as it was | a switch keeps Redis (gluon `bin/k8s-local-up`); capture `contracts/cart-service/20261122` `redis-hash.txt`; Scala `CartStore` | Redis, then `GET`/`POST /carts/{id}…` | cart-service-rs |
+
+### Docs
+
+| Id | Behaviour | Source | Reachable via | Met by |
+|---|---|---|---|---|
+| CART-D1 | Swagger UI at `/docs/` loads `/docs/docs.yaml`, OpenAPI 3 describing exactly the Scala service's operations | Stage A decisions (D1); capture `contracts/cart-service/20261122` `openapi.yaml` | `GET /docs/`, `/docs/docs.yaml` | cart-service-rs |
+| CART-D2 | `/docs/asyncapi.json` is an AsyncAPI 3 document with no channels; its page at `/docs/asyncapi/` says the service publishes and consumes nothing | Stage A decisions (D2); the Scala service serves none (capture `contracts/cart-service/20261122` `http/asyncapi-*.txt`: 404; all-Rust decision A6) | `GET /docs/asyncapi.json`, `/docs/asyncapi/` | cart-service-rs |
+
 ## catalog-service (CATALOG)
 
 ## inventory-service (INV)
