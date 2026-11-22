@@ -21,7 +21,7 @@ from gluon_contract.kafka import Record
 from gluon_contract.postgres import ThrowawayPostgres
 
 LOGIN = postgres_login("user-service")
-SWITCH_RESET = Path(__file__).resolve().parents[4] / "infra/k8s/local-infra/user-switch-reset.sql"
+SWITCH_RESET = Path(__file__).resolve().parents[4] / "infra/k8s/local-infra/switch-reset.sql"
 """What gluon bin/k8s-local-up runs on the user database when it switches implementation."""
 MIGRATION = """
 CREATE TABLE _sqlx_migrations (version BIGINT PRIMARY KEY, description TEXT NOT NULL);
