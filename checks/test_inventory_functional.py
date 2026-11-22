@@ -384,6 +384,8 @@ def test_gshops_origin_may_call_it_from_the_browser(harness: Harness) -> None:
 
     Source: capture http/cors-preflight.txt, cors-simple.txt.
     """
+    listed = answered(call(harness, "GET", "/inventorys", headers=ORIGIN), 200, "GET with Origin")
+    assert str(listed.header("Access-Control-Allow-Origin")) == "*"
     headers = ORIGIN | {
         "Access-Control-Request-Method": "PATCH",
         "Access-Control-Request-Headers": "Content-Type, Authorization",
@@ -395,5 +397,3 @@ def test_gshops_origin_may_call_it_from_the_browser(harness: Harness) -> None:
     allowed = str(preflight.header("Access-Control-Allow-Headers")).lower()
     assert "content-type" in allowed
     assert "authorization" in allowed
-    listed = answered(call(harness, "GET", "/inventorys", headers=ORIGIN), 200, "GET with Origin")
-    assert str(listed.header("Access-Control-Allow-Origin")) == "*"
