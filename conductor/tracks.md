@@ -6,6 +6,9 @@ This file tracks all major tracks for the project.
 
 ## Tracks
 
+- [ ] **Track: Behaviour kinds F/D/W (gluon all-Rust Stage A P0.2)**
+  *Link: [./tracks/behaviour-kinds_20261122/](./tracks/behaviour-kinds_20261122/)*
+
 
 ---
 

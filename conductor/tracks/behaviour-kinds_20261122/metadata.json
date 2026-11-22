@@ -1,0 +1,8 @@
+{
+  "track_id": "behaviour-kinds_20261122",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-11-22T19:40:00Z",
+  "updated_at": "2026-11-22T19:40:00Z",
+  "description": "Behaviour kinds F/D/W: kinds table and catalogue CI rules, notification checks regrouped by kind, user-service catalogued (gluon all-Rust Stage A P0.2)."
+}
