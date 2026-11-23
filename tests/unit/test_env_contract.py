@@ -139,9 +139,9 @@ def test_variable_names_follow_the_service_name(
 
 
 def test_a_service_the_harness_has_no_profile_for_is_an_error() -> None:
-    """fulfilment-service follows the naming, but what else it needs isn't known yet."""
-    with pytest.raises(UnknownServiceError, match="fulfilment-service"):
-        service_env("fulfilment-service", ENDPOINTS, base_env={})
+    """shipping-service follows the naming, but what else it needs isn't known yet."""
+    with pytest.raises(UnknownServiceError, match="shipping-service"):
+        service_env("shipping-service", ENDPOINTS, base_env={})
 
 
 def test_only_the_minimal_base_passes_through_from_the_harness_environment() -> None:

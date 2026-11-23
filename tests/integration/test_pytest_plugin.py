@@ -188,12 +188,12 @@ def test_the_report_header_names_the_service(pytester: pytest.Pytester) -> None:
 def test_a_service_without_a_profile_stops_the_run_before_any_check(
     pytester: pytest.Pytester,
 ) -> None:
-    """fulfilment-service: a usage error naming the services the harness knows; nothing runs."""
+    """shipping-service: a usage error naming the services the harness knows; nothing runs."""
     service_suite(pytester)
-    result = pytester.runpytest("--target-cmd", STAND_IN_CMD, "--service", "fulfilment-service")
+    result = pytester.runpytest("--target-cmd", STAND_IN_CMD, "--service", "shipping-service")
     assert result.ret == pytest.ExitCode.USAGE_ERROR
     output = result.stdout.str() + result.stderr.str()
-    assert "no profile for 'fulfilment-service'" in output
+    assert "no profile for 'shipping-service'" in output
     assert "user-service, notification-service" in output
     result.assert_outcomes()
 

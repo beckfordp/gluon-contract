@@ -83,6 +83,63 @@ def user_lookup(path: str) -> bytes | None:
     ).encode()
 
 
+ORDER_PATH = re.compile(r"^/orders/([^/?]+)$")
+ORDER_FOUND = "f1f1f1f1"
+"""An order id starting with this is one order-service's stub finds (fulfilment's checks)."""
+ORDER_NO_ADDRESS = "f2f2f2f2"
+"""An order id starting with this is one it finds without a shipping address."""
+
+
+def order_lookup(path: str) -> bytes | None:
+    """order-service's `GET /orders/{id}` (capture contracts/order-service/20261123
+    http/get-200.txt's shape) for an id starting ORDER_FOUND, two lines and a shipping
+    address; ORDER_NO_ADDRESS, the address null; None for any other path or id (a 404:
+    notification-service's checks find no order)."""
+    match = ORDER_PATH.match(path)
+    if match is None or not match.group(1).startswith((ORDER_FOUND, ORDER_NO_ADDRESS)):
+        return None
+    order_id = match.group(1)
+    address = None
+    if order_id.startswith(ORDER_FOUND):
+        address = {
+            "line1": "1 High Street",
+            "line2": "Flat 2",
+            "city": "London",
+            "postalCode": "SW1A 1AA",
+            "country": "GB",
+        }
+    item = "00000000-0000-4000-8000-0000000000"
+    return json.dumps(
+        {
+            "id": order_id,
+            "customerId": "7d1e4b2a-9c3f-4e8a-b5d6-1f2a3b4c5d6e",
+            "totalCents": 3000,
+            "status": "authorized",
+            "items": [
+                {
+                    "id": f"{item}01",
+                    "sku": "SKU-FUL-001",
+                    "productName": "Fulfilment Mug",
+                    "unitPriceCents": 1250,
+                    "quantity": 2,
+                },
+                {
+                    "id": f"{item}02",
+                    "sku": "SKU-FUL-002",
+                    "productName": "Fulfilment Cup",
+                    "unitPriceCents": 500,
+                    "quantity": 1,
+                },
+            ],
+            "createdAt": "2026-11-23T10:00:00.000000Z",
+            "updatedAt": "2026-11-23T10:00:00.000000Z",
+            "shippingAddress": address,
+            "guestEmail": None,
+        },
+        separators=(",", ":"),
+    ).encode()
+
+
 OUT_OF_STOCK = "SKU-OUT"
 """A line whose SKU starts with this is one inventory-service's stub can't reserve."""
 DECLINING_METHOD = "00000000-0000-4000-8000-00000000d402"
@@ -183,6 +240,18 @@ PROFILES = (
         redis=True,
         topics=("payment-events", "fulfilment-events"),
         calls=("inventory-service", "payment-service"),
+        stub=order_lookup,
+    ),
+    # Postgres is its store and its outbox (`fulfilment-events`, through Debezium); it
+    # consumes PaymentAuthorized (`payment-events`, looking the order up with
+    # order-service) and OrderCancelled (`order-events`), dead-lettering to `<topic>-dlq`;
+    # the simulation route is on, as gluon-local sets it (all-Rust Stage A, fulfilment).
+    ServiceProfile(
+        name="fulfilment-service",
+        kafka=True,
+        topics=("payment-events", "order-events"),
+        calls=("order-service",),
+        settings=(("FULFILMENT_SIMULATION_ENABLED", "true"),),
     ),
 )
 

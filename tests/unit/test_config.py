@@ -102,17 +102,17 @@ def test_the_service_is_required(tmp_path: Path) -> None:
     assert raised.value.problems == (
         "CONTRACT_SERVICE (--service) is required: one of "
         "user-service, notification-service, cart-service, catalog-service, inventory-service,"
-        " payment-service, order-service",
+        " payment-service, order-service, fulfilment-service",
     )
 
 
 def test_a_service_without_a_profile_is_a_problem_naming_the_known_ones(tmp_path: Path) -> None:
     """A well-formed name the harness can't start is reported with the other problems."""
     with pytest.raises(ConfigError) as raised:
-        load_config({"CONTRACT_SERVICE": "fulfilment-service"}, cwd=tmp_path, which=no_executables)
+        load_config({"CONTRACT_SERVICE": "shipping-service"}, cwd=tmp_path, which=no_executables)
     problems = raised.value.problems
     assert any(
-        "CONTRACT_SERVICE" in p and "'fulfilment-service'" in p and "notification-service" in p
+        "CONTRACT_SERVICE" in p and "'shipping-service'" in p and "notification-service" in p
         for p in problems
     ), problems
     assert any("CONTRACT_TARGET_CMD" in p for p in problems)

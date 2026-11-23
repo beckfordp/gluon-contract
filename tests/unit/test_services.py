@@ -63,13 +63,14 @@ def test_the_known_services_are_the_profiled_ones() -> None:
         "inventory-service",
         "payment-service",
         "order-service",
+        "fulfilment-service",
     )
 
 
 def test_a_service_without_a_profile_is_an_error_naming_the_known_ones() -> None:
-    """fulfilment-service is a gluon service, but the harness can't start it yet."""
-    with pytest.raises(UnknownServiceError, match="fulfilment-service") as raised:
-        profile("fulfilment-service")
+    """shipping-service follows the naming, but the harness can't start it."""
+    with pytest.raises(UnknownServiceError, match="shipping-service") as raised:
+        profile("shipping-service")
     assert "user-service, notification-service, cart-service" in str(raised.value)
 
 
@@ -91,9 +92,11 @@ def test_a_stub_for_user_service_answers_a_user_lookup() -> None:
     assert answer("/users/abc/orders") is None
 
 
-def test_a_stub_for_a_service_without_answers_finds_nothing() -> None:
-    """order-service's profile has no answer (notification-service's stub for it): no order."""
+def test_a_stub_for_order_service_finds_no_order_it_isnt_told_of() -> None:
+    """notification-service's stub for order-service finds no order unless the id is one
+    fulfilment-service's checks mark (all-Rust Stage A, fulfilment)."""
     assert stub_answer("order-service")("/orders/1") is None
+    assert stub_answer("order-service")("/orders/3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90") is None
 
 
 def test_a_new_service_is_one_profile(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -208,3 +211,42 @@ def test_a_stub_for_payment_service_authorizes_unless_the_method_declines_or_is_
     )
     assert authorize(services.UNKNOWN_METHOD) == (404, {"error": "Payment method not found"})
     assert writes("POST", "/payments", b"{}") is None
+
+
+def test_fulfilment_service_needs_postgres_a_broker_and_order_service() -> None:
+    """application.conf: postgres, kafka (payment-events and order-events), order-client;
+    the simulation route on, as gluon-local's values file sets it (all-Rust Stage A,
+    fulfilment)."""
+    fulfilment = profile("fulfilment-service")
+    assert (fulfilment.postgres, fulfilment.redis, fulfilment.kafka) == (True, False, True)
+    assert fulfilment.topics == ("payment-events", "order-events")
+    assert fulfilment.calls == ("order-service",)
+    assert fulfilment.settings == (("FULFILMENT_SIMULATION_ENABLED", "true"),)
+
+
+def test_a_stub_for_order_service_answers_a_marked_order_as_order_service_does() -> None:
+    """An id starting services.ORDER_FOUND is an order with two lines and a shipping
+    address (capture contracts/order-service/20261123 http/get-200.txt's shape); one
+    starting services.ORDER_NO_ADDRESS has none; any other 404."""
+    answer = stub_answer("order-service")
+    found_id = f"{services.ORDER_FOUND}-0000-4000-8000-000000000001"
+    found = answer(f"/orders/{found_id}")
+    assert found is not None
+    order = json.loads(found)
+    assert order["id"] == found_id
+    assert [(i["sku"], i["quantity"], i["unitPriceCents"]) for i in order["items"]] == [
+        ("SKU-FUL-001", 2, 1250),
+        ("SKU-FUL-002", 1, 500),
+    ]
+    assert order["items"][0]["productName"] == "Fulfilment Mug"
+    assert order["shippingAddress"] == {
+        "line1": "1 High Street",
+        "line2": "Flat 2",
+        "city": "London",
+        "postalCode": "SW1A 1AA",
+        "country": "GB",
+    }
+    bare = answer(f"/orders/{services.ORDER_NO_ADDRESS}-0000-4000-8000-000000000001")
+    assert bare is not None
+    assert json.loads(bare)["shippingAddress"] is None
+    assert answer(f"/orders/{found_id}/items") is None

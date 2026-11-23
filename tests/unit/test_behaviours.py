@@ -328,7 +328,7 @@ def test_the_cli_tallies_a_run_and_checks_the_catalogue(
     log.write_text("")
     assert main(["tally", "notification-service", str(log)]) == 0
     assert capsys.readouterr().out.startswith("functional 0/")
-    assert main(["tally", "fulfilment-service", str(log)]) == 0
+    assert main(["tally", "shipping-service", str(log)]) == 0
     assert capsys.readouterr().out == ""
     report = tmp_path / "results.json"
     report.write_text(_report((["NOTIF-F16"], ["expected"])))  # no check cites it

@@ -216,3 +216,22 @@ def test_writes_can_be_answered_otherwise_for_a_while() -> None:
             assert send(stub, "POST", "/payments", b'{"orderId":"o-1"}') == (503, b"")
             assert send(stub, "DELETE", "/payments/o-1", b"") == (404, b"")
         assert send(stub, "POST", "/payments", b'{"orderId":"o-1"}')[0] == 201
+
+
+def test_gets_can_be_answered_otherwise_for_a_while() -> None:
+    """Within `answering_gets`, the given answer decides a GET's status and body (an
+    order-service unavailable for one order, say); its None falls back to the stub's own
+    (all-Rust Stage A, fulfilment)."""
+
+    def found(path: str) -> bytes | None:
+        return b'{"id":"o-1"}' if path == "/orders/o-1" else None
+
+    def unavailable(path: str) -> tuple[int, bytes] | None:
+        return (503, b"") if path == "/orders/o-2" else None
+
+    with HttpStub(found) as stub:
+        with stub.answering_gets(unavailable):
+            assert send(stub, "GET", "/orders/o-2", b"") == (503, b"")
+            assert send(stub, "GET", "/orders/o-1", b"") == (200, b'{"id":"o-1"}')
+            assert send(stub, "GET", "/orders/o-3", b"") == (404, b"")
+        assert send(stub, "GET", "/orders/o-2", b"") == (404, b"")

@@ -84,6 +84,11 @@ def no_write(_method: str, _path: str, _body: bytes) -> None:
     return None
 
 
+def no_get(_path: str) -> None:
+    """Overrides no GET: the stub's own answer decides."""
+    return None
+
+
 class HttpStub:
     """The stub server; a context manager."""
 
@@ -92,6 +97,7 @@ class HttpStub:
         answers unscripted POSTs, PUTs, PATCHes and DELETEs."""
         self._answer = answer
         self._writes = writes
+        self._gets: Callable[[str], tuple[int, bytes] | None] = no_get
         self._script: deque[Behaviour] = deque()
         self._requests: list[StubRequest] = []
         self._lock = threading.Lock()
@@ -138,6 +144,17 @@ class HttpStub:
             yield
         finally:
             self._writes = own
+
+    @contextmanager
+    def answering_gets(self, gets: Callable[[str], tuple[int, bytes] | None]) -> Iterator[None]:
+        """Within the block, `gets` answers unscripted GETs first, status and body; where it
+        returns None, the stub's own answer does (a callee unavailable for one path, say;
+        all-Rust Stage A, fulfilment)."""
+        self._gets = gets
+        try:
+            yield
+        finally:
+            self._gets = no_get
 
     def requests(self) -> list[StubRequest]:
         """Every request so far, in arrival order."""
@@ -206,8 +223,10 @@ class HttpStub:
                     self.connection.shutdown(socket.SHUT_RDWR)
                     return
                 if method == "GET":
-                    found = stub._answer(self.path)
-                    answered = None if found is None else (200, found)
+                    answered = stub._gets(self.path)
+                    if answered is None:
+                        found = stub._answer(self.path)
+                        answered = None if found is None else (200, found)
                 else:
                     answered = stub._writes(method, self.path, sent)
                 default, found_body = (404, b"") if answered is None else answered
