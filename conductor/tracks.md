@@ -6,6 +6,8 @@ This file tracks all major tracks for the project.
 
 ## Tracks
 
+- [~] **Track: fulfilment-service RED: capture, profile, FUL F/D rows and checks (all-Rust A fulfilment)**
+  *Link: [./tracks/fulfilment-red_20261123/](./tracks/fulfilment-red_20261123/)*
 
 ---
 
