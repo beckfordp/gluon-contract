@@ -16,7 +16,8 @@ import socket
 import threading
 import time
 from collections import deque
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from types import TracebackType
@@ -121,6 +122,22 @@ class HttpStub:
         """Queues the next answers, replacing any still queued."""
         with self._lock:
             self._script = deque(behaviours)
+
+    @contextmanager
+    def answering_writes(self, writes: WriteAnswer) -> Iterator[None]:
+        """Within the block, `writes` answers unscripted writes first; where it returns None,
+        the stub's own answer does (a callee unavailable for one path, say)."""
+        own = self._writes
+
+        def first(method: str, path: str, body: bytes) -> tuple[int, bytes] | None:
+            answered = writes(method, path, body)
+            return own(method, path, body) if answered is None else answered
+
+        self._writes = first
+        try:
+            yield
+        finally:
+            self._writes = own
 
     def requests(self) -> list[StubRequest]:
         """Every request so far, in arrival order."""

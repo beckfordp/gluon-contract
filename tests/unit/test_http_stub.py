@@ -202,3 +202,17 @@ def test_a_scripted_status_applies_to_writes_too() -> None:
         stub.script(Status(503))
         assert send(stub, "POST", "/payments", b'{"orderId":"o-1"}') == (503, b"")
         assert send(stub, "POST", "/payments", b'{"orderId":"o-1"}')[0] == 201
+
+
+def test_writes_can_be_answered_otherwise_for_a_while() -> None:
+    """Within `answering_writes`, the given answer decides (by path, say); its None falls
+    back to the stub's own; after it, the stub's own again (all-Rust Stage A, order)."""
+
+    def reserve_unavailable(method: str, path: str, body: bytes) -> tuple[int, bytes] | None:
+        return (503, b"") if path == "/payments" else None
+
+    with HttpStub(writes=payments) as stub:
+        with stub.answering_writes(reserve_unavailable):
+            assert send(stub, "POST", "/payments", b'{"orderId":"o-1"}') == (503, b"")
+            assert send(stub, "DELETE", "/payments/o-1", b"") == (404, b"")
+        assert send(stub, "POST", "/payments", b'{"orderId":"o-1"}')[0] == 201
