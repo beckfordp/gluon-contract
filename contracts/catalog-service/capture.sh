@@ -108,4 +108,9 @@ docker compose stop postgres > /dev/null
 cap_down health-ready-postgres-down "$B/health/ready"
 cap_down get-500-postgres-down "$B/catalogs/$MISSING"
 cap_down health-postgres-down "$B/health"
+# Laptop paths out of the JVM's warnings once it has stopped, as the older capture
+# scripts do (gluon bin/sandbox-export's CAPTURE_EDITS; its export refuses them).
+kill $SVC 2>/dev/null || true
+wait $SVC 2>/dev/null || true
+sed -i '' -e "s#$GLUON#/Users/<user>/<path-to>/gluon#g" -e "s#$HOME#/Users/<user>#g" "$OUT/stdout.log"
 echo "captured: $OUT"

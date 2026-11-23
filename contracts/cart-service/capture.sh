@@ -82,4 +82,9 @@ docker compose stop redis > /dev/null
 cap health-ready-redis-down "$B/health/ready"
 cap get-500-redis-down -m 20 "$B/carts/$NEW"
 cap health-redis-down "$B/health"
+# Laptop paths out of the JVM's warnings once it has stopped, as the older capture
+# scripts do (gluon bin/sandbox-export's CAPTURE_EDITS; its export refuses them).
+kill $SVC 2>/dev/null || true
+wait $SVC 2>/dev/null || true
+sed -i '' -e "s#$GLUON#/Users/<user>/<path-to>/gluon#g" -e "s#$HOME#/Users/<user>#g" "$OUT/stdout.log"
 echo "captured: $OUT"

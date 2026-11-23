@@ -1,5 +1,5 @@
 WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
-WARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/Users/p.beckford.ext/dev/personal/gluon/services/order-service/target/universal/stage/lib/org.scala-lang.scala-library-3.9.0.jar)
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/Users/<user>/<path-to>/gluon/services/order-service/target/universal/stage/lib/org.scala-lang.scala-library-3.9.0.jar)
 WARNING: Please consider reporting this to the maintainers of class scala.runtime.LazyVals$
 WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
 {"@timestamp":"2026-11-23T03:42:39.255185Z","@version":"1","message":"Database: jdbc:postgresql://localhost:5432/order (PostgreSQL 16.15)","logger_name":"org.flywaydb.core.FlywayExecutor","thread_name":"io-compute-blocker-5","level":"INFO","level_value":20000}

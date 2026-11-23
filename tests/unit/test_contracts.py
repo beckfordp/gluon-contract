@@ -7,6 +7,7 @@ directory (who ran what, where, the user-service commit). Files directly under
 contracts/<service>/, such as CAPTURE.md, are instructions, not captures.
 """
 
+import re
 from pathlib import Path
 
 import pytest
@@ -75,3 +76,24 @@ def test_every_capture_in_this_repo_has_its_provenance() -> None:
     assert CONTRACTS_ROOT.is_dir()
     for service in services(CONTRACTS_ROOT):
         capture_dirs(CONTRACTS_ROOT, service)
+
+
+HOME_PATH = re.compile(r"/(?:Users|home)/[\w.-]+")
+"""A home directory, as gluon bin/sandbox-export's private-data scan finds one."""
+
+ALLOWED_HOMES = re.compile(r"^/home/(?:runner|model|claude|x)$")
+"""Homes that aren't the laptop's: GitHub's runner, the sandbox's, test dummies. (The
+placeholder, `/Users/<user>`, isn't a match.)"""
+
+
+def test_no_capture_names_the_laptops_home() -> None:
+    """Every capture's laptop paths replaced (`/Users/<user>/<path-to>/gluon`), as the
+    capture scripts do: gluon's sandbox export refuses them otherwise (all-Rust B6)."""
+    found = [
+        f"{path.relative_to(CONTRACTS_ROOT)}: {match}"
+        for path in sorted(CONTRACTS_ROOT.rglob("*"))
+        if path.is_file()
+        for match in HOME_PATH.findall(path.read_text(encoding="utf-8", errors="replace"))
+        if not ALLOWED_HOMES.match(match)
+    ]
+    assert found == []

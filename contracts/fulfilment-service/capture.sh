@@ -241,4 +241,9 @@ kbin kafka-consumer-groups --describe --all-groups 2> /dev/null \
 kill $SVC 2>/dev/null || true
 kill -TERM $STUBS 2>/dev/null || true
 wait $STUBS 2>/dev/null || true
+# Laptop paths out of the JVM's warnings once it has stopped, as the older capture
+# scripts do (gluon bin/sandbox-export's CAPTURE_EDITS; its export refuses them).
+kill $SVC 2>/dev/null || true
+wait $SVC 2>/dev/null || true
+sed -i '' -e "s#$GLUON#/Users/<user>/<path-to>/gluon#g" -e "s#$HOME#/Users/<user>#g" "$OUT/stdout.log"
 echo "captured: $OUT"
