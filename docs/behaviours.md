@@ -327,6 +327,41 @@ Postgres is its store. Wire rows are out of the bar and not catalogued yet.
 
 ## fulfilment-service (FUL)
 
+Catalogued in gluon all-Rust Stage A (fulfilment RED) from what calls it: the gshop admin
+fulfilment screen (list, steps), the demo's simulate-next, the admin screens
+(reconciliations), and the cluster's readiness probe; what it calls: order-service
+(`GET /orders/{id}`, the harness's stub here); what it consumes: `payment-events` and
+`order-events`; and what it writes to its outbox for `fulfilment-events`. Postgres is its
+store. Wire rows (Debezium routing, trace headers, metrics) are out of the bar and not
+catalogued yet.
+
+### Functional
+
+| Id | Behaviour | Source | Reachable via | Met by |
+|---|---|---|---|---|
+| FUL-F1 | PaymentAuthorized on `payment-events` asks order-service for `GET /orders/{orderId}` and creates a PENDING task with its lines {sku, productName, quantity, unitPriceCents} and shipping address (createdAt = updatedAt; no tracking, carrier or failure; nothing in the outbox); a second for the order changes nothing | us-17-19 fulfilment; capture `contracts/fulfilment-service/20261123` `db/tasks-after-authorized.txt`, `stubs/order-service.txt`; Scala `PaymentAuthorizedConsumer`, `OrderClient` | `payment-events` | fulfilment-service-rs |
+| FUL-F2 | An order order-service doesn't know (404), or one without a shipping address, is skipped: no task, nothing dead-lettered | capture `contracts/fulfilment-service/20261123` `db/tasks-after-authorized.txt`; Scala `OrderLookup` | `payment-events` | fulfilment-service-rs |
+| FUL-F3 | order-service failing (503) is retried, then the record goes to `payment-events-dlq` once with its key and value; no task | capture `contracts/fulfilment-service/20261123` `kafka/payment-events-dlq.txt`, `db/task-after-order-unavailable.txt`; `application.conf` order-client resilience | `payment-events` | fulfilment-service-rs |
+| FUL-F4 | A `payment-events` record it can't act on (not JSON, a payload missing a field, an orderId not a UUID, another eventType) is skipped without a lookup, not dead-lettered; the consumer moves on | capture `contracts/fulfilment-service/20261123` `kafka/payment-events-dlq.txt`; Scala `PaymentAuthorizedConsumer.run` | `payment-events` | fulfilment-service-rs |
+| FUL-F5 | `GET /fulfilment-tasks` lists every task oldest first, {orderId, state, items, shippingAddress, trackingNo, carrier, failureReason, createdAt, updatedAt}; `?state=` filters on the exact state; another (lower case, blank) 400 "Unknown state: <s>" | gshop admin fulfilment (US-17/18); capture `contracts/fulfilment-service/20261123` `http/list-*.txt` | `GET /fulfilment-tasks` | fulfilment-service-rs |
+| FUL-F6 | `start-picking` (PENDING → PICKING) and `pack` (PICKING → PACKED) answer 200 with the task, writing nothing; a step its state doesn't allow 409 "Cannot transition order <id> from <STATE>"; a task nothing has 404 "Fulfilment task not found"; a malformed id 400 | gshop admin fulfilment; capture `contracts/fulfilment-service/20261123` `http/start-picking-*.txt`, `pack-*.txt`; Scala `FulfilmentLifecycle` | `POST /fulfilment-tasks/{orderId}/start-picking`, `/pack` | fulfilment-service-rs |
+| FUL-F7 | `dispatch` moves PACKED → DISPATCHED with trackingNo and carrier trimmed and writes one `DispatchConfirmed` {orderId, trackingNo, items} outbox row keyed and correlated by the order, source fulfilment-service; a blank field 400 "trackingNo and carrier are required" (before the lookup); an undecodable body 400; again 409 | gshop admin fulfilment, us-17-19; capture `contracts/fulfilment-service/20261123` `http/dispatch-*.txt`, `db/outbox.txt`; Scala `FulfilmentEvents` | `POST /fulfilment-tasks/{orderId}/dispatch` | fulfilment-service-rs |
+| FUL-F8 | `fail` moves PENDING, PICKING or PACKED → DISPATCH_FAILED with the reason trimmed and writes one `DispatchFailed` {orderId, reason}; a blank reason 400 "reason is required" (even for a task nothing has); from a terminal state 409 | us-18 dispatch failure; capture `contracts/fulfilment-service/20261123` `http/fail-*.txt`, `db/outbox.txt` | `POST /fulfilment-tasks/{orderId}/fail` | fulfilment-service-rs |
+| FUL-F9 | `simulate-next` (on in gluon-local) walks PENDING → PICKING → PACKED → DISPATCHED, minting `GLN-` + 8 upper-case hex and carrier DHL Express; terminal 409 "Order <id> is already <STATE>"; `forceFailure` fails it, reason "Simulated dispatch failure" or the one given; a task nothing has 404; no body 400 | the demo, us-17-19; capture `contracts/fulfilment-service/20261123` `http/simulate-*.txt`; Scala `FulfilmentRoutes.simulate` | `POST /fulfilment-tasks/{orderId}/simulate-next` | fulfilment-service-rs |
+| FUL-F10 | OrderCancelled on `order-events` (reason optional) cancels a PENDING, PICKING or PACKED task, writing nothing; a DISPATCHED one stays and is flagged `cancel_after_dispatch` once; a DISPATCH_FAILED or CANCELLED task, or none, is skipped | us-09-21 cancellation; capture `contracts/fulfilment-service/20261123` `db/tasks-after-events.txt`, `db/reconciliation.txt`; Scala `OrderCancelledConsumer` | `order-events` | fulfilment-service-rs |
+| FUL-F11 | An `order-events` record it can't act on (not JSON, an OrderCancelled payload missing a field, an orderId not a UUID) goes to `order-events-dlq` once with its key and value; another eventType is skipped; the consumer moves on | capture `contracts/fulfilment-service/20261123` `kafka/order-events-dlq.txt`, `kafka/consumer-groups.txt` | `order-events` | fulfilment-service-rs |
+| FUL-F12 | `GET /reconciliations` lists flags (orderId, reason, status, createdAt, operatorId, note, resolvedAt) newest first, filtered by `?status` (open, resolved; another 400) and `?orderId` (one nothing has, or not a UUID, an empty list) | admin reconciliations (ADM-4); capture `contracts/fulfilment-service/20261123` `http/recon-*.txt` | `GET /reconciliations` | fulfilment-service-rs |
+| FUL-F13 | `PATCH /reconciliations/{orderId}` resolves a flag for a `Bearer` operator token (scheme any case, token trimmed; else 401), recording the operator, note and resolvedAt; another status 400; no flag 404 "Reconciliation flag not found"; the first resolver wins | admin reconciliations (ADM-4, ADR 0024/0026); capture `contracts/fulfilment-service/20261123` `http/resolve-*.txt` | `PATCH /reconciliations/{orderId}` | fulfilment-service-rs |
+| FUL-F14 | Readiness follows Postgres: down, not ready within the probe and the list 500; liveness stays | the cluster's readiness probe; capture `contracts/fulfilment-service/20261123` `http/health-*.txt`, `list-500-postgres-down.txt` | `/health/ready` | fulfilment-service-rs |
+| FUL-F15 | gshop's origin may call it from the browser: the preflight allows POST with Content-Type and Authorization for any origin | gshop admin (another origin); capture `contracts/fulfilment-service/20261123` `http/cors-*.txt` | `OPTIONS`, any route with `Origin` | fulfilment-service-rs |
+
+### Docs
+
+| Id | Behaviour | Source | Reachable via | Met by |
+|---|---|---|---|---|
+| FUL-D1 | Swagger UI at `/docs/` loads `/docs/docs.yaml`, OpenAPI 3 describing exactly the Scala service's operations | Stage A decisions (D1); capture `contracts/fulfilment-service/20261123` `openapi.yaml` | `GET /docs/`, `/docs/docs.yaml` | fulfilment-service-rs |
+| FUL-D2 | `/docs/asyncapi.json` is AsyncAPI 3 sending DispatchConfirmed and DispatchFailed on `fulfilment-events`, receiving PaymentAuthorized on `payment-events` and OrderCancelled on `order-events`, payloads' required fields as Scala's; its page at `/docs/asyncapi/` names them | Stage A decisions (D2); capture `contracts/fulfilment-service/20261123` `http/asyncapi-*.txt` | `GET /docs/asyncapi.json`, `/docs/asyncapi/` | fulfilment-service-rs |
+
 ## payment-service (PAY)
 
 Catalogued in gluon all-Rust Stage A (payment RED) from what calls it: order-service's
