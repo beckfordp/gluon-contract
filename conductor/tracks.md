@@ -9,6 +9,9 @@ This file tracks all major tracks for the project.
 
 ---
 
+- [ ] **Track: notification-service RED: F16–F34 and D1/D2 checks (gluon all-Rust Stage A notification)**
+  *Link: [./tracks/notification-red_20261123/](./tracks/notification-red_20261123/)*
+
 ## Backlog
 
 Title-only placeholders for future tracks — not yet detailed (no spec/plan, no linked
