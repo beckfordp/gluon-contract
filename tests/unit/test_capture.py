@@ -67,6 +67,6 @@ def test_a_capture_is_found_through_the_services_profile(tmp_path: Path) -> None
 
 
 def test_a_service_without_a_profile_has_no_capture(tmp_path: Path) -> None:
-    """order-service isn't one the harness knows: named, with the known ones."""
-    with pytest.raises(UnknownServiceError, match="order-service"):
-        capture_file("metrics.txt", service="order-service", root=tmp_path)
+    """fulfilment-service isn't one the harness knows: named, with the known ones."""
+    with pytest.raises(UnknownServiceError, match="fulfilment-service"):
+        capture_file("metrics.txt", service="fulfilment-service", root=tmp_path)

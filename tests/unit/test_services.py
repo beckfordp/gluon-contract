@@ -62,13 +62,14 @@ def test_the_known_services_are_the_profiled_ones() -> None:
         "catalog-service",
         "inventory-service",
         "payment-service",
+        "order-service",
     )
 
 
 def test_a_service_without_a_profile_is_an_error_naming_the_known_ones() -> None:
-    """order-service is a gluon service, but the harness can't start it yet."""
-    with pytest.raises(UnknownServiceError, match="order-service") as raised:
-        profile("order-service")
+    """fulfilment-service is a gluon service, but the harness can't start it yet."""
+    with pytest.raises(UnknownServiceError, match="fulfilment-service") as raised:
+        profile("fulfilment-service")
     assert "user-service, notification-service, cart-service" in str(raised.value)
 
 
@@ -91,7 +92,7 @@ def test_a_stub_for_user_service_answers_a_user_lookup() -> None:
 
 
 def test_a_stub_for_a_service_without_answers_finds_nothing() -> None:
-    """order-service has no profile (the harness only stubs it): its stub finds no order."""
+    """order-service's profile has no answer (notification-service's stub for it): no order."""
     assert stub_answer("order-service")("/orders/1") is None
 
 
@@ -144,3 +145,66 @@ def test_a_profile_says_how_its_stub_answers_writes(monkeypatch: pytest.MonkeyPa
     shipping = services.ServiceProfile(name="shipping-service", writes=lambda m, p, b: answered)
     monkeypatch.setattr(services, "PROFILES", (*services.PROFILES, shipping))
     assert stub_writes("shipping-service")("POST", "/shipments", b"{}") == answered
+
+
+def test_order_service_needs_postgres_redis_a_broker_and_two_callees() -> None:
+    """application.conf: postgres, redis (order history), kafka (payment-events and
+    fulfilment-events), inventory-client and payment-client (all-Rust Stage A, order)."""
+    order = profile("order-service")
+    assert (order.postgres, order.redis, order.kafka) == (True, True, True)
+    assert order.topics == ("payment-events", "fulfilment-events")
+    assert order.calls == ("inventory-service", "payment-service")
+
+
+def test_a_stub_for_inventory_service_reserves_unless_a_sku_is_out_of_stock() -> None:
+    """201 echoing the request (capture contracts/inventory-service http/reserve-201.txt);
+    lines whose SKU starts with `SKU-OUT` fail `insufficient_stock` (reserve-409-*.txt); a
+    release is 204."""
+    writes = stub_writes("inventory-service")
+    lines = [
+        {"orderItemId": "i1", "sku": "SKU-A", "quantity": 1},
+        {"orderItemId": "i2", "sku": "SKU-OUT-1", "quantity": 2},
+    ]
+    request = {"orderId": "o1", "items": lines[:1]}
+    reserved = writes("POST", "/inventorys/order-reservations", json.dumps(request).encode())
+    assert reserved is not None
+    assert (reserved[0], json.loads(reserved[1])) == (201, request)
+    rejected = writes(
+        "POST",
+        "/inventorys/order-reservations",
+        json.dumps({"orderId": "o1", "items": lines}).encode(),
+    )
+    assert rejected is not None
+    assert (rejected[0], json.loads(rejected[1])) == (
+        409,
+        {
+            "error": "Insufficient stock",
+            "failures": [{"orderItemId": "i2", "sku": "SKU-OUT-1", "reason": "insufficient_stock"}],
+        },
+    )
+    assert writes("POST", "/inventorys/order-reservations/o1/release", b"") == (204, b"")
+    assert writes("POST", "/inventorys/stock", b"{}") is None
+
+
+def test_a_stub_for_payment_service_authorizes_unless_the_method_declines_or_is_unknown() -> None:
+    """200 {authId, expiresAt} (capture contracts/payment-service http/authorize-200.txt);
+    services.DECLINING_METHOD 402 {error, reason} (authorize-402-declined.txt);
+    services.UNKNOWN_METHOD 404 (authorize-404-method.txt)."""
+    writes = stub_writes("payment-service")
+
+    def authorize(method: str) -> tuple[int, dict[str, object]]:
+        body = {"orderId": "o1", "amountCents": 100, "paymentMethodId": method}
+        answer = writes("POST", "/payments/authorize", json.dumps(body).encode())
+        assert answer is not None
+        return answer[0], json.loads(answer[1])
+
+    status, approved = authorize("9b2e4c7a-1f3d-4a6b-8c5e-2d7f0a1b3c4e")
+    assert status == 200
+    assert set(approved) == {"authId", "expiresAt"}
+    assert str(approved["authId"]).startswith("auth_")
+    assert authorize(services.DECLINING_METHOD) == (
+        402,
+        {"error": "Payment declined", "reason": "insufficient_funds"},
+    )
+    assert authorize(services.UNKNOWN_METHOD) == (404, {"error": "Payment method not found"})
+    assert writes("POST", "/payments", b"{}") is None

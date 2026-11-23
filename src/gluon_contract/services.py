@@ -16,7 +16,9 @@ notification-service's topics, the capture's `CAPTURE.sh`
 
 import json
 import re
+import uuid
 from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from gluon_contract.contracts import CONTRACTS_ROOT, latest_capture
@@ -81,6 +83,58 @@ def user_lookup(path: str) -> bytes | None:
     ).encode()
 
 
+OUT_OF_STOCK = "SKU-OUT"
+"""A line whose SKU starts with this is one inventory-service's stub can't reserve."""
+DECLINING_METHOD = "00000000-0000-4000-8000-00000000d402"
+"""A payment method payment-service's stub declines (`insufficient_funds`)."""
+UNKNOWN_METHOD = "00000000-0000-4000-8000-000000000404"
+"""A payment method payment-service's stub doesn't know."""
+RESERVATIONS = "/inventorys/order-reservations"
+RELEASE_PATH = re.compile(r"^/inventorys/order-reservations/[^/?]+/release$")
+
+
+def _json(status: int, body: object) -> tuple[int, bytes]:
+    return status, json.dumps(body, separators=(",", ":")).encode()
+
+
+def inventory_writes(method: str, path: str, body: bytes) -> tuple[int, bytes] | None:
+    """inventory-service's order reservations as order-service calls them: a reserve is 201
+    echoing the request (capture contracts/inventory-service http/reserve-201.txt) unless a
+    line's SKU starts with OUT_OF_STOCK, then 409 with those lines' failures
+    (reserve-409-insufficient.txt); a release is 204 (release-204.txt); else None."""
+    if method != "POST":
+        return None
+    if RELEASE_PATH.match(path):
+        return 204, b""
+    if path != RESERVATIONS:
+        return None
+    request = json.loads(body)
+    failures = [
+        {"orderItemId": line["orderItemId"], "sku": line["sku"], "reason": "insufficient_stock"}
+        for line in request.get("items", [])
+        if str(line.get("sku", "")).startswith(OUT_OF_STOCK)
+    ]
+    if failures:
+        return _json(409, {"error": "Insufficient stock", "failures": failures})
+    return _json(201, request)
+
+
+def payment_writes(method: str, path: str, body: bytes) -> tuple[int, bytes] | None:
+    """payment-service's authorize as order-service calls it: 200 {authId, expiresAt seven
+    days on} (capture contracts/payment-service http/authorize-200.txt); DECLINING_METHOD
+    402 (authorize-402-declined.txt); UNKNOWN_METHOD 404 (authorize-404-method.txt);
+    else None."""
+    if (method, path) != ("POST", "/payments/authorize"):
+        return None
+    chosen = json.loads(body).get("paymentMethodId")
+    if chosen == DECLINING_METHOD:
+        return _json(402, {"error": "Payment declined", "reason": "insufficient_funds"})
+    if chosen == UNKNOWN_METHOD:
+        return _json(404, {"error": "Payment method not found"})
+    expires = (datetime.now(UTC) + timedelta(days=7)).isoformat().replace("+00:00", "Z")
+    return _json(200, {"authId": f"auth_{uuid.uuid4()}", "expiresAt": expires})
+
+
 PROFILES = (
     # Its outbox reaches Kafka through Debezium (the CDC group's stack), not a client.
     # Called by notification-service (recipient lookup) and the consumer probe.
@@ -105,6 +159,7 @@ PROFILES = (
         name="inventory-service",
         kafka=True,
         topics=("order-events", "fulfilment-events"),
+        writes=inventory_writes,
     ),
     # Postgres is its store and its outbox (`payment-events`, through Debezium); it
     # consumes OrderCancelled, DispatchConfirmed and DispatchFailed and dead-letters to
@@ -115,6 +170,19 @@ PROFILES = (
         kafka=True,
         topics=("order-events", "fulfilment-events"),
         settings=(("PAYMENT_EXPIRY_SWEEP_INTERVAL", "5s"),),
+        writes=payment_writes,
+    ),
+    # Postgres is its store and its outbox (`order-events`, through Debezium); Redis caches
+    # each customer's history (US-8.1). It consumes `payment-events` and
+    # `fulfilment-events` and dead-letters to `<topic>-dlq`; it calls inventory-service
+    # (reserve, release) and payment-service (authorize) at checkout (all-Rust Stage A,
+    # order).
+    ServiceProfile(
+        name="order-service",
+        kafka=True,
+        redis=True,
+        topics=("payment-events", "fulfilment-events"),
+        calls=("inventory-service", "payment-service"),
     ),
 )
 
