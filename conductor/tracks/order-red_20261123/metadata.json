@@ -1,0 +1,8 @@
+{
+  "track_id": "order-red_20261123",
+  "type": "feature",
+  "status": "in_progress",
+  "created_at": "2026-11-23T03:36:00Z",
+  "updated_at": "2026-11-23T03:36:00Z",
+  "description": "order-service RED: capture, profile, ORD F/D rows and checks seen red against the skeleton (gluon all-Rust Stage A)."
+}

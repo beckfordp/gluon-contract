@@ -6,6 +6,8 @@ This file tracks all major tracks for the project.
 
 ## Tracks
 
+- [~] **Track: order-service RED: capture, profile, ORD F/D rows and checks (all-Rust A order)**
+  *Link: [./tracks/order-red_20261123/](./tracks/order-red_20261123/)*
 
 ---
 
