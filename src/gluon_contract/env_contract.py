@@ -108,4 +108,5 @@ def service_env(
         if called not in endpoints.service_urls:
             raise MissingEndpointError(f"{service} reads {variable}: no stub for {called}")
         env[variable] = endpoints.service_urls[called]
+    env.update(needs.settings)
     return env

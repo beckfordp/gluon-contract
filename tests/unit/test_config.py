@@ -101,7 +101,8 @@ def test_the_service_is_required(tmp_path: Path) -> None:
         )
     assert raised.value.problems == (
         "CONTRACT_SERVICE (--service) is required: one of "
-        "user-service, notification-service, cart-service, catalog-service, inventory-service",
+        "user-service, notification-service, cart-service, catalog-service, inventory-service,"
+        " payment-service",
     )
 
 

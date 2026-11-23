@@ -61,6 +61,7 @@ def test_the_known_services_are_the_profiled_ones() -> None:
         "cart-service",
         "catalog-service",
         "inventory-service",
+        "payment-service",
     )
 
 
@@ -138,8 +139,8 @@ def test_a_profile_says_how_its_stub_answers_writes(monkeypatch: pytest.MonkeyPa
     """A service the harness stubs answers writes as its profile says (all-Rust Stage A
     P0.3); without a profile, or by default, none."""
     assert stub_writes("user-service")("POST", "/users", b"{}") is None
-    assert stub_writes("payment-service")("POST", "/payments", b"{}") is None
+    assert stub_writes("shipping-service")("POST", "/shipments", b"{}") is None
     answered = (201, b"{}")
-    payment = services.ServiceProfile(name="payment-service", writes=lambda m, p, b: answered)
-    monkeypatch.setattr(services, "PROFILES", (*services.PROFILES, payment))
-    assert stub_writes("payment-service")("POST", "/payments", b"{}") == answered
+    shipping = services.ServiceProfile(name="shipping-service", writes=lambda m, p, b: answered)
+    monkeypatch.setattr(services, "PROFILES", (*services.PROFILES, shipping))
+    assert stub_writes("shipping-service")("POST", "/shipments", b"{}") == answered

@@ -202,6 +202,16 @@ def test_the_variables_are_the_ones_gluon_local_sets(service: str) -> None:
     assert set(service_env(service, NOTIFICATION_ENDPOINTS, base_env={})) == expected
 
 
+def test_a_profiles_settings_are_set_as_gluon_local_sets_them() -> None:
+    """payment-service's sweep interval, as its values file sets it (5s, not 30s)."""
+    assert (
+        service_env("payment-service", NOTIFICATION_ENDPOINTS, base_env={})[
+            "PAYMENT_EXPIRY_SWEEP_INTERVAL"
+        ]
+        == "5s"
+    )
+
+
 def test_a_profiles_own_prefix_names_its_variables(monkeypatch: pytest.MonkeyPatch) -> None:
     """A service whose variables don't follow `<DOMAIN>_SERVICE` says so in its profile
     (gluon TD-44): the ports, and the URL a caller of it reads, use that prefix."""

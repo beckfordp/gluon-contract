@@ -48,6 +48,9 @@ class ServiceProfile:
     """How a stub standing in for it answers GETs, for a service that calls it."""
     writes: WriteAnswer = no_write
     """How that stub answers POSTs, PUTs, PATCHes and DELETEs (all-Rust Stage A P0.3)."""
+    settings: tuple[tuple[str, str], ...] = ()
+    """Fixed variables gluon-local's values file sets beyond the addresses, as (name, value)
+    (all-Rust Stage A, payment)."""
 
     def capture(self, root: Path = CONTRACTS_ROOT) -> Path:
         """What the Scala service was captured doing: its newest `contracts/<name>/<date>/`.
@@ -102,6 +105,16 @@ PROFILES = (
         name="inventory-service",
         kafka=True,
         topics=("order-events", "fulfilment-events"),
+    ),
+    # Postgres is its store and its outbox (`payment-events`, through Debezium); it
+    # consumes OrderCancelled, DispatchConfirmed and DispatchFailed and dead-letters to
+    # `<topic>-dlq`. Called by order-service and gshop; calls nothing (its gateway is
+    # simulated in-process; all-Rust Stage A, payment).
+    ServiceProfile(
+        name="payment-service",
+        kafka=True,
+        topics=("order-events", "fulfilment-events"),
+        settings=(("PAYMENT_EXPIRY_SWEEP_INTERVAL", "5s"),),
     ),
 )
 
