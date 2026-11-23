@@ -1,0 +1,4 @@
+d1f20cbf-f11f-4202-b0fc-9e8e2e58e07b|customer|7d1e4b2a-9c3f-4e8a-b5d6-1f2a3b4c5d6e|customer
+67bb1d3d-b24b-4766-af1d-ca22d87382af|operator|dev-operator|operator
+21b9cc86-711b-482b-ae46-b79acfe55e24|customer|7d1e4b2a-9c3f-4e8a-b5d6-1f2a3b4c5d6e|customer
+70b97a76-8936-4147-9b13-59ce3d9204af|system|payment-service|auth_expired

@@ -1,0 +1,5 @@
+cc8e465c-3964-4dc3-a1df-7e2c7b1177d3|capture_declined|open
+21b9cc86-711b-482b-ae46-b79acfe55e24|DispatchConfirmed rejected from cancelled|open
+6f0c5f58-20c0-447b-ac69-b545ef090c5d|PaymentAuthorizationExpired rejected from confirmed|open
+dd4fdfba-fe87-4436-a4b8-1e134fc2bc1e|DispatchFailed rejected from dispatched|open
+105fcd10-87ee-440a-9ac2-88735c7510ce|inventory release failed after DispatchFailed: Unexpected response from inventory-service: 503 Service Unavailable|open

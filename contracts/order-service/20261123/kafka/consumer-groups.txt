@@ -1,0 +1,4 @@
+GROUP TOPIC PARTITION CURRENT-OFFSET LOG-END-OFFSET
+GROUP TOPIC PARTITION CURRENT-OFFSET LOG-END-OFFSET
+order-service-fulfilment-events fulfilment-events 0 11 11
+order-service-payment-events payment-events 0 14 14

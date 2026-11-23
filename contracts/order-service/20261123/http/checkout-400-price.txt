@@ -1,0 +1,7 @@
+HTTP/1.1 400 Bad Request
+Date: Mon, 23 Nov 2026 03:42:42 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 71
+
+{"error":"unitPriceCents must be non-negative, got -1 for sku 'SKU-A'"}

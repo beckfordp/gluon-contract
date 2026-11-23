@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Date: Mon, 23 Nov 2026 03:43:26 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 211
+
+[{"orderId":"21b9cc86-711b-482b-ae46-b79acfe55e24","reason":"DispatchConfirmed rejected from cancelled","status":"open","createdAt":"2026-11-23T03:42:51.818897Z","operatorId":null,"note":null,"resolvedAt":null}]

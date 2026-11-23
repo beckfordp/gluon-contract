@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Date: Mon, 23 Nov 2026 03:43:26 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 1107
+
+[{"orderId":"105fcd10-87ee-440a-9ac2-88735c7510ce","reason":"inventory release failed after DispatchFailed: Unexpected response from inventory-service: 503 Service Unavailable","status":"open","createdAt":"2026-11-23T03:43:06.654754Z","operatorId":null,"note":null,"resolvedAt":null},{"orderId":"dd4fdfba-fe87-4436-a4b8-1e134fc2bc1e","reason":"DispatchFailed rejected from dispatched","status":"open","createdAt":"2026-11-23T03:43:04.632247Z","operatorId":null,"note":null,"resolvedAt":null},{"orderId":"6f0c5f58-20c0-447b-ac69-b545ef090c5d","reason":"PaymentAuthorizationExpired rejected from confirmed","status":"open","createdAt":"2026-11-23T03:43:03.446049Z","operatorId":null,"note":null,"resolvedAt":null},{"orderId":"21b9cc86-711b-482b-ae46-b79acfe55e24","reason":"DispatchConfirmed rejected from cancelled","status":"open","createdAt":"2026-11-23T03:42:51.818897Z","operatorId":null,"note":null,"resolvedAt":null},{"orderId":"cc8e465c-3964-4dc3-a1df-7e2c7b1177d3","reason":"capture_declined","status":"open","createdAt":"2026-11-23T03:42:48.158203Z","operatorId":null,"note":null,"resolvedAt":null}]

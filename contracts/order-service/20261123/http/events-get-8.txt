@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Date: Mon, 23 Nov 2026 03:43:25 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 614
+
+{"id":"6f0c5f58-20c0-447b-ac69-b545ef090c5d","customerId":"7d1e4b2a-9c3f-4e8a-b5d6-1f2a3b4c5d6e","totalCents":3098,"status":"confirmed","items":[{"id":"be523ee1-ba33-4e79-bbcb-05556142072a","sku":"SKU-CUP-002","productName":"Cup","unitPriceCents":500,"quantity":1},{"id":"4c81d8b9-1e9f-4ba7-8f75-054b1ef28921","sku":"SKU-MUG-001","productName":"Gluon Mug","unitPriceCents":1299,"quantity":2}],"createdAt":"2026-11-23T03:42:44.651012Z","updatedAt":"2026-11-23T03:42:54.294426Z","shippingAddress":{"line1":"1 Example Street","line2":"Flat 2","city":"London","postalCode":"EC1A 1AA","country":"GB"},"guestEmail":null}

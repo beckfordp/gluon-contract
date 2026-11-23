@@ -1,0 +1,7 @@
+HTTP/1.1 409 Conflict
+Date: Mon, 23 Nov 2026 03:42:42 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 104
+
+{"error":"Insufficient stock","reservationFailures":[{"sku":"SKU-OUT-1","reason":"insufficient_stock"}]}

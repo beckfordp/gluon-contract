@@ -1,0 +1,6 @@
+HTTP/1.1 308 Permanent Redirect
+Date: Mon, 23 Nov 2026 03:42:41 GMT
+Connection: keep-alive
+Location: ./docs/
+Content-Length: 0
+
