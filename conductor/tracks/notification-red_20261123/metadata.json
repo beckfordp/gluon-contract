@@ -1,7 +1,7 @@
 {
   "track_id": "notification-red_20261123",
   "type": "feature",
-  "status": "new",
+  "status": "completed",
   "created_at": "2026-11-23T07:05:00Z",
   "updated_at": "2026-11-23T07:05:00Z",
   "description": "notification-service RED: F16–F34 and D1/D2 checks (gluon all-Rust Stage A notification)."
