@@ -42,3 +42,6 @@ notification-service check groups (sandbox, after RPN-8):
 Laptop:
 - RUST-5.4: (laptop) Cluster mode with the Rust service deployed — REST group against gluon-local, the real `user-events` topic
 
+
+- [~] **Track: payment-service RED (all-Rust Stage A)**
+  *Link: [./tracks/payment-red_20261123/](./tracks/payment-red_20261123/)*
