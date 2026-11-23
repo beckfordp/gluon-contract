@@ -331,7 +331,11 @@ def test_the_cli_tallies_a_run_and_checks_the_catalogue(
     assert main(["tally", "shipping-service", str(log)]) == 0
     assert capsys.readouterr().out == ""
     report = tmp_path / "results.json"
-    report.write_text(_report((["NOTIF-F16"], ["expected"])))  # no check cites it
+    report.write_text(_report((["NOTIF-F16"], ["expected"])))
+    log.write_text(  # its check, green
+        "PASSED checks/test_notification_order_events_functional.py"
+        "::test_an_order_confirmed_sends_the_confirmation\n"
+    )
     assert main(["tally", "notification-service", str(log), str(report)]) == 0
     assert capsys.readouterr().out.startswith("functional 1/")
     assert main(["check"]) == 0

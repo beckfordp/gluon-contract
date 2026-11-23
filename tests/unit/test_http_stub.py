@@ -235,3 +235,13 @@ def test_gets_can_be_answered_otherwise_for_a_while() -> None:
             assert send(stub, "GET", "/orders/o-1", b"") == (200, b'{"id":"o-1"}')
             assert send(stub, "GET", "/orders/o-3", b"") == (404, b"")
         assert send(stub, "GET", "/orders/o-2", b"") == (404, b"")
+
+
+def test_forgotten_requests_are_not_listed_and_the_next_ones_are() -> None:
+    """After `forget_requests`, `requests` lists only what arrives afterwards."""
+    with HttpStub() as stub:
+        get(stub, "/a")
+        stub.forget_requests()
+        assert stub.requests() == []
+        get(stub, "/b")
+        assert [r.path for r in stub.requests()] == ["/b"]

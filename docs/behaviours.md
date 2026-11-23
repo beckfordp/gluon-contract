@@ -118,10 +118,17 @@ capture `contracts/notification-service/20261111` (event numbers are CAPTURE.sh'
 
 | Id | Behaviour | Source | Reachable via | Met by |
 |---|---|---|---|---|
-| NOTIF-F31 | `DispatchConfirmed` sends "Your order has shipped", listing its items | us-27 @US-27.4 scenario 1 | fulfilment-events `DispatchConfirmed`; capture ev 40; us-27 step "the operator picks, packs and dispatches my order" | us-27 scenario 1 |
+| NOTIF-F31 | `DispatchConfirmed` sends "Your order has shipped", giving its tracking number (its items are decoded, not listed: Scala `shippedEmail`) | us-27 @US-27.4 scenario 1 | fulfilment-events `DispatchConfirmed`; capture ev 40; us-27 step "the operator picks, packs and dispatches my order" | us-27 scenario 1 |
 | NOTIF-F32 | `DispatchFailed` sends "We couldn't ship your order" | us-27 @US-18.4 scenario 3 | fulfilment-events `DispatchFailed`; capture ev 41; us-27 step "the operator reports a problem" | us-27 scenario 3 |
 | NOTIF-F33 | A dispatch without items is dead-lettered on `fulfilment-events-dlq` | ADR 0010 | fulfilment-events, capture ev 42 | — (RPN-15) |
 | NOTIF-F34 | A customer nobody knows: the row is `unresolved` (`unknown_customer:…`), nothing sent | ADR 0025 | fulfilment-events, capture ev 43 | — (RPN-15) |
+
+### Docs
+
+| Id | Behaviour | Source | Reachable via | Met by |
+|---|---|---|---|---|
+| NOTIF-D1 | Swagger UI at `/docs/` loads `/docs/docs.yaml`, OpenAPI 3 describing exactly the Scala service's operations (`/emails`, the health checks) | Stage A decisions (D1); capture `contracts/notification-service/20261111` `openapi.yaml` | `GET /docs/`, `/docs/docs.yaml` | — |
+| NOTIF-D2 | `/docs/asyncapi.json` is AsyncAPI 3 receiving user-, order-, payment- and fulfilment-events, each message's required payload fields as Scala's; its page at `/docs/asyncapi/` names the channels | Stage A decisions (D2); capture `contracts/notification-service/20261111` `http/asyncapi-*.txt` | `GET /docs/asyncapi.json`, `/docs/asyncapi/` | — |
 
 ### Wire
 

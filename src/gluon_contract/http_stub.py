@@ -161,6 +161,12 @@ class HttpStub:
         with self._lock:
             return list(self._requests)
 
+    def forget_requests(self) -> None:
+        """Forgets every request so far: `requests` starts again from the next one (a
+        module's calls kept from the checks after it; all-Rust Stage A, notification)."""
+        with self._lock:
+            self._requests.clear()
+
     def wait_for_requests(self, count: int, *, timeout_s: float = 20.0) -> list[StubRequest]:
         """Waits until `count` requests have arrived.
 
