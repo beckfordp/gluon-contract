@@ -6,6 +6,8 @@ This file tracks all major tracks for the project.
 
 ## Tracks
 
+- [~] **Track: Capture redaction: no laptop paths in the all-Rust captures**
+  *Link: [./tracks/capture-redaction_20261123/](./tracks/capture-redaction_20261123/)*
 
 ---
 

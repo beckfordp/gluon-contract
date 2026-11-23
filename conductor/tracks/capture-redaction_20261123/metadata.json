@@ -1,0 +1,8 @@
+{
+  "track_id": "capture-redaction_20261123",
+  "type": "bug",
+  "status": "in_progress",
+  "created_at": "2026-11-23T13:00:00Z",
+  "updated_at": "2026-11-23T13:00:00Z",
+  "description": "Capture redaction: no laptop paths in the all-Rust Stage A captures (gluon all-Rust B6)"
+}
