@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Date: Mon, 23 Nov 2026 00:27:56 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 96
+
+{"authId":"auth_b1fced7e-721b-418c-84da-133e5f236409","expiresAt":"2026-11-30T00:27:56.511958Z"}

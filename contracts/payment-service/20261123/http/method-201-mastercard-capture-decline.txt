@@ -1,0 +1,7 @@
+HTTP/1.1 201 Created
+Date: Mon, 23 Nov 2026 00:27:54 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 98
+
+{"id":"068bcac8-3f77-40b0-960d-3f5cedad1517","last4":"4444","brand":"mastercard","expiry":"12/99"}

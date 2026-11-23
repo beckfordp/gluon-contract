@@ -1,0 +1,7 @@
+HTTP/1.1 201 Created
+Date: Mon, 23 Nov 2026 00:27:54 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 92
+
+{"id":"f96c9f93-32b4-4d5b-964d-67fb08911bfc","last4":"4242","brand":"visa","expiry":"12/99"}

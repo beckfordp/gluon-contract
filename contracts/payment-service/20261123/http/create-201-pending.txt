@@ -1,0 +1,7 @@
+HTTP/1.1 201 Created
+Date: Mon, 23 Nov 2026 00:27:55 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 216
+
+{"id":"f3c33474-990e-4057-a878-d484e8bffd3d","orderId":"00000000-0000-4000-8000-000000000004","amountCents":4999,"status":"pending","createdAt":"2026-11-23T00:27:55.746660Z","updatedAt":"2026-11-23T00:27:55.746660Z"}

@@ -1,0 +1,4 @@
+NO_HEADERS	k-bad	{not json
+NO_HEADERS	k-unrelated	{"eventId":"e0000000-0000-4000-8000-000000000022","eventType":"PickStarted","timestamp":"2026-11-22T10:00:00Z","source":"capture","correlationId":"c-22","payload":{"orderId":"x"}}
+NO_HEADERS	k-bad-payload	{"eventId":"e0000000-0000-4000-8000-000000000023","eventType":"DispatchFailed","timestamp":"2026-11-22T10:00:00Z","source":"capture","correlationId":"c-23","payload":{"orderId":"x"}}
+NO_HEADERS	k-no-items	{"eventId":"e0000000-0000-4000-8000-000000000024","eventType":"DispatchConfirmed","timestamp":"2026-11-22T10:00:00Z","source":"capture","correlationId":"c-24","payload":"orderId":"00000000-0000-4000-8000-000000000018"}

@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Date: Mon, 23 Nov 2026 00:29:01 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 751
+
+[{"orderId":"00000000-0000-4000-8000-000000000016","reason":"void_after_capture","status":"open","createdAt":"2026-11-23T00:28:25.772980Z","operatorId":null,"note":null,"resolvedAt":null},{"orderId":"00000000-0000-4000-8000-000000000015","reason":"void_after_capture","status":"open","createdAt":"2026-11-23T00:28:24.532759Z","operatorId":null,"note":null,"resolvedAt":null},{"orderId":"00000000-0000-4000-8000-000000000014","reason":"capture_after_void","status":"open","createdAt":"2026-11-23T00:28:23.086824Z","operatorId":null,"note":null,"resolvedAt":null},{"orderId":"00000000-0000-4000-8000-000000000019","reason":"capture_after_failed","status":"open","createdAt":"2026-11-23T00:28:17.723807Z","operatorId":null,"note":null,"resolvedAt":null}]

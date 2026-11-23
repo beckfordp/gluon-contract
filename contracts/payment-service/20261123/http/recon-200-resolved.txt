@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Date: Mon, 23 Nov 2026 00:29:01 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 242
+
+[{"orderId":"00000000-0000-4000-8000-000000000014","reason":"capture_after_void","status":"resolved","createdAt":"2026-11-23T00:28:23.086824Z","operatorId":"dev-operator","note":"Refunded manually","resolvedAt":"2026-11-23T00:29:01.923512Z"}]

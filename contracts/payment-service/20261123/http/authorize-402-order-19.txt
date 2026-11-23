@@ -1,0 +1,7 @@
+HTTP/1.1 402 Payment Required
+Date: Mon, 23 Nov 2026 00:27:56 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 58
+
+{"error":"Payment declined","reason":"insufficient_funds"}

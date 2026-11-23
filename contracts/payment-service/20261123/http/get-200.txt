@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Date: Mon, 23 Nov 2026 00:27:55 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 192
+
+{"id":"141a7190-55af-408e-99be-2306e37e5b76","orderId":"order-crud-1","amountCents":4999,"status":"pending","createdAt":"2026-11-23T00:27:55.119165Z","updatedAt":"2026-11-23T00:27:55.119165Z"}

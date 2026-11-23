@@ -1,0 +1,732 @@
+openapi: 3.1.0
+info:
+  title: Payment Service
+  version: '1.0'
+paths:
+  /payments:
+    post:
+      tags:
+      - payments
+      summary: Create a payment
+      description: 'Records a new payment in `pending` status for an order. `orderId`
+        is unique: a second payment for the same order is `409`. Does not charge,
+        authorize or publish an event — that is `POST /payments/authorize`.'
+      operationId: postPayments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePaymentRequest'
+            example:
+              orderId: 3f2b8c1e-5d4a-4e7b-9c6f-1a2b3c4d5e6f
+              amountCents: 4999
+        required: true
+      responses:
+        '201':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResponse'
+              example:
+                id: 9b2f1c3d-4e5a-4b6c-8d7e-9f0a1b2c3d4e
+                orderId: 3f2b8c1e-5d4a-4e7b-9c6f-1a2b3c4d5e6f
+                amountCents: 4999
+                status: pending
+                createdAt: '2026-11-01T12:00:00Z'
+                updatedAt: '2026-11-01T12:00:00Z'
+        '400':
+          description: '`orderId` is blank or `amountCents` isn''t positive.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: orderId is required
+        '409':
+          description: The order already has a payment.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Order 3f2b8c1e-5d4a-4e7b-9c6f-1a2b3c4d5e6f already has a payment
+  /payments/{id}:
+    get:
+      tags:
+      - payments
+      summary: Get a payment
+      description: One payment by its UUID. Read-only.
+      operationId: getPaymentsId
+      parameters:
+      - name: id
+        in: path
+        description: Payment id (UUID).
+        required: true
+        schema:
+          type: string
+        example: 9b2f1c3d-4e5a-4b6c-8d7e-9f0a1b2c3d4e
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResponse'
+              example:
+                id: 9b2f1c3d-4e5a-4b6c-8d7e-9f0a1b2c3d4e
+                orderId: 3f2b8c1e-5d4a-4e7b-9c6f-1a2b3c4d5e6f
+                amountCents: 4999
+                status: pending
+                createdAt: '2026-11-01T12:00:00Z'
+                updatedAt: '2026-11-01T12:00:00Z'
+        '404':
+          description: No payment with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Payment not found
+    delete:
+      tags:
+      - payments
+      summary: Delete a payment
+      description: Hard-deletes the payment record. No event published. `404` when
+        the id is unknown.
+      operationId: deletePaymentsId
+      parameters:
+      - name: id
+        in: path
+        description: Payment id (UUID).
+        required: true
+        schema:
+          type: string
+        example: 9b2f1c3d-4e5a-4b6c-8d7e-9f0a1b2c3d4e
+      responses:
+        '204':
+          description: ''
+        '404':
+          description: No payment with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Payment not found
+  /payments/methods:
+    post:
+      tags:
+      - payment-methods
+      summary: Create a payment method
+      description: Validates the card (length, digits, Luhn, expiry) and billing address,
+        then stores only a simulated token, last four digits, brand and expiry. The
+        PAN is never stored, logged or echoed back. Not idempotent — each call creates
+        a new method.
+      operationId: postPaymentsMethods
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePaymentMethodRequest'
+            example:
+              customerId: c1f2a3b4-5d6e-4f70-8a9b-0c1d2e3f4a5b
+              cardNumber: 4242 4242 4242 4242
+              expiry: 12/99
+              billingAddress:
+                line1: 1 High Street
+                line2: Flat 2
+                city: London
+                postalCode: SW1A 1AA
+                country: GB
+        required: true
+      responses:
+        '201':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentMethodResponse'
+              example:
+                id: 5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b
+                last4: '4242'
+                brand: visa
+                expiry: 12/99
+        '400':
+          description: '`customerId` is blank, the card fails validation (length,
+            digits, Luhn, or an expiry that isn''t `MM/YY` or is in the past), or
+            the billing address is invalid.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Invalid card number
+  /payments/authorize:
+    post:
+      tags:
+      - payments
+      summary: Authorize a payment
+      description: Places a hold for an order and records it as `authorized`, publishing
+        `PaymentAuthorized` via the outbox. A repeated identical request replays the
+        stored authorization (same `authId`/`expiresAt`, no second hold); a different
+        amount or payment method for the same order is `409`; a replayed decline is
+        `402` with the original reason. Declines are synchronous and publish nothing.
+      operationId: postPaymentsAuthorize
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthorizePaymentRequest'
+            example:
+              orderId: 3f2b8c1e-5d4a-4e7b-9c6f-1a2b3c4d5e6f
+              amountCents: 4999
+              paymentMethodId: 5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizePaymentResponse'
+              example:
+                authId: auth_2f1c3b4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                expiresAt: '2026-11-08T12:00:00Z'
+        '400':
+          description: '`orderId` is blank or `amountCents` isn''t positive.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: amountCents must be positive
+        '402':
+          description: The provider declined the hold.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeclinedResponse'
+              example:
+                error: Payment declined
+                reason: insufficient_funds
+        '404':
+          description: No payment method with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Payment method not found
+        '409':
+          description: The order already has a payment with a different amount or
+            payment method, its stored authorization has expired, or it is `pending`,
+            `captured` or `voided`.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Order already has a payment with a different amount or payment
+                  method
+        '500':
+          description: The stored payment is inconsistent (an authorization missing
+            `authId`/`expiresAt`, or a decline with no reason), or the payment couldn't
+            be recorded or read back.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Stored authorization is incomplete
+  /reconciliations:
+    get:
+      tags:
+      - reconciliations
+      summary: List reconciliation flags
+      description: The manual-reconciliation queue, newest first. Both filters are
+        optional and ANDed; an unknown status → 400 and an unknown orderId returns
+        an empty list. Unauthenticated local/demo read (ADM-4).
+      operationId: getReconciliations
+      parameters:
+      - name: status
+        in: query
+        description: 'open or resolved (default: both).'
+        required: false
+        schema:
+          type: string
+        example: open
+      - name: orderId
+        in: query
+        description: Only this order's flag.
+        required: false
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReconciliationResponse'
+              example:
+              - orderId: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                reason: capture_after_void
+                status: open
+                createdAt: '2026-11-02T10:15:30Z'
+        '400':
+          description: Only `resolved` is accepted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'Invalid reconciliation status: ''open'''
+  /reconciliations/{orderId}:
+    patch:
+      tags:
+      - reconciliations
+      summary: Resolve a reconciliation flag
+      description: 'Marks an open flag resolved, recording the operator id from the
+        token, an optional note and the timestamp. The first resolver wins: a repeat
+        is an idempotent 200 and never overwrites the original. 401 without a valid
+        token, 404 when no flag exists.'
+      operationId: patchReconciliationsOrderid
+      parameters:
+      - name: orderId
+        in: path
+        description: Order id whose flag to resolve.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      - name: Authorization
+        in: header
+        description: 'Dev operator token: `Bearer <token>` (ADR 0024/0026).'
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveReconciliationRequest'
+            example:
+              status: resolved
+              note: Refunded manually
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconciliationResponse'
+              example:
+                orderId: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                reason: capture_after_void
+                status: open
+                createdAt: '2026-11-02T10:15:30Z'
+        '400':
+          description: Only `resolved` is accepted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'Invalid reconciliation status: ''open'''
+        '401':
+          description: The dev operator token is absent, malformed or does not match.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Invalid operator token
+        '404':
+          description: No flag for this order.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Reconciliation flag not found
+  /payments/authorizations/{orderId}/expire:
+    post:
+      tags:
+      - payments
+      summary: Expire an authorization now (dev/demo)
+      description: 'Simulates authorization expiry for one order (ADM-5): pulls the
+        hold''s expiry to now and runs one sweep tick, so the payment is voided and
+        `PaymentAuthorizationExpired` is published through the normal US-20.1 path.
+        Requires the dev operator token (401). 404 when the order has no payment,
+        409 when it is not `authorized`.'
+      operationId: postPaymentsAuthorizationsOrderidExpire
+      parameters:
+      - name: orderId
+        in: path
+        description: Order id whose authorization to expire.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-5d4a-4e7b-9c6f-1a2b3c4d5e6f
+      - name: Authorization
+        in: header
+        description: 'Dev operator token: `Bearer <token>` (ADR 0024).'
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResponse'
+              example:
+                id: 9b2f1c3d-4e5a-4b6c-8d7e-9f0a1b2c3d4e
+                orderId: 3f2b8c1e-5d4a-4e7b-9c6f-1a2b3c4d5e6f
+                amountCents: 4999
+                status: voided
+                createdAt: '2026-11-01T12:00:00Z'
+                updatedAt: '2026-11-02T09:30:00Z'
+        '401':
+          description: The dev operator token is absent, malformed or does not match.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Invalid operator token
+        '404':
+          description: The order has no payment.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Payment not found
+        '409':
+          description: The payment is not a live authorization (already captured,
+            voided or failed).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Payment is captured, not authorized
+  /health:
+    get:
+      tags:
+      - health
+      summary: Liveness probe
+      description: '`200` while the process is up. Polled by Kubernetes.'
+      operationId: getHealth
+      responses:
+        '200':
+          description: ''
+  /health/ready:
+    get:
+      tags:
+      - health
+      summary: Readiness probe
+      description: '`200` when Postgres is reachable, `503` otherwise. Polled by Kubernetes.'
+      operationId: getHealthReady
+      responses:
+        '200':
+          description: ''
+        '503':
+          description: Postgres is unreachable.
+components:
+  schemas:
+    Address:
+      title: Address
+      description: Billing address stored with the method.
+      type: object
+      required:
+      - line1
+      - city
+      - postalCode
+      - country
+      properties:
+        line1:
+          description: Street address.
+          examples:
+          - 1 High Street
+          type: string
+        line2:
+          description: Optional second address line.
+          examples:
+          - Flat 2
+          type: string
+        city:
+          description: City or town.
+          examples:
+          - London
+          type: string
+        postalCode:
+          description: Postal code.
+          examples:
+          - SW1A 1AA
+          type: string
+        country:
+          description: ISO 3166-1 alpha-2 country code.
+          examples:
+          - GB
+          type: string
+    AuthorizePaymentRequest:
+      title: AuthorizePaymentRequest
+      description: An order to authorize, and the method to hold against.
+      type: object
+      required:
+      - orderId
+      - amountCents
+      - paymentMethodId
+      properties:
+        orderId:
+          description: Order id to authorize; non-blank.
+          examples:
+          - 3f2b8c1e-5d4a-4e7b-9c6f-1a2b3c4d5e6f
+          type: string
+        amountCents:
+          description: Amount to hold, in cents; must be positive.
+          examples:
+          - 4999
+          type: integer
+          format: int32
+        paymentMethodId:
+          description: Saved payment method (UUID) to authorize against.
+          examples:
+          - 5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b
+          type: string
+    AuthorizePaymentResponse:
+      title: AuthorizePaymentResponse
+      description: The placed hold.
+      type: object
+      required:
+      - authId
+      - expiresAt
+      properties:
+        authId:
+          description: Provider authorization id (the hold reference).
+          examples:
+          - auth_2f1c3b4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+          type: string
+        expiresAt:
+          description: Hold expiry (UTC); after this a capture is refused.
+          examples:
+          - '2026-11-08T12:00:00Z'
+          type: string
+          format: date-time
+    CreatePaymentMethodRequest:
+      title: CreatePaymentMethodRequest
+      description: A card and billing address to tokenize.
+      type: object
+      required:
+      - customerId
+      - cardNumber
+      - expiry
+      - billingAddress
+      properties:
+        customerId:
+          description: Customer id (UUID).
+          examples:
+          - c1f2a3b4-5d6e-4f70-8a9b-0c1d2e3f4a5b
+          type: string
+        cardNumber:
+          description: Simulated PAN. Validated (length, digits, Luhn) and immediately
+            tokenized; never stored, logged or returned.
+          examples:
+          - 4242 4242 4242 4242
+          type: string
+        expiry:
+          description: Card expiry, `MM/YY`; must not be in the past.
+          examples:
+          - 12/99
+          type: string
+        billingAddress:
+          $ref: '#/components/schemas/Address'
+    CreatePaymentRequest:
+      title: CreatePaymentRequest
+      description: A new payment to record.
+      type: object
+      required:
+      - orderId
+      - amountCents
+      properties:
+        orderId:
+          description: Order id this payment is for; non-blank, unique across payments.
+          examples:
+          - 3f2b8c1e-5d4a-4e7b-9c6f-1a2b3c4d5e6f
+          type: string
+        amountCents:
+          description: Amount to charge, in cents; must be positive.
+          examples:
+          - 4999
+          type: integer
+          format: int32
+    DeclinedResponse:
+      title: DeclinedResponse
+      description: The provider declined the authorization.
+      type: object
+      required:
+      - error
+      - reason
+      properties:
+        error:
+          description: Human-readable outcome.
+          examples:
+          - Payment declined
+          type: string
+        reason:
+          description: Provider decline reason.
+          examples:
+          - insufficient_funds
+          type: string
+    ErrorResponse:
+      title: ErrorResponse
+      description: A failed request.
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          description: Human-readable reason.
+          examples:
+          - Payment not found
+          type: string
+    PaymentMethodResponse:
+      title: PaymentMethodResponse
+      description: A tokenized payment method; never the PAN.
+      type: object
+      required:
+      - id
+      - last4
+      - brand
+      - expiry
+      properties:
+        id:
+          description: Payment method id (UUID).
+          examples:
+          - 5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b
+          type: string
+        last4:
+          description: Last four PAN digits.
+          examples:
+          - 4242
+          type: string
+        brand:
+          description: 'Card brand: `visa`, `mastercard`, `amex` or `other`.'
+          examples:
+          - visa
+          type: string
+        expiry:
+          description: Card expiry, `MM/YY`.
+          examples:
+          - 12/99
+          type: string
+    PaymentResponse:
+      title: PaymentResponse
+      description: A payment as stored.
+      type: object
+      required:
+      - id
+      - orderId
+      - amountCents
+      - status
+      - createdAt
+      - updatedAt
+      properties:
+        id:
+          description: Payment id (UUID).
+          examples:
+          - 9b2f1c3d-4e5a-4b6c-8d7e-9f0a1b2c3d4e
+          type: string
+        orderId:
+          description: Order id the payment is for.
+          examples:
+          - 3f2b8c1e-5d4a-4e7b-9c6f-1a2b3c4d5e6f
+          type: string
+        amountCents:
+          description: Amount to charge, in cents.
+          examples:
+          - 4999
+          type: integer
+          format: int32
+        status:
+          description: 'Lifecycle status: `pending`, `authorized`, `captured`, `failed`
+            or `voided`.'
+          examples:
+          - pending
+          type: string
+        createdAt:
+          description: Creation time (UTC).
+          examples:
+          - '2026-11-01T12:00:00Z'
+          type: string
+          format: date-time
+        updatedAt:
+          description: Last status change (UTC).
+          examples:
+          - '2026-11-01T12:00:00Z'
+          type: string
+          format: date-time
+    ReconciliationResponse:
+      title: ReconciliationResponse
+      description: One manual-reconciliation flag and its resolution state.
+      type: object
+      required:
+      - orderId
+      - reason
+      - status
+      - createdAt
+      properties:
+        orderId:
+          description: Order the flag belongs to.
+          examples:
+          - 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+          type: string
+        reason:
+          description: Why manual reconciliation is needed.
+          examples:
+          - capture_after_void
+          type: string
+        status:
+          description: open or resolved.
+          examples:
+          - open
+          type: string
+        createdAt:
+          description: When the flag was recorded.
+          type: string
+          format: date-time
+        operatorId:
+          description: Operator who resolved it, when resolved.
+          type: string
+        note:
+          description: Operator's note, when supplied.
+          type: string
+        resolvedAt:
+          description: When it was resolved.
+          type: string
+          format: date-time
+    ResolveReconciliationRequest:
+      title: ResolveReconciliationRequest
+      description: Resolve a reconciliation flag.
+      type: object
+      required:
+      - status
+      properties:
+        status:
+          description: Only `resolved` is accepted (ADM-4).
+          examples:
+          - resolved
+          type: string
+        note:
+          description: Optional operator note explaining the resolution.
+          examples:
+          - Refunded manually
+          type: string

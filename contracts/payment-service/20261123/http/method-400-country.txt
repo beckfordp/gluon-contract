@@ -1,0 +1,7 @@
+HTTP/1.1 400 Bad Request
+Date: Mon, 23 Nov 2026 00:27:54 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 54
+
+{"error":"country must be an ISO 3166-1 alpha-2 code"}

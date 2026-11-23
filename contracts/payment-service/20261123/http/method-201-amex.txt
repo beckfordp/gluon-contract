@@ -1,0 +1,7 @@
+HTTP/1.1 201 Created
+Date: Mon, 23 Nov 2026 00:27:54 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 92
+
+{"id":"4c84dc01-4867-4606-98d6-9b8c1bb5453c","last4":"0005","brand":"amex","expiry":"12/99"}
