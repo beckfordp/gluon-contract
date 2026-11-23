@@ -1,0 +1,789 @@
+openapi: 3.1.0
+info:
+  title: Fulfilment Service
+  version: '1.0'
+paths:
+  /fulfilment-tasks:
+    get:
+      tags:
+      - fulfilment-tasks
+      summary: List fulfilment tasks
+      description: Every pick/pack task, oldest first (createdAt). Optional `state`
+        filter; an unknown value is 400. Read directly from Postgres — no cache, so
+        results are always current.
+      operationId: getFulfilment-tasks
+      parameters:
+      - name: state
+        in: query
+        description: 'Filter by lifecycle state: `PENDING`, `PICKING`, `PACKED`, `DISPATCHED`
+          or `DISPATCH_FAILED`.'
+        required: false
+        schema:
+          type: string
+        example: PENDING
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TaskResponse'
+              example:
+              - orderId: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                state: DISPATCHED
+                items:
+                - sku: SKU-0042
+                  productName: Espresso cup
+                  quantity: 2
+                  unitPriceCents: 1250
+                shippingAddress:
+                  line1: 1 High Street
+                  line2: Flat 2
+                  city: London
+                  postalCode: SW1A 1AA
+                  country: GB
+                trackingNo: GLN-1A2B3C4D
+                carrier: DHL Express
+                createdAt: '2026-10-31T10:15:30Z'
+                updatedAt: '2026-10-31T10:20:00Z'
+        '400':
+          description: 'Invalid request input: an unknown `state` filter, or a blank
+            `trackingNo`/`carrier`/`reason`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'Unknown state: SHIPPED'
+  /fulfilment-tasks/{orderId}/start-picking:
+    post:
+      tags:
+      - fulfilment-tasks
+      summary: Start picking a task
+      description: Moves the task PENDING → PICKING. No event published. 404 if no
+        task exists; 409 from any other state (so repeating it while PICKING is a
+        409).
+      operationId: postFulfilment-tasksOrderidStart-picking
+      parameters:
+      - name: orderId
+        in: path
+        description: Order id (UUID) the task was created for. A malformed id returns
+          400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskResponse'
+              example:
+                orderId: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                state: DISPATCHED
+                items:
+                - sku: SKU-0042
+                  productName: Espresso cup
+                  quantity: 2
+                  unitPriceCents: 1250
+                shippingAddress:
+                  line1: 1 High Street
+                  line2: Flat 2
+                  city: London
+                  postalCode: SW1A 1AA
+                  country: GB
+                trackingNo: GLN-1A2B3C4D
+                carrier: DHL Express
+                createdAt: '2026-10-31T10:15:30Z'
+                updatedAt: '2026-10-31T10:20:00Z'
+        '404':
+          description: No task exists for this order id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Fulfilment task not found
+        '409':
+          description: The task can't move from its current state (wrong state for
+            this action, or already terminal).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Cannot transition order 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                  from PENDING
+  /fulfilment-tasks/{orderId}/pack:
+    post:
+      tags:
+      - fulfilment-tasks
+      summary: Mark a task packed
+      description: Moves the task PICKING → PACKED. No event published. 404 if no
+        task exists; 409 from any other state.
+      operationId: postFulfilment-tasksOrderidPack
+      parameters:
+      - name: orderId
+        in: path
+        description: Order id (UUID) the task was created for. A malformed id returns
+          400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskResponse'
+              example:
+                orderId: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                state: DISPATCHED
+                items:
+                - sku: SKU-0042
+                  productName: Espresso cup
+                  quantity: 2
+                  unitPriceCents: 1250
+                shippingAddress:
+                  line1: 1 High Street
+                  line2: Flat 2
+                  city: London
+                  postalCode: SW1A 1AA
+                  country: GB
+                trackingNo: GLN-1A2B3C4D
+                carrier: DHL Express
+                createdAt: '2026-10-31T10:15:30Z'
+                updatedAt: '2026-10-31T10:20:00Z'
+        '404':
+          description: No task exists for this order id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Fulfilment task not found
+        '409':
+          description: The task can't move from its current state (wrong state for
+            this action, or already terminal).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Cannot transition order 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                  from PENDING
+  /fulfilment-tasks/{orderId}/dispatch:
+    post:
+      tags:
+      - fulfilment-tasks
+      summary: Dispatch a task
+      description: Moves the task PACKED → DISPATCHED, records the tracking number
+        and carrier, and publishes `DispatchConfirmed` through the transactional outbox.
+        Blank `trackingNo`/`carrier` → 400. 404 if no task exists; 409 from any other
+        state. Not idempotent — a repeat is 409.
+      operationId: postFulfilment-tasksOrderidDispatch
+      parameters:
+      - name: orderId
+        in: path
+        description: Order id (UUID) the task was created for. A malformed id returns
+          400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DispatchRequest'
+            example:
+              trackingNo: GLN-1A2B3C4D
+              carrier: DHL Express
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskResponse'
+              example:
+                orderId: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                state: DISPATCHED
+                items:
+                - sku: SKU-0042
+                  productName: Espresso cup
+                  quantity: 2
+                  unitPriceCents: 1250
+                shippingAddress:
+                  line1: 1 High Street
+                  line2: Flat 2
+                  city: London
+                  postalCode: SW1A 1AA
+                  country: GB
+                trackingNo: GLN-1A2B3C4D
+                carrier: DHL Express
+                createdAt: '2026-10-31T10:15:30Z'
+                updatedAt: '2026-10-31T10:20:00Z'
+        '400':
+          description: 'Invalid request input: an unknown `state` filter, or a blank
+            `trackingNo`/`carrier`/`reason`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'Unknown state: SHIPPED'
+        '404':
+          description: No task exists for this order id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Fulfilment task not found
+        '409':
+          description: The task can't move from its current state (wrong state for
+            this action, or already terminal).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Cannot transition order 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                  from PENDING
+  /fulfilment-tasks/{orderId}/fail:
+    post:
+      tags:
+      - fulfilment-tasks
+      summary: Fail a task
+      description: Moves the task to DISPATCH_FAILED from PENDING, PICKING or PACKED,
+        records the reason, and publishes `DispatchFailed` through the transactional
+        outbox. Blank `reason` → 400. 404 if no task exists; 409 from a terminal state.
+      operationId: postFulfilment-tasksOrderidFail
+      parameters:
+      - name: orderId
+        in: path
+        description: Order id (UUID) the task was created for. A malformed id returns
+          400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FailRequest'
+            example:
+              reason: carrier_unavailable
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskResponse'
+              example:
+                orderId: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                state: DISPATCHED
+                items:
+                - sku: SKU-0042
+                  productName: Espresso cup
+                  quantity: 2
+                  unitPriceCents: 1250
+                shippingAddress:
+                  line1: 1 High Street
+                  line2: Flat 2
+                  city: London
+                  postalCode: SW1A 1AA
+                  country: GB
+                trackingNo: GLN-1A2B3C4D
+                carrier: DHL Express
+                createdAt: '2026-10-31T10:15:30Z'
+                updatedAt: '2026-10-31T10:20:00Z'
+        '400':
+          description: 'Invalid request input: an unknown `state` filter, or a blank
+            `trackingNo`/`carrier`/`reason`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'Unknown state: SHIPPED'
+        '404':
+          description: No task exists for this order id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Fulfilment task not found
+        '409':
+          description: The task can't move from its current state (wrong state for
+            this action, or already terminal).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Cannot transition order 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                  from PENDING
+  /fulfilment-tasks/{orderId}/simulate-next:
+    post:
+      tags:
+      - fulfilment-tasks
+      summary: Advance a task one step (simulation)
+      description: Demo-only; registered only when `fulfilment.simulation.enabled`.
+        Advances PENDING → PICKING → PACKED → DISPATCHED, minting a `GLN-XXXXXXXX`
+        tracking number and carrier `DHL Express`; with `forceFailure` it fails the
+        task instead. 404 if no task exists; 409 from a terminal state.
+      operationId: postFulfilment-tasksOrderidSimulate-next
+      parameters:
+      - name: orderId
+        in: path
+        description: Order id (UUID) the task was created for. A malformed id returns
+          400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulateRequest'
+            example:
+              forceFailure: true
+              reason: simulated dispatch failure
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskResponse'
+              example:
+                orderId: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                state: DISPATCHED
+                items:
+                - sku: SKU-0042
+                  productName: Espresso cup
+                  quantity: 2
+                  unitPriceCents: 1250
+                shippingAddress:
+                  line1: 1 High Street
+                  line2: Flat 2
+                  city: London
+                  postalCode: SW1A 1AA
+                  country: GB
+                trackingNo: GLN-1A2B3C4D
+                carrier: DHL Express
+                createdAt: '2026-10-31T10:15:30Z'
+                updatedAt: '2026-10-31T10:20:00Z'
+        '400':
+          description: 'Invalid value for: body'
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: No task exists for this order id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Fulfilment task not found
+        '409':
+          description: The task can't move from its current state (wrong state for
+            this action, or already terminal).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Cannot transition order 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                  from PENDING
+  /reconciliations:
+    get:
+      tags:
+      - reconciliations
+      summary: List reconciliation flags
+      description: The manual-reconciliation queue, newest first. Both filters are
+        optional and ANDed; an unknown status → 400 and an unknown orderId returns
+        an empty list. Unauthenticated local/demo read (ADM-4).
+      operationId: getReconciliations
+      parameters:
+      - name: status
+        in: query
+        description: 'open or resolved (default: both).'
+        required: false
+        schema:
+          type: string
+        example: open
+      - name: orderId
+        in: query
+        description: Only this order's flag.
+        required: false
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReconciliationResponse'
+              example:
+              - orderId: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                reason: cancel_after_dispatch
+                status: open
+                createdAt: '2026-11-02T10:15:30Z'
+        '400':
+          description: Only `resolved` is accepted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'Invalid reconciliation status: ''open'''
+  /reconciliations/{orderId}:
+    patch:
+      tags:
+      - reconciliations
+      summary: Resolve a reconciliation flag
+      description: 'Marks an open flag resolved, recording the operator id from the
+        token, an optional note and the timestamp. The first resolver wins: a repeat
+        is an idempotent 200 and never overwrites the original. 401 without a valid
+        token, 404 when no flag exists.'
+      operationId: patchReconciliationsOrderid
+      parameters:
+      - name: orderId
+        in: path
+        description: Order id (UUID) whose flag to resolve.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      - name: Authorization
+        in: header
+        description: 'Dev operator token: `Bearer <token>` (ADR 0024/0026).'
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveReconciliationRequest'
+            example:
+              status: resolved
+              note: Aborted after dispatch
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconciliationResponse'
+              example:
+                orderId: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                reason: cancel_after_dispatch
+                status: open
+                createdAt: '2026-11-02T10:15:30Z'
+        '400':
+          description: Only `resolved` is accepted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'Invalid reconciliation status: ''open'''
+        '401':
+          description: The dev operator token is absent, malformed or does not match.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Invalid operator token
+        '404':
+          description: No flag for this order.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Reconciliation flag not found
+  /health:
+    get:
+      tags:
+      - health
+      summary: Liveness check
+      description: 200 while the process is up.
+      operationId: getHealth
+      responses:
+        '200':
+          description: ''
+  /health/ready:
+    get:
+      tags:
+      - health
+      summary: Readiness check
+      description: 200 when Postgres answers a ping, else 503.
+      operationId: getHealthReady
+      responses:
+        '200':
+          description: ''
+        '503':
+          description: Postgres did not answer the readiness ping.
+components:
+  schemas:
+    Address:
+      title: Address
+      description: Where the order ships.
+      type: object
+      required:
+      - line1
+      - city
+      - postalCode
+      - country
+      properties:
+        line1:
+          description: First address line.
+          examples:
+          - 1 High Street
+          type: string
+        line2:
+          description: Second address line, if any.
+          examples:
+          - Flat 2
+          type: string
+        city:
+          description: City or town.
+          examples:
+          - London
+          type: string
+        postalCode:
+          description: Postcode / ZIP.
+          examples:
+          - SW1A 1AA
+          type: string
+        country:
+          description: ISO 3166-1 alpha-2 country code.
+          examples:
+          - GB
+          type: string
+    DispatchRequest:
+      title: DispatchRequest
+      description: 'Dispatch details: who is carrying the order and its tracking number.'
+      type: object
+      required:
+      - trackingNo
+      - carrier
+      properties:
+        trackingNo:
+          description: Carrier tracking number; non-blank.
+          examples:
+          - GLN-1A2B3C4D
+          type: string
+        carrier:
+          description: Carrier name; non-blank.
+          examples:
+          - DHL Express
+          type: string
+    ErrorResponse:
+      title: ErrorResponse
+      description: Error body.
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          description: Human-readable reason.
+          examples:
+          - Fulfilment task not found
+          type: string
+    FailRequest:
+      title: FailRequest
+      description: Why the task could not be dispatched.
+      type: object
+      required:
+      - reason
+      properties:
+        reason:
+          description: Failure reason; non-blank.
+          examples:
+          - carrier_unavailable
+          type: string
+    ReconciliationResponse:
+      title: ReconciliationResponse
+      description: One manual-reconciliation flag and its resolution state.
+      type: object
+      required:
+      - orderId
+      - reason
+      - status
+      - createdAt
+      properties:
+        orderId:
+          description: Order the flag belongs to.
+          examples:
+          - 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+          type: string
+        reason:
+          description: Why manual reconciliation is needed.
+          examples:
+          - cancel_after_dispatch
+          type: string
+        status:
+          description: open or resolved.
+          examples:
+          - open
+          type: string
+        createdAt:
+          description: When the flag was recorded.
+          type: string
+          format: date-time
+        operatorId:
+          description: Operator who resolved it, when resolved.
+          type: string
+        note:
+          description: Operator's note, when supplied.
+          type: string
+        resolvedAt:
+          description: When it was resolved.
+          type: string
+          format: date-time
+    ResolveReconciliationRequest:
+      title: ResolveReconciliationRequest
+      description: Resolve a reconciliation flag.
+      type: object
+      required:
+      - status
+      properties:
+        status:
+          description: Only `resolved` is accepted (ADM-4).
+          examples:
+          - resolved
+          type: string
+        note:
+          description: Optional operator note explaining the resolution.
+          examples:
+          - Aborted after dispatch
+          type: string
+    SimulateRequest:
+      title: SimulateRequest
+      description: Demo simulation options; both optional (send `{}` to advance one
+        step).
+      type: object
+      properties:
+        forceFailure:
+          description: Fail the task instead of advancing it.
+          examples:
+          - true
+          type: boolean
+        reason:
+          description: Failure reason when `forceFailure` is true; defaults to `Simulated
+            dispatch failure`.
+          examples:
+          - simulated dispatch failure
+          type: string
+    TaskResponse:
+      title: TaskResponse
+      description: 'A fulfilment task as stored: order snapshot, lifecycle state and
+        dispatch outcome.'
+      type: object
+      required:
+      - orderId
+      - state
+      - shippingAddress
+      - createdAt
+      - updatedAt
+      properties:
+        orderId:
+          description: Order id (UUID) from order-service.
+          examples:
+          - 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+          type: string
+        state:
+          description: Lifecycle state.
+          examples:
+          - PICKING
+          type: string
+        items:
+          description: Order lines snapshotted when the task was created.
+          type: array
+          items:
+            description: One order line as snapshotted when the task was created.
+            type: object
+            required:
+            - sku
+            - productName
+            - quantity
+            - unitPriceCents
+            properties:
+              sku:
+                description: Product SKU.
+                examples:
+                - SKU-0042
+                type: string
+              productName:
+                description: Product name at dispatch time.
+                examples:
+                - Espresso cup
+                type: string
+              quantity:
+                description: Units dispatched.
+                examples:
+                - 2
+                type: integer
+                format: int32
+              unitPriceCents:
+                description: Unit price, in cents.
+                examples:
+                - 1250
+                type: integer
+                format: int32
+        shippingAddress:
+          $ref: '#/components/schemas/Address'
+        trackingNo:
+          description: Carrier tracking number; present once DISPATCHED.
+          examples:
+          - GLN-1A2B3C4D
+          type: string
+        carrier:
+          description: Carrier name; present once DISPATCHED.
+          examples:
+          - DHL Express
+          type: string
+        failureReason:
+          description: Why dispatch failed; present once DISPATCH_FAILED.
+          examples:
+          - carrier_unavailable
+          type: string
+        createdAt:
+          description: When the task was created (UTC).
+          examples:
+          - '2026-10-31T10:15:30Z'
+          type: string
+          format: date-time
+        updatedAt:
+          description: When the task last changed (UTC).
+          examples:
+          - '2026-10-31T10:20:00Z'
+          type: string
+          format: date-time
