@@ -1,5 +1,3 @@
-<!-- SPDX-License-Identifier: MIT -->
-
 # Contract captures
 
 Each `<service>/<date>/` is one laptop capture of a Scala service's behaviour
