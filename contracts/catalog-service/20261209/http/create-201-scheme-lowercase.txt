@@ -1,0 +1,7 @@
+HTTP/1.1 201 Created
+Date: Wed, 09 Dec 2026 20:30:06 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 268
+
+{"id":"0a32e2d1-a0d8-48e1-9617-4549f080cc6e","name":"Lower","description":"d","priceCents":1,"sku":"SKU-LOWER","longDescription":null,"imageUrl":null,"imageAlt":null,"status":"active","createdAt":"2026-12-09T20:30:06.208155Z","updatedAt":"2026-12-09T20:30:06.208155Z"}

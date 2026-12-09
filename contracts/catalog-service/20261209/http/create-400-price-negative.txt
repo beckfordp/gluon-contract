@@ -1,0 +1,7 @@
+HTTP/1.1 400 Bad Request
+Date: Wed, 09 Dec 2026 20:30:05 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 49
+
+{"error":"priceCents must be at least 0, got -1"}

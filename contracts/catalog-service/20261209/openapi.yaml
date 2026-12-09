@@ -1,0 +1,707 @@
+openapi: 3.1.0
+info:
+  title: Catalog Service
+  version: '1.0'
+paths:
+  /catalogs:
+    get:
+      tags:
+      - catalogs
+      summary: List catalog entries
+      description: One page of card summaries (no `longDescription` — read `GET /catalogs/{id}`),
+        newest first (ties by id); `X-Total-Count` is the true total. Filtered by
+        `status` (default `active`, so retired products drop out of the storefront).
+        Optional `q` searches name and SKU (admin search). Unsearched pages are cached
+        per (status, limit, offset) with a 60s default TTL; every write invalidates
+        all cached pages; falls back to Postgres if Redis fails. Bad limit/offset/status/q
+        → 400.
+      operationId: getCatalogs
+      parameters:
+      - name: limit
+        in: query
+        description: Maximum entries to return (1–100, default 20).
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 20
+      - name: offset
+        in: query
+        description: Entries to skip (default 0).
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 0
+      - name: status
+        in: query
+        description: '`active` (default), `retired` or `all`.'
+        required: false
+        schema:
+          type: string
+        example: active
+      - name: q
+        in: query
+        description: Case-insensitive substring of `name` or `sku`; trimmed, blank
+          = no search, at most 100 characters. Searches are not cached.
+        required: false
+        schema:
+          type: string
+        example: submariner
+      responses:
+        '200':
+          description: ''
+          headers:
+            X-Total-Count:
+              description: Total entries matching `status` and `q`, independent of
+                limit/offset.
+              required: true
+              schema:
+                type: string
+              example: 42
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CatalogSummaryResponse'
+              example:
+              - id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                name: Rolex Submariner
+                description: Iconic diver's watch, 41mm stainless steel case
+                priceCents: 950000
+                sku: watch-rolex-submariner
+                imageUrl: https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800
+                imageAlt: Rolex Submariner on a dark background
+                status: active
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+        '400':
+          description: '`limit` outside 1–100, `offset` < 0, `status` not active,
+            retired or all, or `q` over 100 characters.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Invalid pagination parameters
+    post:
+      tags:
+      - catalogs
+      summary: Create a catalog entry
+      description: Adds a product, optionally with overlay copy (`longDescription`)
+        and an image (`imageUrl` + `imageAlt`). Rule breaks → 400; a `sku` already
+        in use → 409 (unique index), so repeating the same body is rejected rather
+        than duplicated. Invalidates cached list pages. Needs the operator token;
+        checked before anything else (401, then 400/404/409).
+      operationId: postCatalogs
+      parameters:
+      - name: Authorization
+        in: header
+        description: '`Bearer <operator token>` — the dev-only operator token (ADR
+          0024), not production auth.'
+        required: false
+        schema:
+          type: string
+        example: Bearer dev-operator-token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCatalogRequest'
+            example:
+              name: Rolex Submariner
+              description: Iconic diver's watch, 41mm stainless steel case
+              priceCents: 950000
+              sku: watch-rolex-submariner
+              longDescription: Launched in 1953, the Submariner set the standard for
+                dive watches.
+              imageUrl: https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800
+              imageAlt: Rolex Submariner on a dark background
+        required: true
+      responses:
+        '201':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                name: Rolex Submariner
+                description: Iconic diver's watch, 41mm stainless steel case
+                priceCents: 950000
+                sku: watch-rolex-submariner
+                longDescription: Launched in 1953, the Submariner set the standard
+                  for dive watches.
+                imageUrl: https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800
+                imageAlt: Rolex Submariner on a dark background
+                status: active
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+        '400':
+          description: 'The body breaks a catalog rule: blank `name`/`sku`, `priceCents`
+            < 0, or a bad image — not an absolute https `imageUrl` (max 2048), `imageUrl`
+            without non-blank `imageAlt` (max 300), or `imageAlt` without `imageUrl`;
+            on update, a `status` other than `active`/`retired`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: priceCents must be at least 0, got -1
+        '401':
+          description: The operator token is absent, malformed or does not match.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Invalid operator token
+        '409':
+          description: Another catalog entry already has this `sku`.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'sku already exists: watch-rolex-submariner'
+  /catalogs/{id}:
+    get:
+      tags:
+      - catalogs
+      summary: Get a catalog entry
+      description: Read from Postgres (not cached). Returns retired entries too (orders
+        and carts keep resolving their SKUs). 404 unknown id; 400 malformed id (tapir
+        decode failure).
+      operationId: getCatalogsId
+      parameters:
+      - name: id
+        in: path
+        description: Catalog id (UUID). A malformed id returns 400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                name: Rolex Submariner
+                description: Iconic diver's watch, 41mm stainless steel case
+                priceCents: 950000
+                sku: watch-rolex-submariner
+                longDescription: Launched in 1953, the Submariner set the standard
+                  for dive watches.
+                imageUrl: https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800
+                imageAlt: Rolex Submariner on a dark background
+                status: active
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+        '404':
+          description: No catalog with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Catalog not found
+    put:
+      tags:
+      - catalogs
+      summary: Update a catalog entry (replace)
+      description: Same as PATCH. Needs the operator token; checked before anything
+        else (401, then 400/404/409).
+      operationId: putCatalogsId
+      parameters:
+      - name: id
+        in: path
+        description: Catalog id (UUID). A malformed id returns 400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      - name: Authorization
+        in: header
+        description: '`Bearer <operator token>` — the dev-only operator token (ADR
+          0024), not production auth.'
+        required: false
+        schema:
+          type: string
+        example: Bearer dev-operator-token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCatalogRequest'
+            example:
+              name: Rolex Submariner
+              description: Iconic diver's watch, 41mm stainless steel case
+              priceCents: 950000
+              longDescription: Launched in 1953, the Submariner set the standard for
+                dive watches.
+              imageUrl: https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800
+              imageAlt: Rolex Submariner on a dark background
+              status: retired
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                name: Rolex Submariner
+                description: Iconic diver's watch, 41mm stainless steel case
+                priceCents: 950000
+                sku: watch-rolex-submariner
+                longDescription: Launched in 1953, the Submariner set the standard
+                  for dive watches.
+                imageUrl: https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800
+                imageAlt: Rolex Submariner on a dark background
+                status: active
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+        '400':
+          description: 'The body breaks a catalog rule: blank `name`/`sku`, `priceCents`
+            < 0, or a bad image — not an absolute https `imageUrl` (max 2048), `imageUrl`
+            without non-blank `imageAlt` (max 300), or `imageAlt` without `imageUrl`;
+            on update, a `status` other than `active`/`retired`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: priceCents must be at least 0, got -1
+        '401':
+          description: The operator token is absent, malformed or does not match.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Invalid operator token
+        '404':
+          description: No catalog with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Catalog not found
+    delete:
+      tags:
+      - catalogs
+      summary: Delete a catalog entry
+      description: 'Hard delete, for dev cleanup; operators retire instead (PATCH
+        `status: retired`), so past orders keep resolving the SKU. Repeating returns
+        404. Needs the operator token; checked before anything else (401, then 400/404/409).'
+      operationId: deleteCatalogsId
+      parameters:
+      - name: id
+        in: path
+        description: Catalog id (UUID). A malformed id returns 400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      - name: Authorization
+        in: header
+        description: '`Bearer <operator token>` — the dev-only operator token (ADR
+          0024), not production auth.'
+        required: false
+        schema:
+          type: string
+        example: Bearer dev-operator-token
+      responses:
+        '204':
+          description: ''
+        '401':
+          description: The operator token is absent, malformed or does not match.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Invalid operator token
+        '404':
+          description: No catalog with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Catalog not found
+    patch:
+      tags:
+      - catalogs
+      summary: Update a catalog entry
+      description: 'Full replace of the mutable fields: name/description/priceCents
+        required, `sku` immutable, omitted optional fields are cleared (`longDescription`,
+        `imageUrl`, `imageAlt`). `status` is the exception: omitted leaves it unchanged.
+        Retire with `status: retired`, restore with `status: active`. Safe to repeat
+        (only `updatedAt` advances). Body validated before lookup: 400, then 404.
+        Needs the operator token; checked before anything else (401, then 400/404/409).'
+      operationId: patchCatalogsId
+      parameters:
+      - name: id
+        in: path
+        description: Catalog id (UUID). A malformed id returns 400.
+        required: true
+        schema:
+          type: string
+        example: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+      - name: Authorization
+        in: header
+        description: '`Bearer <operator token>` — the dev-only operator token (ADR
+          0024), not production auth.'
+        required: false
+        schema:
+          type: string
+        example: Bearer dev-operator-token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCatalogRequest'
+            example:
+              name: Rolex Submariner
+              description: Iconic diver's watch, 41mm stainless steel case
+              priceCents: 950000
+              longDescription: Launched in 1953, the Submariner set the standard for
+                dive watches.
+              imageUrl: https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800
+              imageAlt: Rolex Submariner on a dark background
+              status: retired
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogResponse'
+              example:
+                id: 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+                name: Rolex Submariner
+                description: Iconic diver's watch, 41mm stainless steel case
+                priceCents: 950000
+                sku: watch-rolex-submariner
+                longDescription: Launched in 1953, the Submariner set the standard
+                  for dive watches.
+                imageUrl: https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800
+                imageAlt: Rolex Submariner on a dark background
+                status: active
+                createdAt: '2026-11-01T09:30:00Z'
+                updatedAt: '2026-11-01T09:45:00Z'
+        '400':
+          description: 'The body breaks a catalog rule: blank `name`/`sku`, `priceCents`
+            < 0, or a bad image — not an absolute https `imageUrl` (max 2048), `imageUrl`
+            without non-blank `imageAlt` (max 300), or `imageAlt` without `imageUrl`;
+            on update, a `status` other than `active`/`retired`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: priceCents must be at least 0, got -1
+        '401':
+          description: The operator token is absent, malformed or does not match.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Invalid operator token
+        '404':
+          description: No catalog with this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Catalog not found
+  /health:
+    get:
+      tags:
+      - health
+      summary: Liveness check
+      description: 200 while the process is up. Checks no dependencies.
+      operationId: getHealth
+      responses:
+        '200':
+          description: ''
+  /health/ready:
+    get:
+      tags:
+      - health
+      summary: Readiness check
+      description: 200 when Postgres answers a ping, else 503 (Redis is not checked).
+      operationId: getHealthReady
+      responses:
+        '200':
+          description: ''
+        '503':
+          description: Postgres didn't answer a ping.
+components:
+  schemas:
+    CatalogResponse:
+      title: CatalogResponse
+      description: A catalog entry as stored.
+      type: object
+      required:
+      - id
+      - name
+      - description
+      - priceCents
+      - sku
+      - status
+      - createdAt
+      - updatedAt
+      properties:
+        id:
+          description: Catalog id (UUID).
+          examples:
+          - 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+          type: string
+        name:
+          description: Product name.
+          examples:
+          - Rolex Submariner
+          type: string
+        description:
+          description: Short card tagline.
+          examples:
+          - Iconic diver's watch, 41mm stainless steel case
+          type: string
+        priceCents:
+          description: Price in cents.
+          examples:
+          - 950000
+          type: integer
+          format: int32
+        sku:
+          description: Stock-keeping unit.
+          examples:
+          - watch-rolex-submariner
+          type: string
+        longDescription:
+          description: Paragraph for the storefront product overlay, if any.
+          examples:
+          - Launched in 1953, the Submariner set the standard for dive watches.
+          type: string
+        imageUrl:
+          description: Product image URL (absolute https), if any.
+          examples:
+          - https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800
+          type: string
+        imageAlt:
+          description: Image alt text; present exactly when `imageUrl` is.
+          examples:
+          - Rolex Submariner on a dark background
+          type: string
+        status:
+          description: '`active` (on sale) or `retired` (hidden from the default list,
+            still readable by id).'
+          examples:
+          - active
+          type: string
+        createdAt:
+          description: When the entry was created (UTC).
+          examples:
+          - '2026-11-01T09:30:00Z'
+          type: string
+          format: date-time
+        updatedAt:
+          description: When the entry last changed (UTC).
+          examples:
+          - '2026-11-01T09:45:00Z'
+          type: string
+          format: date-time
+    CatalogSummaryResponse:
+      title: CatalogSummaryResponse
+      description: 'A catalog entry as listed: card fields only, no `longDescription`
+        (read it from `GET /catalogs/{id}`).'
+      type: object
+      required:
+      - id
+      - name
+      - description
+      - priceCents
+      - sku
+      - status
+      - createdAt
+      - updatedAt
+      properties:
+        id:
+          description: Catalog id (UUID).
+          examples:
+          - 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b90
+          type: string
+        name:
+          description: Product name.
+          examples:
+          - Rolex Submariner
+          type: string
+        description:
+          description: Short card tagline.
+          examples:
+          - Iconic diver's watch, 41mm stainless steel case
+          type: string
+        priceCents:
+          description: Price in cents.
+          examples:
+          - 950000
+          type: integer
+          format: int32
+        sku:
+          description: Stock-keeping unit.
+          examples:
+          - watch-rolex-submariner
+          type: string
+        imageUrl:
+          description: Product image URL (absolute https), if any.
+          examples:
+          - https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800
+          type: string
+        imageAlt:
+          description: Image alt text; present exactly when `imageUrl` is.
+          examples:
+          - Rolex Submariner on a dark background
+          type: string
+        status:
+          description: '`active` (on sale) or `retired` (hidden from the default list,
+            still readable by id).'
+          examples:
+          - active
+          type: string
+        createdAt:
+          description: When the entry was created (UTC).
+          examples:
+          - '2026-11-01T09:30:00Z'
+          type: string
+          format: date-time
+        updatedAt:
+          description: When the entry last changed (UTC).
+          examples:
+          - '2026-11-01T09:45:00Z'
+          type: string
+          format: date-time
+    CreateCatalogRequest:
+      title: CreateCatalogRequest
+      description: A new catalog entry.
+      type: object
+      required:
+      - name
+      - description
+      - priceCents
+      - sku
+      properties:
+        name:
+          description: Product name.
+          examples:
+          - Rolex Submariner
+          type: string
+        description:
+          description: What the product is.
+          examples:
+          - Iconic diver's watch, 41mm stainless steel case
+          type: string
+        priceCents:
+          description: Price in cents, at least 0.
+          examples:
+          - 950000
+          type: integer
+          format: int32
+        sku:
+          description: Stock-keeping unit.
+          examples:
+          - watch-rolex-submariner
+          type: string
+        longDescription:
+          description: Paragraph for the storefront product overlay. Optional, uncapped;
+            omitted on update clears it.
+          examples:
+          - Launched in 1953, the Submariner set the standard for dive watches.
+          type: string
+        imageUrl:
+          description: 'Product image: absolute https URL, at most 2048 characters.
+            Requires `imageAlt`; omitted on update clears it.'
+          examples:
+          - https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800
+          type: string
+        imageAlt:
+          description: Image alt text, non-blank, at most 300 characters. Required
+            with `imageUrl`, rejected without it.
+          examples:
+          - Rolex Submariner on a dark background
+          type: string
+    ErrorResponse:
+      title: ErrorResponse
+      description: Error body.
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          description: Human-readable reason.
+          examples:
+          - Catalog not found
+          type: string
+    UpdateCatalogRequest:
+      title: UpdateCatalogRequest
+      description: Fields to update; `sku` is immutable.
+      type: object
+      required:
+      - name
+      - description
+      - priceCents
+      properties:
+        name:
+          description: Product name.
+          examples:
+          - Rolex Submariner
+          type: string
+        description:
+          description: What the product is.
+          examples:
+          - Iconic diver's watch, 41mm stainless steel case
+          type: string
+        priceCents:
+          description: Price in cents, at least 0.
+          examples:
+          - 950000
+          type: integer
+          format: int32
+        longDescription:
+          description: Paragraph for the storefront product overlay. Optional, uncapped;
+            omitted on update clears it.
+          examples:
+          - Launched in 1953, the Submariner set the standard for dive watches.
+          type: string
+        imageUrl:
+          description: 'Product image: absolute https URL, at most 2048 characters.
+            Requires `imageAlt`; omitted on update clears it.'
+          examples:
+          - https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800
+          type: string
+        imageAlt:
+          description: Image alt text, non-blank, at most 300 characters. Required
+            with `imageUrl`, rejected without it.
+          examples:
+          - Rolex Submariner on a dark background
+          type: string
+        status:
+          description: '`active` or `retired`. Omitted leaves the status unchanged
+            (unlike the other optional fields), so a copy edit never un-retires a
+            product.'
+          examples:
+          - retired
+          type: string

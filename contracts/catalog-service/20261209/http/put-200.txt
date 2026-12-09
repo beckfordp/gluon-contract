@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Date: Wed, 09 Dec 2026 20:30:06 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 286
+
+{"id":"26978ebc-2eff-4069-8d6a-dab620b86880","name":"Classic Mug v3","description":"350ml","priceCents":1599,"sku":"SKU-MUG-001","longDescription":null,"imageUrl":null,"imageAlt":null,"status":"active","createdAt":"2026-12-09T20:30:05.794240Z","updatedAt":"2026-12-09T20:30:06.481750Z"}

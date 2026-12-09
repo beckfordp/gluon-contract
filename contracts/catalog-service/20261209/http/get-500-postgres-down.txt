@@ -1,0 +1,7 @@
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 09 Dec 2026 20:30:09 GMT
+Connection: keep-alive
+Content-Type: text/plain; charset=UTF-8
+Content-Length: 21
+
+Internal server error

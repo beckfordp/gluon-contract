@@ -1,0 +1,5 @@
+catalog-list:g0:active:1:1
+catalog-list:g0:active:20:0
+catalog-list:g0:active:5:10
+catalog-list:g0:all:20:0
+catalog-list:g0:retired:20:0

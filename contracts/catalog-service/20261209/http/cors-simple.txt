@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+Date: Wed, 09 Dec 2026 20:30:08 GMT
+Connection: keep-alive
+X-Total-Count: 2
+Content-Type: application/json
+Content-Length: 493
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: X-Total-Count
+
+[{"id":"39686f68-0acf-40f7-b2e0-b2049976ac11","name":"Cap","description":"d","priceCents":5,"sku":"SKU-CAP-003","imageUrl":null,"imageAlt":null,"status":"active","createdAt":"2026-12-09T20:30:07.661867Z","updatedAt":"2026-12-09T20:30:07.661867Z"},{"id":"0a32e2d1-a0d8-48e1-9617-4549f080cc6e","name":"Lower","description":"d","priceCents":1,"sku":"SKU-LOWER","imageUrl":null,"imageAlt":null,"status":"active","createdAt":"2026-12-09T20:30:06.208155Z","updatedAt":"2026-12-09T20:30:06.208155Z"}]

@@ -1,3 +1,0 @@
-catalog-list:1:1
-catalog-list:20:0
-catalog-list:5:10

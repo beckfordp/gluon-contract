@@ -1,7 +1,0 @@
-HTTP/1.1 201 Created
-Date: Sun, 22 Nov 2026 21:42:52 GMT
-Connection: keep-alive
-Content-Type: application/json
-Content-Length: 195
-
-{"id":"bb34cbdd-662d-40df-82a1-004b2aa438da","name":"Cap","description":"d","priceCents":5,"sku":"SKU-CAP-003","createdAt":"2026-11-22T21:42:52.614468Z","updatedAt":"2026-11-22T21:42:52.614468Z"}

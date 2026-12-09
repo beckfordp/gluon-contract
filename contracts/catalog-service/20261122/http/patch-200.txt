@@ -1,7 +1,0 @@
-HTTP/1.1 200 OK
-Date: Sun, 22 Nov 2026 21:42:51 GMT
-Connection: keep-alive
-Content-Type: application/json
-Content-Length: 213
-
-{"id":"cc3349fb-88e9-497d-a1b4-0982031a9162","name":"Classic Mug v2","description":"350ml","priceCents":1499,"sku":"SKU-MUG-001","createdAt":"2026-11-22T21:42:51.428527Z","updatedAt":"2026-11-22T21:42:51.708650Z"}

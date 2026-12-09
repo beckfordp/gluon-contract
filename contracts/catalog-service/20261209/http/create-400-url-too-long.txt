@@ -1,0 +1,7 @@
+HTTP/1.1 400 Bad Request
+Date: Wed, 09 Dec 2026 20:30:06 GMT
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 62
+
+{"error":"imageUrl must be at most 2048 characters, got 2057"}

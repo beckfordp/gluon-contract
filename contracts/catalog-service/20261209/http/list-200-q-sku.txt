@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+Date: Wed, 09 Dec 2026 20:30:07 GMT
+Connection: keep-alive
+X-Total-Count: 1
+Content-Type: application/json
+Content-Length: 265
+
+[{"id":"43539059-3be4-47b9-bf22-b2e7b94b35f9","name":"Logo Tee","description":"still retired","priceCents":0,"sku":"SKU-TEE-002","imageUrl":null,"imageAlt":null,"status":"retired","createdAt":"2026-12-09T20:30:05.844169Z","updatedAt":"2026-12-09T20:30:06.657218Z"}]

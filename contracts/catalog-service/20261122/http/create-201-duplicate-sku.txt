@@ -1,7 +1,0 @@
-HTTP/1.1 201 Created
-Date: Sun, 22 Nov 2026 21:42:51 GMT
-Connection: keep-alive
-Content-Type: application/json
-Content-Length: 201
-
-{"id":"02d27b0b-d197-4b1d-b4e5-7257e79f1cd0","name":"Mug again","description":"d","priceCents":1,"sku":"SKU-MUG-001","createdAt":"2026-11-22T21:42:51.499576Z","updatedAt":"2026-11-22T21:42:51.499576Z"}

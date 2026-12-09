@@ -1,7 +1,0 @@
-HTTP/1.1 400 Bad Request
-Date: Sun, 22 Nov 2026 21:42:51 GMT
-Connection: keep-alive
-Content-Type: text/plain; charset=UTF-8
-Content-Length: 105
-
-Invalid value for: body (Missing required field at 'description', Missing required field at 'priceCents')
