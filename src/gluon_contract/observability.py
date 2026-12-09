@@ -57,10 +57,15 @@ _LABEL_VALUES = re.compile(r"label_values\(\s*([a-zA-Z_:][a-zA-Z0-9_:]*)[^,)]*,\
 _HISTOGRAM_SERIES = re.compile(r"_(?:bucket|count|sum)$")
 
 
-def family(series: str) -> str:
-    """The family a series name belongs to: a histogram's `_bucket`/`_count`/`_sum`
-    series name the histogram (`metric_shapes` names it so)."""
-    return _HISTOGRAM_SERIES.sub("", series)
+def family(series: str, exposed: Mapping[str, MetricShape]) -> str | None:
+    """The family of `exposed` a queried series belongs to: itself (a gauge may end
+    in `_count`, `payments_uncaptured_count`), else the histogram whose
+    `_bucket`/`_count`/`_sum` series it is; None when the service exposes neither."""
+    if series in exposed:
+        return series
+    stem = _HISTOGRAM_SERIES.sub("", series)
+    shape = exposed.get(stem)
+    return stem if shape is not None and shape.type == "histogram" else None
 
 
 def references(query: str) -> dict[str, frozenset[str]]:
@@ -116,19 +121,18 @@ class Consumed:
 
 
 def consumed(queries: Mapping[str, list[str]]) -> dict[str, Consumed]:
-    """Each family the queries read (by consumer path), merged across consumers."""
+    """Each series the queries read (by consumer path), merged across consumers."""
     out: dict[str, Consumed] = {}
     for consumer, texts in queries.items():
         for text in texts:
             for series, labels in references(text).items():
-                name = family(series)
-                was = out.get(name, Consumed())
-                out[name] = Consumed(was.labels | labels, was.consumers | {consumer})
+                was = out.get(series, Consumed())
+                out[series] = Consumed(was.labels | labels, was.consumers | {consumer})
     return out
 
 
 def consumers(gluon_root: Path) -> dict[str, Consumed]:
-    """What the dashboards and alert rules under `gluon_root` read, by family."""
+    """What the dashboards and alert rules under `gluon_root` read, by series."""
     queries: dict[str, list[str]] = {}
     for path in sorted((gluon_root / DASHBOARDS).rglob("*.json")):
         document = json.loads(path.read_text(encoding="utf-8"))
@@ -151,14 +155,16 @@ class Owed:
 def owed(read: Mapping[str, Consumed], scala: Mapping[str, MetricShape]) -> dict[str, Owed]:
     """The families consumers read that the Scala service exposes, each with the
     consumers' labels the Scala service carries (scrape labels and runtime families
-    excepted)."""
+    excepted), merged across the series of a histogram."""
     out: dict[str, Owed] = {}
-    for name, use in read.items():
-        shape = scala.get(name)
-        if shape is None or name.startswith(RUNTIME_PREFIXES):
+    for series, use in read.items():
+        name = family(series, scala)
+        if name is None or name.startswith(RUNTIME_PREFIXES):
             continue
+        shape = scala[name]
         labels = (use.labels & shape.labels) - SCRAPE_LABELS - FAILURE_LABELS
-        out[name] = Owed(shape.type, frozenset(labels), use.consumers)
+        was = out.get(name, Owed(shape.type, frozenset(), frozenset()))
+        out[name] = Owed(shape.type, was.labels | labels, was.consumers | use.consumers)
     return out
 
 

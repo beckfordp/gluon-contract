@@ -16,12 +16,33 @@ pytestmark = pytest.mark.service("user-service")
 
 @pytest.mark.behaviour("USER-O1")
 def test_logs_are_what_filebeat_decodes_and_kibana_shows(harness: Harness) -> None:
-    """Source: gluon filebeat.yml, jobs/kibana-setup.yaml."""
+    """JSON lines Filebeat decodes, with the fields Kibana's saved search shows.
+
+    Source: capture stdout.log; gluon filebeat.yml, jobs/kibana-setup.yaml.
+    """
     assert_logs_as_the_pipeline_reads(harness, new_traceparent())
 
 
 @pytest.mark.behaviour("USER-O2")
+def test_db_client_connection_count(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
+    assert_exposes(
+        harness,
+        "db_client_connection_count",
+        "gauge",
+        frozenset({"db_client_connection_pool_name"}),
+    )
+
+
+@pytest.mark.behaviour("USER-O3")
 def test_db_client_connection_pending_requests(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
     assert_exposes(
         harness,
         "db_client_connection_pending_requests",
@@ -30,8 +51,12 @@ def test_db_client_connection_pending_requests(harness: Harness) -> None:
     )
 
 
-@pytest.mark.behaviour("USER-O3")
+@pytest.mark.behaviour("USER-O4")
 def test_db_client_connection_wait_time_seconds(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
     assert_exposes(
         harness,
         "db_client_connection_wait_time_seconds",
@@ -40,15 +65,23 @@ def test_db_client_connection_wait_time_seconds(harness: Harness) -> None:
     )
 
 
-@pytest.mark.behaviour("USER-O4")
+@pytest.mark.behaviour("USER-O5")
 def test_db_client_operation_duration_seconds(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
     assert_exposes(
         harness, "db_client_operation_duration_seconds", "histogram", frozenset({"db_operation"})
     )
 
 
-@pytest.mark.behaviour("USER-O5")
+@pytest.mark.behaviour("USER-O6")
 def test_http_server_request_duration_seconds(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
     assert_exposes(
         harness,
         "http_server_request_duration_seconds",
@@ -57,11 +90,19 @@ def test_http_server_request_duration_seconds(harness: Harness) -> None:
     )
 
 
-@pytest.mark.behaviour("USER-O6")
+@pytest.mark.behaviour("USER-O7")
 def test_users_logins_total(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
     assert_exposes(harness, "users_logins_total", "counter", frozenset())
 
 
-@pytest.mark.behaviour("USER-O7")
+@pytest.mark.behaviour("USER-O8")
 def test_users_registrations_total(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
     assert_exposes(harness, "users_registrations_total", "counter", frozenset({"outcome"}))

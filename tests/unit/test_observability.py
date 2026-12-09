@@ -19,11 +19,17 @@ from gluon_contract.observability import (
 GLUON = Path(__file__).resolve().parents[4]
 
 
-def test_a_histogram_series_names_its_family() -> None:
-    assert family("http_server_request_duration_seconds_bucket") == (
+def test_a_series_names_its_family() -> None:
+    exposed = {
+        "http_server_request_duration_seconds": MetricShape("histogram", frozenset(), ()),
+        "payments_uncaptured_count": MetricShape("gauge", frozenset(), ()),
+        "payments_uncaptured": MetricShape("gauge", frozenset(), ()),
+    }
+    assert family("http_server_request_duration_seconds_bucket", exposed) == (
         "http_server_request_duration_seconds"
     )
-    assert family("orders_placed_total") == "orders_placed_total"
+    assert family("payments_uncaptured_count", exposed) == "payments_uncaptured_count"
+    assert family("orders_placed_total", exposed) is None
 
 
 def test_a_query_reads_its_series_with_their_matchers_and_grouping() -> None:
@@ -69,14 +75,15 @@ def test_consumers_merge_per_family() -> None:
         "checkout_outcome_total": Consumed(
             frozenset({"outcome", "state"}), frozenset({"a.json", "b.yml"})
         ),
-        "h_seconds": Consumed(frozenset(), frozenset({"b.yml"})),
+        "h_seconds_count": Consumed(frozenset(), frozenset({"b.yml"})),
     }
 
 
 def test_owed_is_what_consumers_read_and_scala_exposes() -> None:
     read = {
         "checkout_outcome_total": Consumed(frozenset({"outcome", "service"}), frozenset({"a"})),
-        "db_seconds": Consumed(frozenset({"error_type", "db_operation"}), frozenset({"a"})),
+        "db_seconds_bucket": Consumed(frozenset({"error_type", "le"}), frozenset({"a"})),
+        "db_seconds_count": Consumed(frozenset({"db_operation"}), frozenset({"b"})),
         "jvm_memory_used_bytes": Consumed(frozenset(), frozenset({"a"})),
         "never_exposed": Consumed(frozenset(), frozenset({"a"})),
     }
@@ -87,7 +94,7 @@ def test_owed_is_what_consumers_read_and_scala_exposes() -> None:
     }
     assert owed(read, scala) == {
         "checkout_outcome_total": Owed("counter", frozenset({"outcome"}), frozenset({"a"})),
-        "db_seconds": Owed("histogram", frozenset({"db_operation"}), frozenset({"a"})),
+        "db_seconds": Owed("histogram", frozenset({"db_operation"}), frozenset({"a", "b"})),
     }
 
 

@@ -16,12 +16,33 @@ pytestmark = pytest.mark.service("inventory-service")
 
 @pytest.mark.behaviour("INV-O1")
 def test_logs_are_what_filebeat_decodes_and_kibana_shows(harness: Harness) -> None:
-    """Source: gluon filebeat.yml, jobs/kibana-setup.yaml."""
+    """JSON lines Filebeat decodes, with the fields Kibana's saved search shows.
+
+    Source: capture stdout.log; gluon filebeat.yml, jobs/kibana-setup.yaml.
+    """
     assert_logs_as_the_pipeline_reads(harness, new_traceparent())
 
 
 @pytest.mark.behaviour("INV-O2")
+def test_db_client_connection_count(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
+    assert_exposes(
+        harness,
+        "db_client_connection_count",
+        "gauge",
+        frozenset({"db_client_connection_pool_name"}),
+    )
+
+
+@pytest.mark.behaviour("INV-O3")
 def test_db_client_connection_pending_requests(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
     assert_exposes(
         harness,
         "db_client_connection_pending_requests",
@@ -30,8 +51,12 @@ def test_db_client_connection_pending_requests(harness: Harness) -> None:
     )
 
 
-@pytest.mark.behaviour("INV-O3")
+@pytest.mark.behaviour("INV-O4")
 def test_db_client_connection_wait_time_seconds(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
     assert_exposes(
         harness,
         "db_client_connection_wait_time_seconds",
@@ -40,15 +65,23 @@ def test_db_client_connection_wait_time_seconds(harness: Harness) -> None:
     )
 
 
-@pytest.mark.behaviour("INV-O4")
+@pytest.mark.behaviour("INV-O5")
 def test_db_client_operation_duration_seconds(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
     assert_exposes(
         harness, "db_client_operation_duration_seconds", "histogram", frozenset({"db_operation"})
     )
 
 
-@pytest.mark.behaviour("INV-O5")
+@pytest.mark.behaviour("INV-O6")
 def test_http_server_request_duration_seconds(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
     assert_exposes(
         harness,
         "http_server_request_duration_seconds",
@@ -57,20 +90,32 @@ def test_http_server_request_duration_seconds(harness: Harness) -> None:
     )
 
 
-@pytest.mark.behaviour("INV-O6")
+@pytest.mark.behaviour("INV-O7")
 def test_inventory_reservation_outcome_total(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
     assert_exposes(
         harness, "inventory_reservation_outcome_total", "counter", frozenset({"outcome"})
     )
 
 
-@pytest.mark.behaviour("INV-O7")
+@pytest.mark.behaviour("INV-O8")
 def test_purekafka_circuit_breaker_state(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
     assert_exposes(harness, "purekafka_circuit_breaker_state", "gauge", frozenset())
 
 
-@pytest.mark.behaviour("INV-O8")
+@pytest.mark.behaviour("INV-O9")
 def test_purekafka_consumer_event_age_seconds(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
     assert_exposes(
         harness,
         "purekafka_consumer_event_age_seconds",
@@ -79,16 +124,28 @@ def test_purekafka_consumer_event_age_seconds(harness: Harness) -> None:
     )
 
 
-@pytest.mark.behaviour("INV-O9")
+@pytest.mark.behaviour("INV-O10")
 def test_purekafka_dlq_published_total(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
     assert_exposes(harness, "purekafka_dlq_published_total", "counter", frozenset())
 
 
-@pytest.mark.behaviour("INV-O10")
+@pytest.mark.behaviour("INV-O11")
 def test_purekafka_retry_attempts_total(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
     assert_exposes(harness, "purekafka_retry_attempts_total", "counter", frozenset({"outcome"}))
 
 
-@pytest.mark.behaviour("INV-O11")
+@pytest.mark.behaviour("INV-O12")
 def test_reconciliation_flags_recorded_total(harness: Harness) -> None:
+    """Its type and the label names its consumers query.
+
+    Source: capture metrics.txt; the row's Consumer cell.
+    """
     assert_exposes(harness, "reconciliation_flags_recorded_total", "counter", frozenset({"reason"}))
