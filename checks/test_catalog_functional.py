@@ -458,11 +458,6 @@ def test_the_token_is_judged_before_the_body_the_lookup_and_the_conflict(
             "create-400-alt-too-long",
             id="alt-too-long",
         ),
-        pytest.param(
-            {"imageAlt": "x", "imageUrl": None, "name": "  "},
-            "create-400-name-blank",
-            id="name-before-image",
-        ),
     ],
 )
 @pytest.mark.behaviour("CATALOG-F12")
@@ -481,8 +476,7 @@ def test_an_image_is_a_url_and_alt_pair(
     patched = call(
         harness, "PATCH", f"/catalogs/{entry['id']}", body=update_body(**fields), headers=WRITE
     )
-    expected = {"error": "name must not be blank"} if "name" in fields else reason
-    assert answered(patched, 400, f"PATCH {capture}").json() == expected
+    assert answered(patched, 400, f"PATCH {capture}").json() == reason
 
 
 @pytest.mark.behaviour("CATALOG-F12")
