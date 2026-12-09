@@ -1,7 +1,7 @@
 # Behaviour catalogue
 
 What each service does, as behaviours a port must meet (gluon all-Rust prep P5; RPN-11
-retro actions 1-3), of three kinds (gluon all-Rust Stage A P0.2).
+retro actions 1-3), of four kinds (gluon all-Rust Stage A P0.2; observability 2026-12-09).
 
 ## Kinds of behaviour
 
@@ -9,9 +9,10 @@ Classify a behaviour by asking these in order; the first yes is its kind.
 
 | Order | Question | Kind | Id | Check group | In the bar | Why |
 |---|---|---|---|---|---|---|
-| 1 | Does it need sameness with the Scala service's **bytes** (JSON field order, headers, plain-text errors, envelopes, rows, metric/log/trace names, the Scala spec documents)? | **wire** | `<PREFIX>-W<n>` | `wire` | no | Byte identity is an exercise after the port: nothing gluon runs depends on it, and chasing it hid the functional gaps (sandbox turns 12–15) |
+| 1 | Does a named consumer in gluon **read it directly** — a metric family a Grafana dashboard or alert rule queries, a log field the log pipeline decodes or Kibana shows? | **observability** | `<PREFIX>-O<n>` | `observability` | yes (criterion O) | A port that drops it leaves a panel blank or an alert silent, with nothing failing; the consumer is named, so the row is checkable and retires with it |
 | 2 | Is it **documentation a person reads** (Swagger UI and its OpenAPI, the AsyncAPI document and page)? | **docs** | `<PREFIX>-D<n>` | `docs` | yes (criterion D) | Every service keeps its API documented; it is neither what a caller relies on nor bytes |
-| 3 | Otherwise: what a caller or consumer **observes** — a status and its meaning, a state change, an event and what it means | **functional** | `<PREFIX>-F<n>` | `functional` | yes (criterion F) | What gshop, the seed scripts, the other services and the acceptance suite rely on |
+| 3 | Is it what a caller or consumer **observes** through the service's interface — a status and its meaning, a state change, an event and what it means, state another implementation reads (outbox, shared cache keys)? | **functional** | `<PREFIX>-F<n>` | `functional` | yes (criterion F) | What gshop, the seed scripts, the other services and the acceptance suite rely on |
+| 4 | Otherwise: **sameness with the Scala service's bytes** (JSON field order, headers, plain-text errors, rows, metric/log/trace detail no consumer reads, the Scala spec documents) | **wire** | `<PREFIX>-W<n>` | `wire` | no | Byte identity is an exercise after the port: nothing gluon runs depends on it, and chasing it hid the functional gaps (sandbox turns 12–15) |
 
 Every service has two docs rows: `<PREFIX>-D1`, Swagger UI at `/docs/` loading
 `/docs/docs.yaml` (OpenAPI 3, exactly the routes served, real answers conform), and
@@ -20,11 +21,25 @@ service without events) with its page at `/docs/asyncapi/`. Behaviours every ser
 inherits from the template (health, readiness, logging) aren't catalogued unless
 something relies on them.
 
+Observability rows (`gluon_contract.observability`): one per log format (the fields
+`filebeat.yml` decodes and `jobs/kibana-setup.yaml` shows) and one per metric family a
+dashboard (`infra/k8s/observability/config/grafana/dashboards`) or alert rule
+(`.../config/rules`) queries **and** the Scala service exposes (its capture's
+`metrics.txt`): its type, and the queried label names the Scala service carries. Never
+owed: labels the scrape adds (`service`, `pod`, `job`, `instance`), `le`, `error_type`
+(only after a failure), and the JVM's and cats-effect's runtime families. The `Consumer`
+cell cites each reader's gluon path, backticked. Families appear only once recorded, so
+a service's observability checks scrape after its functional checks have driven it (same
+session; `test_<short>_observability.py` sorts after `_functional`).
+
 Rules CI holds (`gluon_contract.behaviours`): a check cites rows of **one kind**; a
-module named for a kind (`checks/test_<short>_functional.py`, `_docs`, `_wire`) holds
-checks of that kind only (gluon `bin/verify-port --group <kind>` runs one); a wire row
-refines a functional or docs row, or stands alone (`—`); an acceptance scenario cites
-functional rows only.
+module named for a kind (`checks/test_<short>_functional.py`, `_docs`, `_observability`,
+`_wire`) holds checks of that kind only (gluon `bin/verify-port --group <kind>` runs
+one); an observability row cites at least one consumer path, and every cited path exists
+in gluon (a row whose consumer is gone is wire); each service's metric rows are exactly
+the families its consumers read and its capture exposes (`tests/unit/test_observability_rows.py`);
+a wire row refines a functional or docs row, or stands alone (`—`); an acceptance
+scenario cites functional rows only.
 
 ## Rows
 
@@ -37,20 +52,20 @@ recipient resolution) is a row under each topic it occurs on.
 
 A check cites the rows it judges: `@pytest.mark.behaviour("NOTIF-F6", "NOTIF-W15")`. An
 acceptance scenario (gluon `tests/acceptance/features`) cites the functional rows it
-exercises with a tag on the scenario or its feature: `@NOTIF-F16`; never a docs or wire row, as
+exercises with a tag on the scenario or its feature: `@NOTIF-F16`; never a docs, observability or wire row, as
 a scenario sees what a user sees, not bytes. A row is **met** when a check or scenario
 cites it and every citing check and scenario passed. Scenarios count only given the
 Playwright JSON report of a run against the port (`bin/verify-port … --acceptance
 <report>`): a run against Scala never meets a Rust port's rows. "Met by" names what
 else meets it (the port's own tests); the checks and scenarios are found from their
 citations. gluon `bin/verify-port` prints, beside the check counts:
-`functional 15/34, docs 0/0, wire 14/23 (out of the bar), not reachable yet 0`.
+`functional 15/34, docs 0/0, observability 0/11, wire 14/23 (out of the bar), not reachable yet 0`.
 CI holds this file and the citations (the acceptance suite's tags too, when it sits
 beside this repo) to the rules (`gluon_contract.behaviours`,
 `tests/unit/test_behaviours.py`; `uv run python -m gluon_contract.behaviours check`).
 
 A section starts `## <service> (<PREFIX>)`; its tables sit under `### Functional`,
-`### Docs` and `### Wire`, a `####` heading per route or topic. A service without a section (or with an
+`### Docs`, `### Observability` and `### Wire`, a `####` heading per route or topic. A service without a section (or with an
 empty one) is not catalogued: its checks need not cite, and `verify-port` prints no
 tally for it.
 
@@ -130,6 +145,22 @@ capture `contracts/notification-service/20261111` (event numbers are CAPTURE.sh'
 | NOTIF-D1 | Swagger UI at `/docs/` loads `/docs/docs.yaml`, OpenAPI 3 describing exactly the Scala service's operations (`/emails`, the health checks) | Stage A decisions (D1); capture `contracts/notification-service/20261111` `openapi.yaml` | `GET /docs/`, `/docs/docs.yaml` | — |
 | NOTIF-D2 | `/docs/asyncapi.json` is AsyncAPI 3 receiving user-, order-, payment- and fulfilment-events, each message's required payload fields as Scala's; its page at `/docs/asyncapi/` names the channels | Stage A decisions (D2); capture `contracts/notification-service/20261111` `http/asyncapi-*.txt` | `GET /docs/asyncapi.json`, `/docs/asyncapi/` | — |
 
+### Observability
+
+| Id | Behaviour | Consumer | Source | Reachable via | Met by |
+|---|---|---|---|---|---|
+| NOTIF-O1 | Logs as the log pipeline reads them: each JSON line starts `{"@timestamp"`, carries `level`, `message` and `logger_name`, and a traced request's lines its `trace_id` and `span_id` | `infra/k8s/observability/config/filebeat.yml`, `infra/k8s/observability/jobs/kibana-setup.yaml` | capture `contracts/notification-service/20261111` `stdout.log` | a request with `traceparent` | — |
+| NOTIF-O2 | `db_client_connection_pending_requests`, a gauge, labelled `db_client_connection_pool_name` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-pods.json` | capture `contracts/notification-service/20261111` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| NOTIF-O3 | `db_client_connection_wait_time_seconds`, a histogram, labelled `db_client_connection_pool_name` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-pods.json` | capture `contracts/notification-service/20261111` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| NOTIF-O4 | `http_server_request_duration_seconds`, a histogram, labelled `http_request_method`, `http_response_status_code`, `http_route` | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/notification-service/20261111` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| NOTIF-O5 | `notifications_emails_total`, a counter, labelled `outcome` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json` | capture `contracts/notification-service/20261111` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| NOTIF-O6 | `purekafka_circuit_breaker_state`, a gauge | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/notification-service/20261111` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| NOTIF-O7 | `purekafka_consumer_event_age_seconds`, a histogram, labelled `messaging_consumer_group_name` | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json` | capture `contracts/notification-service/20261111` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| NOTIF-O8 | `purekafka_dlq_published_total`, a counter | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/notification-service/20261111` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| NOTIF-O9 | `purekafka_retry_attempts_total`, a counter, labelled `outcome` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/notification-service/20261111` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| NOTIF-O10 | `purerest_circuit_breaker_state`, a gauge | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json` | capture `contracts/notification-service/20261111` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| NOTIF-O11 | `purerest_retry_attempts_total`, a counter, labelled `outcome` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json` | capture `contracts/notification-service/20261111` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+
 ### Wire
 
 #### `/emails` and health
@@ -201,6 +232,7 @@ need them by group.
 | Id | Behaviour | Source | Reachable via | Met by |
 |---|---|---|---|---|
 | USER-F10 | A signup writes one outbox row, keyed by the user, that reaches user-events as `UserRegistered` (payload valid against the registered schema); a refused signup writes nothing | ADR 0010; notification-service's welcome email (NOTIF-F6) | `POST /users` → outbox → Debezium → `user-events` | `outbox.rs` |
+| USER-F14 | The outbox envelope is the shared one (what notification-service decodes), and the stand-in routes it as Debezium does | capture `contracts/user-service/20261109` `db/outbox.jsonl`; ADR 0010; gluon `debezium-connectors-register.yaml` | `POST /users` → outbox | `outbox.rs` |
 
 #### Stored credentials and configuration
 
@@ -217,6 +249,18 @@ need them by group.
 | USER-D1 | Swagger UI at `/docs/` loads `/docs/docs.yaml` (OpenAPI 3, the routes served; real answers conform to it) | Stage A decisions (D1); capture `contracts/user-service/20261109` `openapi.yaml` | `GET /docs`, `/docs/`, `/docs/docs.yaml` | `docs.rs` |
 | USER-D2 | `/docs/asyncapi.json` documents user-events; its page is served at `/docs/asyncapi/` | Stage A decisions (D2); capture `contracts/user-service/20261109` `asyncapi.json` | `GET /docs/asyncapi`, `/docs/asyncapi/` | `docs.rs` |
 
+### Observability
+
+| Id | Behaviour | Consumer | Source | Reachable via | Met by |
+|---|---|---|---|---|---|
+| USER-O1 | Logs as the log pipeline reads them: each JSON line starts `{"@timestamp"`, carries `level`, `message` and `logger_name`, and a traced request's lines its `trace_id` and `span_id` | `infra/k8s/observability/config/filebeat.yml`, `infra/k8s/observability/jobs/kibana-setup.yaml` | capture `contracts/user-service/20261109` `stdout.log` | a request with `traceparent` | — |
+| USER-O2 | `db_client_connection_pending_requests`, a gauge, labelled `db_client_connection_pool_name` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-pods.json` | capture `contracts/user-service/20261109` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| USER-O3 | `db_client_connection_wait_time_seconds`, a histogram, labelled `db_client_connection_pool_name` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-pods.json` | capture `contracts/user-service/20261109` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| USER-O4 | `db_client_operation_duration_seconds`, a histogram, labelled `db_operation` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-data-stores.json` | capture `contracts/user-service/20261109` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| USER-O5 | `http_server_request_duration_seconds`, a histogram, labelled `http_request_method`, `http_response_status_code`, `http_route` | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/user-service/20261109` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| USER-O6 | `users_logins_total`, a counter | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json` | capture `contracts/user-service/20261109` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| USER-O7 | `users_registrations_total`, a counter, labelled `outcome` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json` | capture `contracts/user-service/20261109` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+
 ### Wire
 
 | Id | Behaviour | Refines | Source | Reachable via | Met by |
@@ -225,7 +269,6 @@ need them by group.
 | USER-W2 | `/users/{id}` edges as Scala's: an uppercase id answered in lower case, Java `UUID.fromString` parsing, plain-text 400, 405 | USER-F7 | capture `contracts/user-service/20261109`; implicit behaviours 10–14 | `GET /users/{id}` | `routes.rs` |
 | USER-W3 | An unknown path is a plain-text 404 | — | capture `contracts/user-service/20261109` `http/unknown-path.txt` | `GET /nope` | `routes.rs` |
 | USER-W4 | A CORS preflight is answered as captured | USER-F8 | capture `contracts/user-service/20261109` `http/cors-preflight.txt` | `OPTIONS /users` | `routes.rs` |
-| USER-W5 | The outbox envelope is the shared one, and the stand-in routes it as Debezium does | USER-F10 | capture `contracts/user-service/20261109` `db/outbox.jsonl`; ADR 0010 | `POST /users` → outbox | `outbox.rs` |
 | USER-W6 | The schema is the Scala migrations'; passwords PBKDF2 and tokens SHA-256 hex as Scala stores them (a Scala hash logs in) | USER-F12 | Scala migrations; capture `contracts/user-service/20261109` `db/` | the database | `password.rs` |
 | USER-W7 | Logs: logstash fields, the startup line, request lines, the message catalogue, nothing secret | — | capture `contracts/user-service/20261109` `stdout.log` | any request | `logging.rs` |
 | USER-W8 | Metrics: the families, `http_route`, registrations and logins counted | — | capture `contracts/user-service/20261109` `metrics*.txt` | any request | `metrics.rs` |
@@ -265,6 +308,15 @@ text errors, metrics, logs) are out of the bar and not catalogued yet.
 | CART-D1 | Swagger UI at `/docs/` loads `/docs/docs.yaml`, OpenAPI 3 describing exactly the Scala service's operations | Stage A decisions (D1); capture `contracts/cart-service/20261122` `openapi.yaml` | `GET /docs/`, `/docs/docs.yaml` | cart-service-rs |
 | CART-D2 | `/docs/asyncapi.json` is an AsyncAPI 3 document with no channels; its page at `/docs/asyncapi/` says the service publishes and consumes nothing | Stage A decisions (D2); the Scala service serves none (capture `contracts/cart-service/20261122` `http/asyncapi-*.txt`: 404; all-Rust decision A6) | `GET /docs/asyncapi.json`, `/docs/asyncapi/` | cart-service-rs |
 
+### Observability
+
+| Id | Behaviour | Consumer | Source | Reachable via | Met by |
+|---|---|---|---|---|---|
+| CART-O1 | Logs as the log pipeline reads them: each JSON line starts `{"@timestamp"`, carries `level`, `message` and `logger_name`, and a traced request's lines its `trace_id` and `span_id` | `infra/k8s/observability/config/filebeat.yml`, `infra/k8s/observability/jobs/kibana-setup.yaml` | capture `contracts/cart-service/20261122` `stdout.log` | a request with `traceparent` | — |
+| CART-O2 | `cart_operations_total`, a counter, labelled `operation`, `outcome` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json` | capture `contracts/cart-service/20261122` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| CART-O3 | `db_client_operation_duration_seconds`, a histogram, labelled `db_operation` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-data-stores.json` | capture `contracts/cart-service/20261122` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| CART-O4 | `http_server_request_duration_seconds`, a histogram, labelled `http_request_method`, `http_response_status_code`, `http_route` | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/cart-service/20261122` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+
 ## catalog-service (CATALOG)
 
 Catalogued in gluon all-Rust Stage A (catalog RED) from what calls it: gshop's
@@ -299,6 +351,17 @@ are out of the bar and not catalogued yet.
 |---|---|---|---|---|
 | CATALOG-D1 | Swagger UI at `/docs/` loads `/docs/docs.yaml`, OpenAPI 3 describing exactly the Scala service's operations, with the `status` and `q` list parameters and the writes' 401 | Stage A decisions (D1); capture `contracts/catalog-service/20261209` `openapi.yaml` | `GET /docs/`, `/docs/docs.yaml` | catalog-service-rs |
 | CATALOG-D2 | `/docs/asyncapi.json` is an AsyncAPI 3 document with no channels; its page at `/docs/asyncapi/` says the service publishes and consumes nothing | Stage A decisions (D2); the Scala service serves none (capture `contracts/catalog-service/20261209` `http/asyncapi-*.txt`: 404; all-Rust decision A6) | `GET /docs/asyncapi.json`, `/docs/asyncapi/` | catalog-service-rs |
+
+### Observability
+
+| Id | Behaviour | Consumer | Source | Reachable via | Met by |
+|---|---|---|---|---|---|
+| CATALOG-O1 | Logs as the log pipeline reads them: each JSON line starts `{"@timestamp"`, carries `level`, `message` and `logger_name`, and a traced request's lines its `trace_id` and `span_id` | `infra/k8s/observability/config/filebeat.yml`, `infra/k8s/observability/jobs/kibana-setup.yaml` | capture `contracts/catalog-service/20261209` `stdout.log` | a request with `traceparent` | — |
+| CATALOG-O2 | `catalog_cache_requests_total`, a counter, labelled `result` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json` | capture `contracts/catalog-service/20261209` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| CATALOG-O3 | `db_client_connection_pending_requests`, a gauge, labelled `db_client_connection_pool_name` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-pods.json` | capture `contracts/catalog-service/20261209` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| CATALOG-O4 | `db_client_connection_wait_time_seconds`, a histogram, labelled `db_client_connection_pool_name` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-pods.json` | capture `contracts/catalog-service/20261209` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| CATALOG-O5 | `db_client_operation_duration_seconds`, a histogram, labelled `db_operation` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-data-stores.json` | capture `contracts/catalog-service/20261209` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| CATALOG-O6 | `http_server_request_duration_seconds`, a histogram, labelled `http_request_method`, `http_response_status_code`, `http_route` | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/catalog-service/20261209` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
 
 ## inventory-service (INV)
 
@@ -338,6 +401,22 @@ Postgres is its store. Wire rows are out of the bar and not catalogued yet.
 | INV-D1 | Swagger UI at `/docs/` loads `/docs/docs.yaml`, OpenAPI 3 describing exactly the Scala service's operations | Stage A decisions (D1); capture `contracts/inventory-service/20261122` `openapi.yaml` | `GET /docs/`, `/docs/docs.yaml` | inventory-service-rs |
 | INV-D2 | `/docs/asyncapi.json` is AsyncAPI 3 receiving OrderCancelled on `order-events` and DispatchConfirmed on `fulfilment-events`, payloads' required fields as Scala's; its page at `/docs/asyncapi/` names both | Stage A decisions (D2); capture `contracts/inventory-service/20261122` `http/asyncapi-*.txt` | `GET /docs/asyncapi.json`, `/docs/asyncapi/` | inventory-service-rs |
 
+### Observability
+
+| Id | Behaviour | Consumer | Source | Reachable via | Met by |
+|---|---|---|---|---|---|
+| INV-O1 | Logs as the log pipeline reads them: each JSON line starts `{"@timestamp"`, carries `level`, `message` and `logger_name`, and a traced request's lines its `trace_id` and `span_id` | `infra/k8s/observability/config/filebeat.yml`, `infra/k8s/observability/jobs/kibana-setup.yaml` | capture `contracts/inventory-service/20261122` `stdout.log` | a request with `traceparent` | — |
+| INV-O2 | `db_client_connection_pending_requests`, a gauge, labelled `db_client_connection_pool_name` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-pods.json` | capture `contracts/inventory-service/20261122` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| INV-O3 | `db_client_connection_wait_time_seconds`, a histogram, labelled `db_client_connection_pool_name` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-pods.json` | capture `contracts/inventory-service/20261122` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| INV-O4 | `db_client_operation_duration_seconds`, a histogram, labelled `db_operation` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-data-stores.json` | capture `contracts/inventory-service/20261122` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| INV-O5 | `http_server_request_duration_seconds`, a histogram, labelled `http_request_method`, `http_response_status_code`, `http_route` | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/inventory-service/20261122` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| INV-O6 | `inventory_reservation_outcome_total`, a counter, labelled `outcome` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json` | capture `contracts/inventory-service/20261122` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| INV-O7 | `purekafka_circuit_breaker_state`, a gauge | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/inventory-service/20261122` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| INV-O8 | `purekafka_consumer_event_age_seconds`, a histogram, labelled `messaging_consumer_group_name` | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json` | capture `contracts/inventory-service/20261122` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| INV-O9 | `purekafka_dlq_published_total`, a counter | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/inventory-service/20261122` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| INV-O10 | `purekafka_retry_attempts_total`, a counter, labelled `outcome` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/inventory-service/20261122` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| INV-O11 | `reconciliation_flags_recorded_total`, a counter, labelled `reason` | `infra/k8s/observability/config/rules/reconciliation.yml` | capture `contracts/inventory-service/20261122` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+
 ## fulfilment-service (FUL)
 
 Catalogued in gluon all-Rust Stage A (fulfilment RED) from what calls it: the gshop admin
@@ -374,6 +453,28 @@ catalogued yet.
 |---|---|---|---|---|
 | FUL-D1 | Swagger UI at `/docs/` loads `/docs/docs.yaml`, OpenAPI 3 describing exactly the Scala service's operations | Stage A decisions (D1); capture `contracts/fulfilment-service/20261123` `openapi.yaml` | `GET /docs/`, `/docs/docs.yaml` | fulfilment-service-rs |
 | FUL-D2 | `/docs/asyncapi.json` is AsyncAPI 3 sending DispatchConfirmed and DispatchFailed on `fulfilment-events`, receiving PaymentAuthorized on `payment-events` and OrderCancelled on `order-events`, payloads' required fields as Scala's; its page at `/docs/asyncapi/` names them | Stage A decisions (D2); capture `contracts/fulfilment-service/20261123` `http/asyncapi-*.txt` | `GET /docs/asyncapi.json`, `/docs/asyncapi/` | fulfilment-service-rs |
+
+### Observability
+
+| Id | Behaviour | Consumer | Source | Reachable via | Met by |
+|---|---|---|---|---|---|
+| FUL-O1 | Logs as the log pipeline reads them: each JSON line starts `{"@timestamp"`, carries `level`, `message` and `logger_name`, and a traced request's lines its `trace_id` and `span_id` | `infra/k8s/observability/config/filebeat.yml`, `infra/k8s/observability/jobs/kibana-setup.yaml` | capture `contracts/fulfilment-service/20261123` `stdout.log` | a request with `traceparent` | — |
+| FUL-O2 | `db_client_connection_pending_requests`, a gauge, labelled `db_client_connection_pool_name` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-pods.json` | capture `contracts/fulfilment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| FUL-O3 | `db_client_connection_wait_time_seconds`, a histogram, labelled `db_client_connection_pool_name` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-pods.json` | capture `contracts/fulfilment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| FUL-O4 | `db_client_operation_duration_seconds`, a histogram, labelled `db_operation` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-data-stores.json` | capture `contracts/fulfilment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| FUL-O5 | `fulfilment_backlog_oldest_age_seconds`, a gauge, labelled `state` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json` | capture `contracts/fulfilment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| FUL-O6 | `fulfilment_backlog_size`, a gauge, labelled `state` | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json` | capture `contracts/fulfilment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| FUL-O7 | `fulfilment_step_duration_seconds`, a histogram, labelled `from`, `to` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json` | capture `contracts/fulfilment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| FUL-O8 | `fulfilment_tasks_total`, a counter | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json` | capture `contracts/fulfilment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| FUL-O9 | `fulfilment_transitions_total`, a counter, labelled `to` | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json` | capture `contracts/fulfilment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| FUL-O10 | `http_server_request_duration_seconds`, a histogram, labelled `http_request_method`, `http_response_status_code`, `http_route` | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/fulfilment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| FUL-O11 | `purekafka_circuit_breaker_state`, a gauge | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/fulfilment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| FUL-O12 | `purekafka_consumer_event_age_seconds`, a histogram, labelled `messaging_consumer_group_name` | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json` | capture `contracts/fulfilment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| FUL-O13 | `purekafka_dlq_published_total`, a counter | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/fulfilment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| FUL-O14 | `purekafka_retry_attempts_total`, a counter, labelled `outcome` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/fulfilment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| FUL-O15 | `purerest_circuit_breaker_state`, a gauge | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json` | capture `contracts/fulfilment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| FUL-O16 | `purerest_retry_attempts_total`, a counter, labelled `outcome` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json` | capture `contracts/fulfilment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| FUL-O17 | `reconciliation_flags_recorded_total`, a counter, labelled `reason` | `infra/k8s/observability/config/rules/reconciliation.yml` | capture `contracts/fulfilment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
 
 ## payment-service (PAY)
 
@@ -413,6 +514,26 @@ consumes: `order-events` and `fulfilment-events`; and what it writes to its outb
 |---|---|---|---|---|
 | PAY-D1 | Swagger UI at `/docs/` loads `/docs/docs.yaml`, OpenAPI 3 describing exactly the Scala service's operations | Stage A decisions (D1); capture `contracts/payment-service/20261123` `openapi.yaml` | `GET /docs/`, `/docs/docs.yaml` | payment-service-rs |
 | PAY-D2 | `/docs/asyncapi.json` is AsyncAPI 3 sending PaymentAuthorized, PaymentCaptured, PaymentFailed and PaymentAuthorizationExpired on `payment-events`, receiving DispatchConfirmed and DispatchFailed on `fulfilment-events` and OrderCancelled on `order-events`, payloads' required fields as Scala's; its page at `/docs/asyncapi/` names them | Stage A decisions (D2); capture `contracts/payment-service/20261123` `http/asyncapi-*.txt` | `GET /docs/asyncapi.json`, `/docs/asyncapi/` | payment-service-rs |
+
+### Observability
+
+| Id | Behaviour | Consumer | Source | Reachable via | Met by |
+|---|---|---|---|---|---|
+| PAY-O1 | Logs as the log pipeline reads them: each JSON line starts `{"@timestamp"`, carries `level`, `message` and `logger_name`, and a traced request's lines its `trace_id` and `span_id` | `infra/k8s/observability/config/filebeat.yml`, `infra/k8s/observability/jobs/kibana-setup.yaml` | capture `contracts/payment-service/20261123` `stdout.log` | a request with `traceparent` | — |
+| PAY-O2 | `db_client_connection_pending_requests`, a gauge, labelled `db_client_connection_pool_name` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-pods.json` | capture `contracts/payment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| PAY-O3 | `db_client_connection_wait_time_seconds`, a histogram, labelled `db_client_connection_pool_name` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-pods.json` | capture `contracts/payment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| PAY-O4 | `db_client_operation_duration_seconds`, a histogram, labelled `db_operation` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-data-stores.json` | capture `contracts/payment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| PAY-O5 | `http_server_request_duration_seconds`, a histogram, labelled `http_request_method`, `http_response_status_code`, `http_route` | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/payment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| PAY-O6 | `payments_authorizations_expired_total`, a counter | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json` | capture `contracts/payment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| PAY-O7 | `payments_authorize_outcome_total`, a counter, labelled `outcome` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json` | capture `contracts/payment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| PAY-O8 | `payments_capture_outcome_total`, a counter, labelled `outcome` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json` | capture `contracts/payment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| PAY-O9 | `payments_uncaptured_oldest_age_seconds`, a gauge | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json` | capture `contracts/payment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| PAY-O10 | `payments_voided_total`, a counter | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json` | capture `contracts/payment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| PAY-O11 | `purekafka_circuit_breaker_state`, a gauge | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/payment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| PAY-O12 | `purekafka_consumer_event_age_seconds`, a histogram, labelled `messaging_consumer_group_name` | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json` | capture `contracts/payment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| PAY-O13 | `purekafka_dlq_published_total`, a counter | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/payment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| PAY-O14 | `purekafka_retry_attempts_total`, a counter, labelled `outcome` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/payment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| PAY-O15 | `reconciliation_flags_recorded_total`, a counter, labelled `reason` | `infra/k8s/observability/config/rules/reconciliation.yml` | capture `contracts/payment-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
 
 ## order-service (ORDER)
 
@@ -454,3 +575,23 @@ bar and not catalogued yet.
 |---|---|---|---|---|
 | ORDER-D1 | Swagger UI at `/docs/` loads `/docs/docs.yaml`, OpenAPI 3 describing exactly the Scala service's operations | Stage A decisions (D1); capture `contracts/order-service/20261123` `openapi.yaml` | `GET /docs/`, `/docs/docs.yaml` | order-service-rs |
 | ORDER-D2 | `/docs/asyncapi.json` is AsyncAPI 3 sending OrderConfirmed, OrderPaymentFailed and OrderCancelled on `order-events`, receiving PaymentCaptured, PaymentAuthorizationExpired and PaymentFailed on `payment-events` and DispatchConfirmed and DispatchFailed on `fulfilment-events`, payloads' required fields as Scala's; its page at `/docs/asyncapi/` names them | Stage A decisions (D2); capture `contracts/order-service/20261123` `http/asyncapi-*.txt` | `GET /docs/asyncapi.json`, `/docs/asyncapi/` | order-service-rs |
+
+### Observability
+
+| Id | Behaviour | Consumer | Source | Reachable via | Met by |
+|---|---|---|---|---|---|
+| ORDER-O1 | Logs as the log pipeline reads them: each JSON line starts `{"@timestamp"`, carries `level`, `message` and `logger_name`, and a traced request's lines its `trace_id` and `span_id` | `infra/k8s/observability/config/filebeat.yml`, `infra/k8s/observability/jobs/kibana-setup.yaml` | capture `contracts/order-service/20261123` `stdout.log` | a request with `traceparent` | — |
+| ORDER-O2 | `checkout_outcome_total`, a counter, labelled `outcome` | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json` | capture `contracts/order-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| ORDER-O3 | `db_client_connection_pending_requests`, a gauge, labelled `db_client_connection_pool_name` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-pods.json` | capture `contracts/order-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| ORDER-O4 | `db_client_connection_wait_time_seconds`, a histogram, labelled `db_client_connection_pool_name` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-pods.json` | capture `contracts/order-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| ORDER-O5 | `db_client_operation_duration_seconds`, a histogram, labelled `db_operation` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-data-stores.json` | capture `contracts/order-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| ORDER-O6 | `http_server_request_duration_seconds`, a histogram, labelled `http_request_method`, `http_response_status_code`, `http_route` | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-checkout.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/order-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| ORDER-O7 | `orders_placed_total`, a counter | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json` | capture `contracts/order-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| ORDER-O8 | `orders_status_time_in_state_seconds`, a histogram, labelled `status` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json` | capture `contracts/order-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| ORDER-O9 | `orders_status_transitions_total`, a counter, labelled `from`, `to` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json` | capture `contracts/order-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| ORDER-O10 | `purekafka_consumer_event_age_seconds`, a histogram, labelled `messaging_consumer_group_name` | `infra/k8s/observability/config/grafana/dashboards/1-Overview/gluon-christmas-rush.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-dispatch.json`, `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json` | capture `contracts/order-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| ORDER-O11 | `purekafka_retry_attempts_total`, a counter, labelled `outcome` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json`, `infra/k8s/observability/config/grafana/dashboards/3-Platform/gluon-kafka.json` | capture `contracts/order-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| ORDER-O12 | `purerest_circuit_breaker_state`, a gauge | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json` | capture `contracts/order-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| ORDER-O13 | `purerest_retry_attempts_total`, a counter, labelled `outcome` | `infra/k8s/observability/config/grafana/dashboards/2-Services/gluon-service.json` | capture `contracts/order-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+| ORDER-O14 | `reconciliation_flags_recorded_total`, a counter, labelled `reason` | `infra/k8s/observability/config/rules/reconciliation.yml` | capture `contracts/order-service/20261123` `metrics.txt` | the functional checks' traffic, then `GET /metrics` | — |
+

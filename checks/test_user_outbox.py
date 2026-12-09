@@ -68,7 +68,7 @@ def test_a_refused_signup_writes_nothing(harness: Harness, db: Db) -> None:
     assert db.execute("select count(*) from outbox_events").fetchone() == before
 
 
-@pytest.mark.behaviour("USER-W5")
+@pytest.mark.behaviour("USER-F14")
 def test_the_envelope_is_the_shared_one_with_user_registered_inside(
     harness: Harness, db: Db
 ) -> None:

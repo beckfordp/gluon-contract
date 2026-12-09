@@ -69,7 +69,7 @@ def test_a_signup_is_published_on_user_events_as_registered(
     }
 
 
-@pytest.mark.behaviour("USER-W5")
+@pytest.mark.behaviour("USER-F14")
 def test_the_outbox_groups_stand_in_routes_as_debezium_does(
     harness: Harness, db: Db, cdc: CdcStack
 ) -> None:
