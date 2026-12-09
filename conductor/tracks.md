@@ -26,7 +26,7 @@ CI:
 - Shellcheck in CI (TD-38, this repo's part): `scripts/*.sh` linted by `ci.sh` and GitHub Actions; pinned shellcheck in gluon `bin/sandbox-setup`
 
 catalog-service:
-- Catalog contract catch-up: re-capture catalog-service from the Scala reference (replaces `20261122`); functional checks from the `contract-deltas.md` of catalog-service tracks `catalog-copy-media_20261209`, `seed-copy-media_20261209`, `catalog-retire_20261209`, `catalog-operator-token_20261209` (copy/media fields, unique SKU 409, write invalidation, `status` + list filter, operator token 401 incl. ordering, CORS `Authorization`); writes send the token; fix the 5 pre-existing red catalog checks
+- Catalog contract catch-up: re-capture catalog-service from the Scala reference (replaces `20261122`); functional checks from the `contract-deltas.md` of catalog-service tracks `catalog-copy-media_20261209`, `seed-copy-media_20261209`, `catalog-retire_20261209`, `catalog-operator-token_20261209`, `catalog-search_20261209` (copy/media fields, unique SKU 409, write invalidation, `status` + list filter, operator token 401 incl. ordering, CORS `Authorization`, `q` search); writes send the token; fix the 5 pre-existing red catalog checks
 
 notification-service check groups (sandbox, after RPN-8):
 - RPN-9: Kafka fixtures — produce with key and headers (incl. null values), an order-service stub beside the user stub (a TD-44 profile stub), a DLQ reader, consumer-group offsets
