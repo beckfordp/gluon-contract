@@ -6,6 +6,9 @@ This file tracks all major tracks for the project.
 
 ## Tracks
 
+- [~] **Track: Catalog contract catch-up (gluon ADM-12..18)**
+  *Link: [./tracks/catalog-catchup_20261209/](./tracks/catalog-catchup_20261209/)*
+
 
 ---
 
@@ -24,9 +27,6 @@ written red before the Rust track turns it green. When ready, run
 CI:
 - GitHub Actions green on ubuntu + macOS (unparked 2026-11-11: work is on main only, red CI hides real failures): Ubuntu `CONTRACT_PG_BIN`, gluon files for 4 unit tests (incl. `test_env_contract`'s gluon-local values), uv-managed Python on macOS
 - Shellcheck in CI (TD-38, this repo's part): `scripts/*.sh` linted by `ci.sh` and GitHub Actions; pinned shellcheck in gluon `bin/sandbox-setup`
-
-catalog-service:
-- Catalog contract catch-up: re-capture catalog-service from the Scala reference (replaces `20261122`); functional checks from the `contract-deltas.md` of catalog-service tracks `catalog-copy-media_20261209`, `seed-copy-media_20261209`, `catalog-retire_20261209`, `catalog-operator-token_20261209`, `catalog-search_20261209` (copy/media fields, unique SKU 409, write invalidation, `status` + list filter, operator token 401 incl. ordering, CORS `Authorization`, `q` search); writes send the token; fix the 5 pre-existing red catalog checks
 
 notification-service check groups (sandbox, after RPN-8):
 - RPN-9: Kafka fixtures — produce with key and headers (incl. null values), an order-service stub beside the user stub (a TD-44 profile stub), a DLQ reader, consumer-group offsets
