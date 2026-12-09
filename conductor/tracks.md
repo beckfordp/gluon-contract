@@ -6,9 +6,6 @@ This file tracks all major tracks for the project.
 
 ## Tracks
 
-- [~] **Track: Catalog contract catch-up (gluon ADM-12..18)**
-  *Link: [./tracks/catalog-catchup_20261209/](./tracks/catalog-catchup_20261209/)*
-
 
 ---
 
