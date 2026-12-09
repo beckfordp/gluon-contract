@@ -3,14 +3,19 @@
 """The behaviour catalogue (`docs/behaviours.md`) and the checks that cite it (gluon
 all-Rust prep P5, RPN-11 retro actions 1-3).
 
-A service's section, `## <service> (<PREFIX>)`, holds three kinds of behaviour (gluon
-all-Rust Stage A P0.2), classified in this order: **wire** (`<PREFIX>-W<n>`, under
-`### Wire`: needs sameness with the Scala service's bytes; each refines a functional or
-docs id, or `—`), **docs** (`<PREFIX>-D<n>`, under `### Docs`: documentation a person
-reads), otherwise **functional** (`<PREFIX>-F<n>`, under `### Functional`: what a caller
-or consumer observes). Every row says what reaches it, or `none yet — <the later item
-that makes it reachable>`. A check judges one kind; a module named for a kind
-(`test_<short>_functional`, `_docs`, `_wire`) holds checks of that kind only.
+A service's section, `## <service> (<PREFIX>)`, holds four kinds of behaviour (gluon
+all-Rust Stage A P0.2; observability 2026-12-09), classified in this order:
+**observability** (`<PREFIX>-O<n>`, under `### Observability`: a metric, log or span
+name or format that a named consumer in gluon reads directly — a dashboard, an alert
+rule, the log pipeline; its `Consumer` cell cites each consumer's path), **docs**
+(`<PREFIX>-D<n>`, under `### Docs`: documentation a person reads), **functional**
+(`<PREFIX>-F<n>`, under `### Functional`: what a caller or consumer observes through the
+service's interface), otherwise **wire** (`<PREFIX>-W<n>`, under `### Wire`: sameness
+with the Scala service's bytes that nothing reads; out of the bar; each refines a
+functional or docs id, or `—`). Every row says what reaches it, or `none yet — <the
+later item that makes it reachable>`. A check judges one kind; a module named for a
+kind (`test_<short>_functional`, `_docs`, `_observability`, `_wire`) holds checks of
+that kind only.
 
 A check cites the rows it judges with `@pytest.mark.behaviour("<id>", ...)`. The
 citations are read with `ast`, so nothing is imported. `problems` is what CI holds the
@@ -43,12 +48,13 @@ NONE_YET = "none yet"
 NO_REFINES = "—"
 
 _SECTION = re.compile(r"^## (\S+) \(([A-Z]+)\)\s*$")
-_LAYER = re.compile(r"^### (Functional|Docs|Wire)\b")
-_ID = re.compile(r"^([A-Z]+)-([FDW])(\d+)$")
-_TAG = re.compile(r"@([A-Z]+-[FDW]\d+)\b")
-KINDS = {"F": "functional", "D": "docs", "W": "wire"}
+_LAYER = re.compile(r"^### (Functional|Docs|Observability|Wire)\b")
+_ID = re.compile(r"^([A-Z]+)-([FDOW])(\d+)$")
+_TAG = re.compile(r"@([A-Z]+-[FDOW]\d+)\b")
+KINDS = {"F": "functional", "D": "docs", "O": "observability", "W": "wire"}
 """Each id letter's kind, in catalogue order."""
-_MODULE_KIND = re.compile(r"_(functional|docs|wire)$")
+_MODULE_KIND = re.compile(r"_(functional|docs|observability|wire)$")
+_PATH = re.compile(r"`([\w.-]+(?:/[\w.-]+)+)`")
 _KEYWORD = re.compile(r"^(Feature|Scenario Outline|Scenario|Background|Examples):\s*(.*)$")
 _OUTCOME = re.compile(r"^(PASSED|FAILED|ERROR) checks/(test_\w+)\.py::(\w+)", re.MULTILINE)
 
@@ -60,11 +66,13 @@ class Behaviour:
     id: str
     service: str
     layer: str
-    """Its kind: `functional`, `docs` or `wire`."""
+    """Its kind: `functional`, `docs`, `observability` or `wire`."""
     text: str
     refines: str | None
     """For a wire row, the functional or docs id it refines (None when it stands alone)."""
     reachable_via: str
+    consumers: tuple[str, ...] = ()
+    """For an observability row, the gluon paths of what reads it."""
 
     @property
     def reachable(self) -> bool:
@@ -146,6 +154,9 @@ def _row(
     if not row.get("source"):
         problems.append(f"{where}: {id_} has no source")
     refines = row.get("refines", NO_REFINES).strip("`") if wanted == "wire" else None
+    consumers = tuple(_PATH.findall(row.get("consumer", "")))
+    if wanted == "observability" and not consumers:
+        problems.append(f"{where}: {id_} cites no consumer path (an observability row needs one)")
     if problems:
         return problems
     return Behaviour(
@@ -155,6 +166,7 @@ def _row(
         row["behaviour"],
         None if refines in (None, NO_REFINES, "") else refines,
         reachable,
+        consumers,
     )
 
 
@@ -176,6 +188,19 @@ def _cross(behaviours: Sequence[Behaviour]) -> list[str]:
                 f"{b.id} refines {b.refines}, not a functional or docs row of {b.service}"
             )
     return problems
+
+
+def consumer_problems(catalogue: Catalogue, gluon_root: Path) -> list[str]:
+    """An observability row stands while what reads it does: each consumer path exists
+    under `gluon_root` (when the harness sits in gluon; elsewhere nothing to hold)."""
+    if not (gluon_root / "infra").is_dir():
+        return []
+    return [
+        f"{b.id} cites consumer {path}, which gluon doesn't have: the row is wire now"
+        for b in catalogue.behaviours
+        for path in b.consumers
+        if not (gluon_root / path).exists()
+    ]
 
 
 @dataclass(frozen=True, slots=True)
@@ -329,15 +354,16 @@ class Tally:
 
     functional: tuple[int, int]
     docs: tuple[int, int]
+    observability: tuple[int, int]
     wire: tuple[int, int]
     unreachable: int
     unmet_functional: tuple[str, ...]
 
     def line(self) -> str:
-        f, d, w = self.functional, self.docs, self.wire
+        f, d, o, w = self.functional, self.docs, self.observability, self.wire
         return (
-            f"functional {f[0]}/{f[1]}, docs {d[0]}/{d[1]}, wire {w[0]}/{w[1]} "
-            f"(out of the bar), not reachable yet {self.unreachable}"
+            f"functional {f[0]}/{f[1]}, docs {d[0]}/{d[1]}, observability {o[0]}/{o[1]}, "
+            f"wire {w[0]}/{w[1]} (out of the bar), not reachable yet {self.unreachable}"
         )
 
 
@@ -373,7 +399,12 @@ def tally(
 
     unmet = tuple(b.id for b in reachable if b.layer == "functional" and not met(b))
     return Tally(
-        count("functional"), count("docs"), count("wire"), len(rows) - len(reachable), unmet
+        count("functional"),
+        count("docs"),
+        count("observability"),
+        count("wire"),
+        len(rows) - len(reachable),
+        unmet,
     )
 
 
@@ -416,8 +447,10 @@ def main(argv: Sequence[str]) -> int:
         return 0
     if argv == ["check"]:
         features = repo.parent / "acceptance" / "features"
-        found_problems = problems(catalogue, found) + scenario_problems(
-            catalogue, load_scenarios(features)
+        found_problems = (
+            problems(catalogue, found)
+            + scenario_problems(catalogue, load_scenarios(features))
+            + consumer_problems(catalogue, repo.parents[1])
         )
         print("\n".join(found_problems) or "behaviour catalogue OK")
         return 1 if found_problems else 0

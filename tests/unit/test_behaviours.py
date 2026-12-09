@@ -12,6 +12,7 @@ from gluon_contract.behaviours import (
     Scenario,
     acceptance_outcomes,
     checks,
+    consumer_problems,
     load,
     load_scenarios,
     main,
@@ -196,7 +197,8 @@ def test_a_behaviour_is_met_when_every_check_citing_it_passed() -> None:
     assert result.unreachable == 1
     assert result.unmet_functional == ("CART-F3",)
     assert result.line() == (
-        "functional 1/2, docs 0/1, wire 2/3 (out of the bar), not reachable yet 1"
+        "functional 1/2, docs 0/1, observability 0/0, wire 2/3 (out of the bar), "
+        "not reachable yet 1"
     )
 
 
@@ -340,3 +342,48 @@ def test_the_cli_tallies_a_run_and_checks_the_catalogue(
     assert capsys.readouterr().out.startswith("functional 1/")
     assert main(["check"]) == 0
     assert main([]) == 2
+
+
+OBSERVED = """\
+## cart-service (CART)
+
+### Observability
+
+| Id | Behaviour | Consumer | Source | Reachable via | Met by |
+|---|---|---|---|---|---|
+| CART-O1 | `cart_operations_total` | `dash/a.json`, `rules/r.yml` | capture | traffic | checks |
+| CART-O2 | logs | none | capture | any request | checks |
+"""
+
+
+def test_an_observability_row_cites_its_consumers() -> None:
+    catalogue = parse(OBSERVED)
+    (row,) = catalogue.behaviours
+    assert row.layer == "observability"
+    assert row.consumers == ("dash/a.json", "rules/r.yml")
+    assert any("CART-O2 cites no consumer path" in p for p in catalogue.problems)
+
+
+def test_a_consumer_path_gluon_lacks_is_a_problem(tmp_path: Path) -> None:
+    (tmp_path / "infra").mkdir()
+    (tmp_path / "dash").mkdir()
+    (tmp_path / "dash" / "a.json").write_text("{}")
+    found = consumer_problems(parse(OBSERVED), tmp_path)
+    assert found == [
+        "CART-O1 cites consumer rules/r.yml, which gluon doesn't have: the row is wire now"
+    ]
+
+
+def test_consumers_are_not_held_outside_gluon(tmp_path: Path) -> None:
+    assert consumer_problems(parse(OBSERVED), tmp_path) == []
+
+
+def test_an_observability_module_holds_observability_checks_only() -> None:
+    source = (
+        "import pytest\npytestmark = pytest.mark.service('cart-service')\n"
+        "@pytest.mark.behaviour('CART-F1')\ndef test_x(): pass\n"
+    )
+    found = problems(parse(CATALOGUE), checks({"test_cart_observability": source}))
+    assert found == [
+        "test_cart_observability.py::test_x is in a observability module but cites a functional row"
+    ]
