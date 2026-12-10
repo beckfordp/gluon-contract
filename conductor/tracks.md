@@ -6,8 +6,6 @@ This file tracks all major tracks for the project.
 
 ## Tracks
 
-- [~] **Track: Observability kind — metric families and log fields gluon's dashboards, alerts and log pipeline read**
-  *Link: [./conductor/tracks/observability_20261209/](./conductor/tracks/observability_20261209/)*
 
 
 ---
